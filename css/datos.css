@@ -276,6 +276,129 @@ html.light .barra-segmentada-alta > span[data-serie='4'] {
   width: 96px;
 }
 
+/* ── Celdas de cifras (0.9) ─────────────────────────────────────────────────
+   Grilla de cifras dentro de una tarjeta: cada celda con su padding, la cifra
+   en mono con la unidad al lado (nunca sola en una línea) y una línea de un
+   píxel entre celdas. Columnas con --celdas (3 por defecto).
+
+   <div class="celdas" style="--celdas: 3">
+     <div class="celda" data-tono="alerta">
+       <span class="celda-etiqueta">Sin asignar</span>
+       <span class="celda-valor">12<small>tickets</small></span>
+       <span class="celda-detalle">de 16 abiertos</span>
+     </div>
+   </div>                                                                    */
+.celdas {
+  display: grid;
+  grid-template-columns: repeat(var(--celdas, 3), minmax(0, 1fr));
+  gap: 1px;
+  background-color: var(--nc-line);
+  border: 1px solid var(--nc-line);
+  border-radius: var(--radio-control);
+  overflow: hidden;
+}
+.celda {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  padding: var(--esp-3) var(--esp-3) var(--esp-2);
+  background-color: var(--nc-surface);
+}
+.celda-etiqueta {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--texto-rotulo);
+  line-height: var(--interlineado-rotulo);
+  color: var(--color-muted);
+}
+.celda-valor {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  min-width: 0;
+  font-family: var(--font-mono);
+  font-feature-settings: 'cv01';
+  font-variant-numeric: tabular-nums;
+  font-size: var(--texto-cifra);
+  line-height: var(--interlineado-cifra);
+  font-weight: 500;
+  color: var(--color-ink);
+}
+.celda-valor > small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--font-sans);
+  font-size: var(--texto-rotulo);
+  font-weight: 400;
+  color: var(--color-muted);
+}
+.celda-detalle {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--texto-rotulo);
+  line-height: var(--interlineado-rotulo);
+  color: var(--color-muted);
+}
+/* Tono: sólo la cifra cambia de color, y con una marca a la izquierda para
+   que no dependa sólo del color. */
+.celda[data-tono] {
+  box-shadow: inset 2px 0 0 var(--celda-tono);
+}
+.celda[data-tono] .celda-valor {
+  color: var(--celda-tono);
+}
+.celda[data-tono='alerta'] { --celda-tono: var(--color-warning-soft); }
+.celda[data-tono='peligro'] { --celda-tono: var(--color-danger-soft); }
+.celda[data-tono='exito'] { --celda-tono: var(--color-success-soft); }
+
+/* ── Lista de datos (0.9) ───────────────────────────────────────────────────
+   Pares etiqueta / valor de una tarjeta, con el valor en mono a la derecha y
+   separador punteado.
+
+   <dl class="lista-datos">
+     <div><dt>Suspendidas</dt><dd>3</dd></div>
+   </dl>                                                                     */
+.lista-datos {
+  margin: 0;
+}
+.lista-datos > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--esp-3);
+  padding: var(--esp-2) 0;
+}
+.lista-datos > div + div {
+  border-top: 1px dashed var(--linea-punteada);
+}
+.lista-datos dt {
+  min-width: 0;
+  font-size: var(--texto-base);
+  line-height: var(--interlineado-base);
+  color: var(--color-muted);
+}
+.lista-datos dd {
+  margin: 0;
+  flex: none;
+  text-align: right;
+  font-family: var(--font-mono);
+  font-feature-settings: 'cv01';
+  font-variant-numeric: tabular-nums;
+  font-size: var(--texto-base);
+  line-height: var(--interlineado-base);
+  color: var(--color-ink);
+}
+.lista-datos dd > small {
+  margin-left: 8px;
+  font-family: var(--font-sans);
+  font-size: var(--texto-rotulo);
+  color: var(--color-muted);
+}
+
 /* ── Tablas: contenedor con encabezado fijo, orden y selección ──────────── */
 .tabla-contenedor {
   max-width: 100%;
