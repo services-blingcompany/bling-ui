@@ -45,6 +45,18 @@
   --texto-item-barra: 14px;
 }
 
+/* Táctil: con el dedo, 32 px cuesta. Los controles suben a 40 px sólo en
+   pantallas de puntero grueso (celular, tablet); el escritorio sigue denso. */
+@media (pointer: coarse) {
+  :root {
+    --alto-control: 40px;
+    --alto-control-compacto: 32px;
+    --alto-control-lg: 48px;
+    --alto-fila: 40px;
+    --alto-item-barra: 40px;
+  }
+}
+
 /* ── Botones: más presencia, tamaños y grupos ───────────────────────────── */
 .boton svg {
   width: var(--icono-control);

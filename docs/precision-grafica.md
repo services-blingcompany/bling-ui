@@ -43,12 +43,10 @@ Hay que compensar los dos extremos (el `padding`), no sólo el primer hijo: si n
 
 Son de Lucide (viewBox de 24, trazo 2): 14 px dentro de `.boton` y entre 16 y 18 px sueltos. Si uno se ve corrido, se corrige el SVG, no con `translate` en cada pantalla.
 
-### Táctil
-
-Los controles de 32 px (28 el compacto) son densos a propósito, porque las apps son de gestión. Si en el celular cuesta tocarlos, subir `--alto-control` a 40 px sólo con `@media (pointer: coarse)`, sin cambiar el escritorio.
-
 ## Lo que ya está (no duplicar)
 
+- Táctil: con `@media (pointer: coarse)` los controles suben a 40 px (32 el compacto, 48 el grande) y las filas e ítems de barra a 40 px; el escritorio sigue en 32 (`css/controles.css`).
+- Apps de lectura (el chat): usan los tamaños de la densidad cómoda (texto 12/14/16 con interlineado 16/20/22) y el espaciado `--esp-*`, sin números sueltos.
 - Foco visible para todo lo que se recorre con Tab, con `--nc-border-focus` (al final de `componentes.css`, fuera de las capas).
 - Movimiento reducido: los cargadores se frenan en vez de apagarse. No sumar un reset global con `*` y `!important`.
 - Cifras: `.cifra` con Obel Mono y `tabular-nums`.
