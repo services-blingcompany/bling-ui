@@ -1,6 +1,6 @@
 {
   "name": "@blingcompany/bling-ui",
-  "version": "0.9.1",
+  "version": "0.10.0",
   "private": true,
   "type": "module",
   "description": "Sistema visual y marca común del ecosistema Bling: tema, roles, componentes CSS y React, íconos, tipografías y puentes a Tailwind 3 y 4.",
@@ -19,6 +19,7 @@
     "colors.d.ts",
     "marca",
     "tema",
+    "identidad",
     "react",
     "scripts",
     "soporte"
@@ -39,6 +40,10 @@
       "types": "./tema/tema.d.ts",
       "default": "./tema/tema.js"
     },
+    "./identidad": {
+      "types": "./identidad/identidad.d.ts",
+      "default": "./identidad/identidad.js"
+    },
     "./react": {
       "types": "./react/index.d.ts",
       "default": "./react/index.js"
@@ -56,7 +61,7 @@
     "marca": "node scripts/generar-marca.mjs",
     "build:react": "esbuild react-src/index.jsx --bundle --format=esm --jsx=automatic --external:react --external:react/jsx-runtime --outfile=react/index.js",
     "build": "npm run marca && npm run build:react",
-    "test": "node scripts/probar-soporte.mjs && node scripts/probar-tema.mjs && node scripts/probar-demo.mjs"
+    "test": "node scripts/probar-soporte.mjs && node scripts/probar-tema.mjs && node scripts/probar-identidad.mjs && node scripts/probar-demo.mjs"
   },
   "peerDependencies": {
     "react": ">=18"

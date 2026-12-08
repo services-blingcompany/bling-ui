@@ -589,6 +589,27 @@ html.light,
   --esp-control: var(--esp-3);
   --esp-interno: var(--esp-2);
 
+  /* Insignias de verificado (paletas de Vivian: High Noon, Dusk Violet, Gold y
+     Graphite): degradados fijos en los seis temas, para que se
+     reconozcan igual en todas las apps (como una marca, no como un estado).
+     Cada tipo también tiene su forma, así no dependen sólo del color. */
+  --verificado-persona-desde: #7ab8f2;
+  --verificado-persona-medio: #3f8ae0;
+  --verificado-persona-hasta: #2363c4;
+  --verificado-persona-tilde: #ffffff;
+  --verificado-premium-desde: #a56ab4;
+  --verificado-premium-medio: #6d3f8d;
+  --verificado-premium-hasta: #3b2b6a;
+  --verificado-premium-tilde: #ffffff;
+  --verificado-empresa-desde: #f6e7b8;
+  --verificado-empresa-medio: #ddb866;
+  --verificado-empresa-hasta: #a87b2c;
+  --verificado-empresa-tilde: #ffffff;
+  --verificado-oficial-desde: #a9adb2;
+  --verificado-oficial-medio: #6b7076;
+  --verificado-oficial-hasta: #3a3e43;
+  --verificado-oficial-tilde: #ffffff;
+
   --texto-rotulo: 11px;
   --texto-base: 12px;
   --texto-titulo: 14px;

@@ -1,5 +1,5 @@
 // react-src/index.jsx
-import { useEffect as useEffect3, useId as useId2, useRef as useRef3, useState as useState3 } from "react";
+import { useEffect as useEffect3, useId as useId3, useRef as useRef3, useState as useState3 } from "react";
 
 // react-src/logoTrazos.js
 var VIEWBOX = "0 0 108.42 43.42";
@@ -853,11 +853,170 @@ function Tabla({
   ] });
 }
 
-// react-src/index.jsx
+// identidad/identidad.js
+var TIPOS_VERIFICADO = ["persona", "premium", "empresa", "oficial"];
+var ROTULOS_VERIFICADO = {
+  persona: "Identidad verificada",
+  premium: "Cuenta Premium verificada",
+  empresa: "Empresa verificada",
+  oficial: "Cuenta oficial de Bling"
+};
+var TILDE2 = "M8.2 12.4l2.6 2.6 5-5.2";
+var INSIGNIAS = {
+  // Roseta de 8 puntas.
+  persona: {
+    forma: "M15.52 3.50A4.1 4.1 0 0 1 20.50 8.48A4.1 4.1 0 0 1 20.50 15.52A4.1 4.1 0 0 1 15.52 20.50A4.1 4.1 0 0 1 8.48 20.50A4.1 4.1 0 0 1 3.50 15.52A4.1 4.1 0 0 1 3.50 8.48A4.1 4.1 0 0 1 8.48 3.50A4.1 4.1 0 0 1 15.52 3.50Z",
+    desde: "var(--verificado-persona-desde, #7ab8f2)",
+    medio: "var(--verificado-persona-medio, #3f8ae0)",
+    hasta: "var(--verificado-persona-hasta, #2363c4)",
+    desdeRespaldo: "#7ab8f2",
+    medioRespaldo: "#3f8ae0",
+    hastaRespaldo: "#2363c4",
+    fondo: "var(--verificado-persona-medio, #3f8ae0)",
+    fondoRespaldo: "#3f8ae0",
+    tilde: "var(--verificado-persona-tilde, #ffffff)",
+    tildeRespaldo: "#ffffff"
+  },
+  // Roseta de 12 puntas, más fina.
+  premium: {
+    forma: "M14.43 2.92A2.7 2.7 0 0 1 18.65 5.35A2.7 2.7 0 0 1 21.08 9.57A2.7 2.7 0 0 1 21.08 14.43A2.7 2.7 0 0 1 18.65 18.65A2.7 2.7 0 0 1 14.43 21.08A2.7 2.7 0 0 1 9.57 21.08A2.7 2.7 0 0 1 5.35 18.65A2.7 2.7 0 0 1 2.92 14.43A2.7 2.7 0 0 1 2.92 9.57A2.7 2.7 0 0 1 5.35 5.35A2.7 2.7 0 0 1 9.57 2.92A2.7 2.7 0 0 1 14.43 2.92Z",
+    desde: "var(--verificado-premium-desde, #a56ab4)",
+    medio: "var(--verificado-premium-medio, #6d3f8d)",
+    hasta: "var(--verificado-premium-hasta, #3b2b6a)",
+    desdeRespaldo: "#a56ab4",
+    medioRespaldo: "#6d3f8d",
+    hastaRespaldo: "#3b2b6a",
+    fondo: "var(--verificado-premium-medio, #6d3f8d)",
+    fondoRespaldo: "#6d3f8d",
+    tilde: "var(--verificado-premium-tilde, #ffffff)",
+    tildeRespaldo: "#ffffff"
+  },
+  // Cuadrado redondeado (la forma de las organizaciones), dorado (paleta Gold).
+  empresa: {
+    forma: "M8 3h8a5 5 0 0 1 5 5v8a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5V8a5 5 0 0 1 5-5Z",
+    desde: "var(--verificado-empresa-desde, #f6e7b8)",
+    medio: "var(--verificado-empresa-medio, #ddb866)",
+    hasta: "var(--verificado-empresa-hasta, #a87b2c)",
+    desdeRespaldo: "#f6e7b8",
+    medioRespaldo: "#ddb866",
+    hastaRespaldo: "#a87b2c",
+    fondo: "var(--verificado-empresa-medio, #ddb866)",
+    fondoRespaldo: "#ddb866",
+    tilde: "var(--verificado-empresa-tilde, #ffffff)",
+    tildeRespaldo: "#ffffff"
+  },
+  // Escudo, grafito.
+  oficial: {
+    forma: "M12 2.2l7.6 2.9a1.4 1.4 0 0 1 .9 1.3v5.1c0 4.8-3.3 8.7-8.1 10.3a1.3 1.3 0 0 1-.8 0C6.8 20.2 3.5 16.3 3.5 11.5V6.4a1.4 1.4 0 0 1 .9-1.3Z",
+    desde: "var(--verificado-oficial-desde, #a9adb2)",
+    medio: "var(--verificado-oficial-medio, #6b7076)",
+    hasta: "var(--verificado-oficial-hasta, #3a3e43)",
+    desdeRespaldo: "#a9adb2",
+    medioRespaldo: "#6b7076",
+    hastaRespaldo: "#3a3e43",
+    fondo: "var(--verificado-oficial-medio, #6b7076)",
+    fondoRespaldo: "#6b7076",
+    tilde: "var(--verificado-oficial-tilde, #ffffff)",
+    tildeRespaldo: "#ffffff"
+  }
+};
+var TILDE_INSIGNIA = TILDE2;
+function normalizarVerificado(valor) {
+  return TIPOS_VERIFICADO.includes(valor) ? valor : null;
+}
+function normalizarAfiliacion(empresa) {
+  if (!empresa || typeof empresa !== "object") return null;
+  const nombre = String(empresa.nombre ?? "").trim();
+  if (!nombre) return null;
+  return {
+    nombre,
+    logo: empresa.logo || null,
+    alias: empresa.alias || null,
+    href: empresa.href || null
+  };
+}
+function inicialesDe(texto) {
+  const partes = String(texto ?? "").trim().split(/\s+/).filter(Boolean);
+  return ((partes[0]?.[0] ?? "") + (partes.length > 1 ? partes[partes.length - 1][0] : "")).toUpperCase() || "?";
+}
+
+// react-src/identidad.jsx
+import { useId as useId2 } from "react";
 import { jsx as jsx3, jsxs as jsxs3 } from "react/jsx-runtime";
+var unir = (...clases) => clases.filter(Boolean).join(" ");
+function InsigniaVerificado({ tipo, tam, titulo, className }) {
+  const idUnico = useId2();
+  const t = normalizarVerificado(tipo);
+  if (!t) return null;
+  const i = INSIGNIAS[t];
+  const rotulo = titulo ?? ROTULOS_VERIFICADO[t];
+  const estilo = tam ? { width: tam, height: tam } : void 0;
+  const id = `verificado-${t}-${idUnico.replace(/:/g, "")}`;
+  return /* @__PURE__ */ jsxs3("svg", { className: unir("verificado", `verificado-${t}`, className), viewBox: "0 0 24 24", style: estilo, role: "img", "aria-label": rotulo, children: [
+    /* @__PURE__ */ jsx3("title", { children: rotulo }),
+    /* @__PURE__ */ jsx3("defs", { children: /* @__PURE__ */ jsxs3("linearGradient", { id, x1: "0", y1: "0", x2: "1", y2: "1", children: [
+      /* @__PURE__ */ jsx3("stop", { offset: "0", style: { stopColor: i.desde } }),
+      /* @__PURE__ */ jsx3("stop", { offset: "0.5", style: { stopColor: i.medio } }),
+      /* @__PURE__ */ jsx3("stop", { offset: "1", style: { stopColor: i.hasta } })
+    ] }) }),
+    /* @__PURE__ */ jsx3("path", { d: i.forma, fill: `url(#${id})`, style: { stroke: "none" } }),
+    /* @__PURE__ */ jsx3("path", { d: TILDE_INSIGNIA, fill: "none", style: { stroke: i.tilde }, strokeWidth: "2.2", strokeLinecap: "round", strokeLinejoin: "round" })
+  ] });
+}
+function Afiliacion({ empresa, tam, className }) {
+  const e = normalizarAfiliacion(empresa);
+  if (!e) return null;
+  const rotulo = `Integrante de ${e.nombre}`;
+  const estilo = tam ? { width: tam, height: tam, fontSize: Math.max(7, Math.round(tam * 0.45)) } : void 0;
+  const contenido = e.logo ? /* @__PURE__ */ jsx3("img", { src: e.logo, alt: "", loading: "lazy" }) : /* @__PURE__ */ jsx3("span", { "aria-hidden": "true", children: inicialesDe(e.nombre).slice(0, 1) });
+  const props = { className: unir("afiliacion", !e.logo && "afiliacion-inicial", className), style: estilo, title: rotulo, "aria-label": rotulo };
+  return e.href ? /* @__PURE__ */ jsx3("a", { ...props, href: e.href, children: contenido }) : /* @__PURE__ */ jsx3("span", { role: "img", ...props, children: contenido });
+}
+function NombreVerificado({ nombre, apellido, verificado, empresa, como: Etiqueta = "span", className }) {
+  const completo = [nombre, apellido].filter(Boolean).join(" ").trim() || "Sin nombre";
+  return /* @__PURE__ */ jsxs3(Etiqueta, { className: unir("identidad-linea", className), children: [
+    /* @__PURE__ */ jsx3("span", { className: "identidad-nombre", title: completo, children: completo }),
+    /* @__PURE__ */ jsx3(InsigniaVerificado, { tipo: verificado }),
+    /* @__PURE__ */ jsx3(Afiliacion, { empresa })
+  ] });
+}
+function FotoPerfil({ foto, nombre, tam = 32, cuadrada = false, className }) {
+  const estilo = { width: tam, height: tam, fontSize: Math.max(10, Math.round(tam * 0.36)) };
+  return /* @__PURE__ */ jsx3("span", { className: unir("avatar", "identidad-foto", cuadrada && "identidad-foto-cuadrada", className), style: estilo, children: foto ? /* @__PURE__ */ jsx3("img", { src: foto, alt: "", loading: "lazy" }) : /* @__PURE__ */ jsx3("span", { "aria-hidden": "true", children: inicialesDe(nombre) }) });
+}
+var FOTO = { sm: 24, md: 32, lg: 48 };
+function Identidad({
+  nombre,
+  apellido,
+  alias,
+  descripcion,
+  foto,
+  verificado,
+  empresa,
+  tam = "md",
+  sinFoto = false,
+  href,
+  extra,
+  className
+}) {
+  const completo = [nombre, apellido].filter(Boolean).join(" ").trim() || alias || "Sin nombre";
+  const segunda = [alias ? `@${alias}` : null, descripcion || null].filter(Boolean).join(" \xB7 ");
+  const Raiz = href ? "a" : "div";
+  return /* @__PURE__ */ jsxs3(Raiz, { className: unir("identidad", `identidad-${FOTO[tam] ? tam : "md"}`, className), href, children: [
+    sinFoto ? null : /* @__PURE__ */ jsx3(FotoPerfil, { foto, nombre: completo, tam: FOTO[tam] ?? FOTO.md, cuadrada: normalizarVerificado(verificado) === "empresa" }),
+    /* @__PURE__ */ jsxs3("span", { className: "identidad-texto", children: [
+      /* @__PURE__ */ jsx3(NombreVerificado, { nombre: completo, verificado, empresa: href ? { ...normalizarAfiliacion(empresa), href: null } : empresa }),
+      segunda ? /* @__PURE__ */ jsx3("span", { className: "identidad-descripcion", children: segunda }) : null
+    ] }),
+    extra ?? null
+  ] });
+}
+
+// react-src/index.jsx
+import { jsx as jsx4, jsxs as jsxs4 } from "react/jsx-runtime";
 function Logo({ alto = 28, titulo = marca_default.nombre, className, style }) {
   const [, , w, h] = VIEWBOX.split(" ").map(Number);
-  return /* @__PURE__ */ jsx3(
+  return /* @__PURE__ */ jsx4(
     "svg",
     {
       viewBox: VIEWBOX,
@@ -874,19 +1033,19 @@ function Logo({ alto = 28, titulo = marca_default.nombre, className, style }) {
 var HIJOS = { rayas: 12, barras: 5, puntos: 3, onda: 2, anillo: 0, linea: 0 };
 function Cargador({ variante = "rayas", tam = "md", deMarca = false, etiqueta = "Cargando", className = "" }) {
   const clases = ["cargador", `cargador-${variante}`, tam === "sm" && "cargador-sm", tam === "lg" && "cargador-lg", deMarca && "cargador-marca", className].filter(Boolean).join(" ");
-  return /* @__PURE__ */ jsx3("span", { className: clases, role: "status", "aria-label": etiqueta, children: Array.from({ length: HIJOS[variante] ?? 0 }, (_, i) => /* @__PURE__ */ jsx3("i", {}, i)) });
+  return /* @__PURE__ */ jsx4("span", { className: clases, role: "status", "aria-label": etiqueta, children: Array.from({ length: HIJOS[variante] ?? 0 }, (_, i) => /* @__PURE__ */ jsx4("i", {}, i)) });
 }
 function PantallaDeCarga({ mensaje, variante = "rayas" }) {
-  return /* @__PURE__ */ jsxs3(
+  return /* @__PURE__ */ jsxs4(
     "div",
     {
       role: "status",
       "aria-live": "polite",
       style: { minHeight: "100dvh", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 20, background: "var(--color-bg)", color: "var(--color-ink)" },
       children: [
-        /* @__PURE__ */ jsx3(Logo, { alto: 36 }),
-        /* @__PURE__ */ jsx3(Cargador, { variante, tam: "lg", deMarca: true, etiqueta: mensaje || "Cargando" }),
-        mensaje ? /* @__PURE__ */ jsx3("p", { style: { fontSize: 14, color: "var(--color-muted)", margin: 0 }, children: mensaje }) : null
+        /* @__PURE__ */ jsx4(Logo, { alto: 36 }),
+        /* @__PURE__ */ jsx4(Cargador, { variante, tam: "lg", deMarca: true, etiqueta: mensaje || "Cargando" }),
+        mensaje ? /* @__PURE__ */ jsx4("p", { style: { fontSize: 14, color: "var(--color-muted)", margin: 0 }, children: mensaje }) : null
       ]
     }
   );
@@ -949,7 +1108,7 @@ function crearClienteReportes(apiBase = "") {
   };
 }
 function ReportarProblema({ abierto, onCerrar, app, cliente, tipoInicial = "bug", pedirEmail = false, emailInicial = "" }) {
-  const id = useId2();
+  const id = useId3();
   const [tipo, setTipo] = useState3(tipoInicial);
   const [titulo, setTitulo] = useState3("");
   const [descripcion, setDescripcion] = useState3("");
@@ -1024,13 +1183,13 @@ function ReportarProblema({ abierto, onCerrar, app, cliente, tipoInicial = "bug"
   }
   const etiqueta = { display: "block", fontSize: 13, fontWeight: 500, marginBottom: 6, color: "var(--color-ink)" };
   const ayuda = { fontSize: 12, color: "var(--color-muted)", marginTop: 4 };
-  return /* @__PURE__ */ jsx3(
+  return /* @__PURE__ */ jsx4(
     "div",
     {
       className: "velo",
       style: { position: "fixed", inset: 0, zIndex: 1e3, display: "flex", alignItems: "center", justifyContent: "center", padding: 16 },
       onMouseDown: (e) => e.target === e.currentTarget && !enviando && cerrar(),
-      children: /* @__PURE__ */ jsxs3(
+      children: /* @__PURE__ */ jsxs4(
         "div",
         {
           className: "modal",
@@ -1039,18 +1198,18 @@ function ReportarProblema({ abierto, onCerrar, app, cliente, tipoInicial = "bug"
           "aria-labelledby": `${id}-t`,
           style: { boxSizing: "border-box", width: "100%", maxWidth: 480, maxHeight: "calc(100dvh - 32px)", overflowY: "auto", padding: 20, color: "var(--color-ink)" },
           children: [
-            /* @__PURE__ */ jsxs3("div", { style: { display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, marginBottom: 16 }, children: [
-              /* @__PURE__ */ jsx3("h2", { id: `${id}-t`, style: { margin: 0, fontSize: 17, fontWeight: 600 }, children: enviado ? "\xA1Gracias!" : "Reportar un problema" }),
-              /* @__PURE__ */ jsx3("button", { type: "button", className: "boton boton-fantasma boton-icono boton-compacto", onClick: cerrar, disabled: enviando, "aria-label": "Cerrar", children: /* @__PURE__ */ jsx3("svg", { width: "16", height: "16", viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: "2", strokeLinecap: "round", "aria-hidden": "true", children: /* @__PURE__ */ jsx3("path", { d: "M18 6 6 18M6 6l12 12" }) }) })
+            /* @__PURE__ */ jsxs4("div", { style: { display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, marginBottom: 16 }, children: [
+              /* @__PURE__ */ jsx4("h2", { id: `${id}-t`, style: { margin: 0, fontSize: 17, fontWeight: 600 }, children: enviado ? "\xA1Gracias!" : "Reportar un problema" }),
+              /* @__PURE__ */ jsx4("button", { type: "button", className: "boton boton-fantasma boton-icono boton-compacto", onClick: cerrar, disabled: enviando, "aria-label": "Cerrar", children: /* @__PURE__ */ jsx4("svg", { width: "16", height: "16", viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: "2", strokeLinecap: "round", "aria-hidden": "true", children: /* @__PURE__ */ jsx4("path", { d: "M18 6 6 18M6 6l12 12" }) }) })
             ] }),
-            enviado ? /* @__PURE__ */ jsxs3("div", { children: [
-              /* @__PURE__ */ jsx3("p", { style: { margin: "0 0 16px", fontSize: 14 }, children: "Recibimos tu reporte. Lo revisa el equipo y, si dejaste un correo o ten\xE9s sesi\xF3n iniciada, te escribimos cuando haya novedades." }),
-              /* @__PURE__ */ jsxs3("div", { style: { display: "flex", justifyContent: "flex-end", gap: 8 }, children: [
-                /* @__PURE__ */ jsx3("button", { type: "button", className: "boton boton-secundario", onClick: reiniciar, children: "Enviar otro" }),
-                /* @__PURE__ */ jsx3("button", { type: "button", className: "boton boton-primario", onClick: cerrar, children: "Listo" })
+            enviado ? /* @__PURE__ */ jsxs4("div", { children: [
+              /* @__PURE__ */ jsx4("p", { style: { margin: "0 0 16px", fontSize: 14 }, children: "Recibimos tu reporte. Lo revisa el equipo y, si dejaste un correo o ten\xE9s sesi\xF3n iniciada, te escribimos cuando haya novedades." }),
+              /* @__PURE__ */ jsxs4("div", { style: { display: "flex", justifyContent: "flex-end", gap: 8 }, children: [
+                /* @__PURE__ */ jsx4("button", { type: "button", className: "boton boton-secundario", onClick: reiniciar, children: "Enviar otro" }),
+                /* @__PURE__ */ jsx4("button", { type: "button", className: "boton boton-primario", onClick: cerrar, children: "Listo" })
               ] })
-            ] }) : /* @__PURE__ */ jsxs3("form", { onSubmit: enviar, noValidate: true, children: [
-              /* @__PURE__ */ jsx3("div", { role: "radiogroup", "aria-label": "Tipo de reporte", style: { display: "flex", gap: 6, marginBottom: 14 }, children: TIPOS.map((t) => /* @__PURE__ */ jsx3(
+            ] }) : /* @__PURE__ */ jsxs4("form", { onSubmit: enviar, noValidate: true, children: [
+              /* @__PURE__ */ jsx4("div", { role: "radiogroup", "aria-label": "Tipo de reporte", style: { display: "flex", gap: 6, marginBottom: 14 }, children: TIPOS.map((t) => /* @__PURE__ */ jsx4(
                 "button",
                 {
                   type: "button",
@@ -1063,9 +1222,9 @@ function ReportarProblema({ abierto, onCerrar, app, cliente, tipoInicial = "bug"
                 },
                 t.id
               )) }),
-              /* @__PURE__ */ jsxs3("div", { style: { marginBottom: 12 }, children: [
-                /* @__PURE__ */ jsx3("label", { htmlFor: `${id}-titulo`, style: etiqueta, children: "T\xEDtulo" }),
-                /* @__PURE__ */ jsx3(
+              /* @__PURE__ */ jsxs4("div", { style: { marginBottom: 12 }, children: [
+                /* @__PURE__ */ jsx4("label", { htmlFor: `${id}-titulo`, style: etiqueta, children: "T\xEDtulo" }),
+                /* @__PURE__ */ jsx4(
                   "input",
                   {
                     ref: primerCampo,
@@ -1079,9 +1238,9 @@ function ReportarProblema({ abierto, onCerrar, app, cliente, tipoInicial = "bug"
                   }
                 )
               ] }),
-              /* @__PURE__ */ jsxs3("div", { style: { marginBottom: 12 }, children: [
-                /* @__PURE__ */ jsx3("label", { htmlFor: `${id}-desc`, style: etiqueta, children: "Detalle" }),
-                /* @__PURE__ */ jsx3(
+              /* @__PURE__ */ jsxs4("div", { style: { marginBottom: 12 }, children: [
+                /* @__PURE__ */ jsx4("label", { htmlFor: `${id}-desc`, style: etiqueta, children: "Detalle" }),
+                /* @__PURE__ */ jsx4(
                   "textarea",
                   {
                     id: `${id}-desc`,
@@ -1093,17 +1252,17 @@ function ReportarProblema({ abierto, onCerrar, app, cliente, tipoInicial = "bug"
                     placeholder: tipo === "suggestion" ? "Qu\xE9 te gustar\xEDa y para qu\xE9 lo usar\xEDas" : "Qu\xE9 hiciste, qu\xE9 esperabas y qu\xE9 pas\xF3"
                   }
                 ),
-                /* @__PURE__ */ jsxs3("p", { style: ayuda, children: [
+                /* @__PURE__ */ jsxs4("p", { style: ayuda, children: [
                   descripcion.length,
                   "/1000"
                 ] })
               ] }),
-              /* @__PURE__ */ jsxs3("div", { style: { marginBottom: 12 }, children: [
-                /* @__PURE__ */ jsx3("span", { style: etiqueta, children: "Captura (opcional)" }),
-                vista ? /* @__PURE__ */ jsxs3("div", { style: { display: "flex", alignItems: "center", gap: 10 }, children: [
-                  /* @__PURE__ */ jsx3("img", { src: vista, alt: "Captura adjunta", style: { width: 64, height: 48, objectFit: "cover", borderRadius: 6, border: "1px solid var(--nc-line)" } }),
-                  /* @__PURE__ */ jsx3("span", { style: { fontSize: 13, flex: 1, minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }, children: imagen?.name }),
-                  /* @__PURE__ */ jsx3(
+              /* @__PURE__ */ jsxs4("div", { style: { marginBottom: 12 }, children: [
+                /* @__PURE__ */ jsx4("span", { style: etiqueta, children: "Captura (opcional)" }),
+                vista ? /* @__PURE__ */ jsxs4("div", { style: { display: "flex", alignItems: "center", gap: 10 }, children: [
+                  /* @__PURE__ */ jsx4("img", { src: vista, alt: "Captura adjunta", style: { width: 64, height: 48, objectFit: "cover", borderRadius: 6, border: "1px solid var(--nc-line)" } }),
+                  /* @__PURE__ */ jsx4("span", { style: { fontSize: 13, flex: 1, minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }, children: imagen?.name }),
+                  /* @__PURE__ */ jsx4(
                     "button",
                     {
                       type: "button",
@@ -1115,20 +1274,20 @@ function ReportarProblema({ abierto, onCerrar, app, cliente, tipoInicial = "bug"
                       children: "Quitar"
                     }
                   )
-                ] }) : /* @__PURE__ */ jsx3("button", { type: "button", className: "boton boton-secundario boton-compacto", onClick: () => archivoRef.current?.click(), children: "Adjuntar imagen" }),
-                /* @__PURE__ */ jsx3("input", { ref: archivoRef, type: "file", accept: FORMATOS.join(","), hidden: true, onChange: elegirImagen }),
-                /* @__PURE__ */ jsx3("p", { style: ayuda, children: "JPG, PNG o WebP, hasta 5 MB." })
+                ] }) : /* @__PURE__ */ jsx4("button", { type: "button", className: "boton boton-secundario boton-compacto", onClick: () => archivoRef.current?.click(), children: "Adjuntar imagen" }),
+                /* @__PURE__ */ jsx4("input", { ref: archivoRef, type: "file", accept: FORMATOS.join(","), hidden: true, onChange: elegirImagen }),
+                /* @__PURE__ */ jsx4("p", { style: ayuda, children: "JPG, PNG o WebP, hasta 5 MB." })
               ] }),
-              pedirEmail ? /* @__PURE__ */ jsxs3("div", { style: { marginBottom: 12 }, children: [
-                /* @__PURE__ */ jsx3("label", { htmlFor: `${id}-email`, style: etiqueta, children: "Correo para responderte (opcional)" }),
-                /* @__PURE__ */ jsx3("input", { id: `${id}-email`, type: "email", className: "campo", style: { width: "100%", boxSizing: "border-box" }, value: email, onChange: (e) => setEmail(e.target.value), placeholder: "tu@correo.com" })
+              pedirEmail ? /* @__PURE__ */ jsxs4("div", { style: { marginBottom: 12 }, children: [
+                /* @__PURE__ */ jsx4("label", { htmlFor: `${id}-email`, style: etiqueta, children: "Correo para responderte (opcional)" }),
+                /* @__PURE__ */ jsx4("input", { id: `${id}-email`, type: "email", className: "campo", style: { width: "100%", boxSizing: "border-box" }, value: email, onChange: (e) => setEmail(e.target.value), placeholder: "tu@correo.com" })
               ] }) : null,
-              error ? /* @__PURE__ */ jsx3("p", { role: "alert", style: { fontSize: 13, margin: "0 0 12px", padding: "8px 10px", borderRadius: 8, color: "var(--bling-danger)", background: "var(--bling-danger-bg)", border: "1px solid var(--bling-danger-border)" }, children: error }) : null,
-              /* @__PURE__ */ jsx3("p", { style: { ...ayuda, marginBottom: 14 }, children: "Mandamos tambi\xE9n la p\xE1gina, el navegador y el tema que us\xE1s, para poder reproducirlo." }),
-              /* @__PURE__ */ jsxs3("div", { style: { display: "flex", justifyContent: "flex-end", gap: 8 }, children: [
-                /* @__PURE__ */ jsx3("button", { type: "button", className: "boton boton-secundario", onClick: cerrar, disabled: enviando, children: "Cancelar" }),
-                /* @__PURE__ */ jsxs3("button", { type: "submit", className: "boton boton-primario", disabled: !listo, children: [
-                  enviando ? /* @__PURE__ */ jsx3(Cargador, { variante: "anillo", tam: "sm", etiqueta: "Enviando" }) : null,
+              error ? /* @__PURE__ */ jsx4("p", { role: "alert", style: { fontSize: 13, margin: "0 0 12px", padding: "8px 10px", borderRadius: 8, color: "var(--bling-danger)", background: "var(--bling-danger-bg)", border: "1px solid var(--bling-danger-border)" }, children: error }) : null,
+              /* @__PURE__ */ jsx4("p", { style: { ...ayuda, marginBottom: 14 }, children: "Mandamos tambi\xE9n la p\xE1gina, el navegador y el tema que us\xE1s, para poder reproducirlo." }),
+              /* @__PURE__ */ jsxs4("div", { style: { display: "flex", justifyContent: "flex-end", gap: 8 }, children: [
+                /* @__PURE__ */ jsx4("button", { type: "button", className: "boton boton-secundario", onClick: cerrar, disabled: enviando, children: "Cancelar" }),
+                /* @__PURE__ */ jsxs4("button", { type: "submit", className: "boton boton-primario", disabled: !listo, children: [
+                  enviando ? /* @__PURE__ */ jsx4(Cargador, { variante: "anillo", tam: "sm", etiqueta: "Enviando" }) : null,
                   enviando ? "Enviando\u2026" : "Enviar"
                 ] })
               ] })
@@ -1140,12 +1299,17 @@ function ReportarProblema({ abierto, onCerrar, app, cliente, tipoInicial = "bug"
   );
 }
 export {
+  Afiliacion,
   BarraSegmentada,
   Buscador,
   Cargador,
+  FotoPerfil,
   GraficoBarras,
   GraficoLineas,
+  Identidad,
+  InsigniaVerificado,
   Logo,
+  NombreVerificado,
   PaletaComandos,
   PantallaDeCarga,
   ReportarProblema,

@@ -8,6 +8,7 @@ CSS que nacieron en Bling Contable.
 |---|---|
 | `css/tema.css` | Los 6 temas del ecosistema (corporate, light, dark, daltonico, horizon, amoled) como variables `--nc-*` / `--bling-*` sobre la clase del `<html>` |
 | `css/tokens.css` | Roles derivados (rampa neutra `--rama-*`, `--color-ink/surface/line/strong…`, semánticos `--color-success-*`…), medidas (`--esp-*`, `--radio-*`, `--texto-*`) y el acento |
+| `css/identidad.css` | `.identidad`, `.verificado`, `.afiliacion` (aparte para llevarlo solo, como hace el chat) |
 | `css/componentes.css` | `.tarjeta`, `.boton-*`, `.insignia-*`, `.campo`, `.selector`, `.pestana(s)`, `.cifra`, `.rotulo-mayus`, `.item-menu`, `.modal`, `.barra-lateral` y `.menu-flotante`, cargadores (`.cargador-*`) y `.esqueleto`, foco visible con teclado |
 | `css/fuentes.css` + `fuentes/` | Obel Mono (cifras y rótulos), servida desde el paquete |
 | `tailwind/preset.cjs` | Preset para **Tailwind 3**: roles como utilidades (`bg-surface`, `text-ink`, `border-line`, `bg-strong`…), grises y familias de color que siguen al tema, escala del sistema |
@@ -15,7 +16,8 @@ CSS que nacieron en Bling Contable.
 | `colors.cjs` | Paleta institucional `BlingColors` (`bling-*`, `nc-*`); antes en `internal/packages/ui` |
 | `marca/` | **Fuente única de la marca**: `marca.json` (nombre, colores), `campana.png` y `logo.svg`. `marca/iconos/` son los favicons y el manifest generados |
 | `tema/` | Los temas en JS: `TEMAS`, `aplicarTema`, `temaGuardado`/`guardarTema` (`localStorage['bling-theme']`) y `scriptTemaInicial` para el `<head>` sin destello |
-| `react/` | Componentes React comunes: `<Logo>`, `<Cargador>`, `<PantallaDeCarga>`, `<ReportarProblema>` + `crearClienteReportes` |
+| `react/` | Componentes React comunes: `<Logo>`, `<Cargador>`, `<PantallaDeCarga>`, `<ReportarProblema>` + `crearClienteReportes`, `<Identidad>` |
+| `identidad/` | Tipos de verificado, insignias (SVG) y afiliación a empresa, sin React (para HTML a mano y React Native) |
 | `assets/logos/` | `BlingBellNoBg.png` y los logos `BlingLogoBlack/White.svg` |
 
 ## Instalación
@@ -85,6 +87,42 @@ React, en HTML o en cualquier framework; cada app pone sus enlaces:
   así que cada ítem lleva `title` o `aria-label`.
 - El menú de la cuenta va en `.menu-flotante` con filas `.item-menu`.
 - Fondo blanco en el tema claro (`--nc-bg-100`); el alto lo da el contenedor.
+
+## Identidad y verificados (0.10)
+
+Una sola forma de mostrar a una cuenta en todas las apps: foto, nombre y
+apellido, descripción, la **insignia de verificado** y, del mismo tamaño, el
+**logo de la empresa** cuando la cuenta es del equipo de una empresa con plan
+de equipo (como las afiliaciones de X).
+
+```jsx
+import { Identidad, NombreVerificado, InsigniaVerificado, Afiliacion } from '@blingcompany/bling-ui/react';
+
+<Identidad foto={u.avatar} nombre="Lucía" apellido="Fernández" alias="luciaf"
+           descripcion="Contadora pública" verificado={u.verificado} empresa={u.empresa}
+           tam="md" href="/u/luciaf" />
+
+<NombreVerificado nombre={autor} verificado="empresa" />   {/* una línea, sigue al texto */}
+```
+
+| `verificado` | Insignia | Roles del backend |
+|---|---|---|
+| `persona` | Roseta azul | `USER_PERSONAL_VERIFIED`, `USER_PERSONAL_APPROVED` |
+| `premium` | Roseta violeta de 12 puntas | `USER_PERSONAL_PREMIUM` |
+| `empresa` | Cuadrado dorado (y foto cuadrada) | `USER_BUSINESS_VERIFIED`, `_APPROVED`, `_PREMIUM` |
+| `oficial` | Escudo grafito | staff de Bling |
+
+- El backend manda `verificado` y `empresa` (`{ nombre, alias, logo }`) ya
+  resueltos. Para respuestas que sólo traen el rol: `tipoVerificado(rol, tipoCuenta)`
+  de `@blingcompany/bling-ui/identidad`. `is_verified` es el correo confirmado y
+  **no** cuenta como verificado.
+- Degradados fijos en los seis temas (`--verificado-<tipo>-desde/-medio/-hasta/-tilde`),
+  sin borde: la insignia se reconoce igual en todas partes. Cada tipo tiene además su forma.
+- Tamaños: `sm` (foto 24, insignia 12), `md` (32 y 14) y `lg` (48 y 18). Sin
+  `.identidad` alrededor, la insignia mide 1em del texto.
+- El nombre se recorta con «…»; la insignia y el logo nunca.
+- HTML a mano: `insigniaSVG(tipo, { tam })`. React Native: `INSIGNIAS[tipo]`
+  trae el trazado (caja de 24) y el degradado en hex.
 
 ## Cargadores
 
