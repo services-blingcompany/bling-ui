@@ -37,6 +37,7 @@ export function InsigniaVerificado({ tipo, tam, titulo, className }) {
       <defs>
         <linearGradient id={id} x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" style={{ stopColor: i.desde }} />
+          <stop offset="0.5" style={{ stopColor: i.medio }} />
           <stop offset="1" style={{ stopColor: i.hasta }} />
         </linearGradient>
       </defs>

@@ -15,11 +15,13 @@ export interface FormaInsignia {
   forma: string;
   /** Degradado del relleno como CSS (variable del tema con respaldo): arriba a la izquierda → abajo a la derecha. */
   desde: string;
+  medio: string;
   hasta: string;
   /** Los mismos colores en hex, para donde no hay CSS (React Native). */
   desdeRespaldo: string;
+  medioRespaldo: string;
   hastaRespaldo: string;
-  /** Color liso (el «hasta»), para donde no se puede degradar. */
+  /** Color liso (el del medio), para donde no se puede degradar. */
   fondo: string;
   fondoRespaldo: string;
   tilde: string;

@@ -116,7 +116,7 @@ import { Identidad, NombreVerificado, InsigniaVerificado, Afiliacion } from '@bl
   resueltos. Para respuestas que sólo traen el rol: `tipoVerificado(rol, tipoCuenta)`
   de `@blingcompany/bling-ui/identidad`. `is_verified` es el correo confirmado y
   **no** cuenta como verificado.
-- Degradados fijos en los seis temas (`--verificado-<tipo>-desde/-hasta/-tilde`),
+- Degradados fijos en los seis temas (`--verificado-<tipo>-desde/-medio/-hasta/-tilde`),
   sin borde: la insignia se reconoce igual en todas partes. Cada tipo tiene además su forma.
 - Tamaños: `sm` (foto 24, insignia 12), `md` (32 y 14) y `lg` (48 y 18). Sin
   `.identidad` alrededor, la insignia mide 1em del texto.

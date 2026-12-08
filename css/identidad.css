@@ -101,9 +101,9 @@ a.identidad:hover .identidad-nombre {
   text-decoration: none;
 }
 .afiliacion-inicial {
-  /* Sin logo: la inicial en la banda fuerte, que se lea como un logo chico. */
-  background-color: var(--color-strong);
-  color: var(--color-on-strong);
+  /* Sin logo: la inicial sobre un gris suave del tema, sin borde. */
+  background-color: var(--color-line);
+  color: var(--color-ink);
 }
 .afiliacion > img {
   width: 100%;

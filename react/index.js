@@ -866,48 +866,56 @@ var INSIGNIAS = {
   // Roseta de 8 puntas.
   persona: {
     forma: "M15.52 3.50A4.1 4.1 0 0 1 20.50 8.48A4.1 4.1 0 0 1 20.50 15.52A4.1 4.1 0 0 1 15.52 20.50A4.1 4.1 0 0 1 8.48 20.50A4.1 4.1 0 0 1 3.50 15.52A4.1 4.1 0 0 1 3.50 8.48A4.1 4.1 0 0 1 8.48 3.50A4.1 4.1 0 0 1 15.52 3.50Z",
-    desde: "var(--verificado-persona-desde, #4f9dff)",
-    hasta: "var(--verificado-persona-hasta, #1d4ed8)",
-    desdeRespaldo: "#4f9dff",
-    hastaRespaldo: "#1d4ed8",
-    fondo: "var(--verificado-persona-hasta, #1d4ed8)",
-    fondoRespaldo: "#1d4ed8",
+    desde: "var(--verificado-persona-desde, #7ab8f2)",
+    medio: "var(--verificado-persona-medio, #3f8ae0)",
+    hasta: "var(--verificado-persona-hasta, #2363c4)",
+    desdeRespaldo: "#7ab8f2",
+    medioRespaldo: "#3f8ae0",
+    hastaRespaldo: "#2363c4",
+    fondo: "var(--verificado-persona-medio, #3f8ae0)",
+    fondoRespaldo: "#3f8ae0",
     tilde: "var(--verificado-persona-tilde, #ffffff)",
     tildeRespaldo: "#ffffff"
   },
   // Roseta de 12 puntas, más fina.
   premium: {
     forma: "M14.43 2.92A2.7 2.7 0 0 1 18.65 5.35A2.7 2.7 0 0 1 21.08 9.57A2.7 2.7 0 0 1 21.08 14.43A2.7 2.7 0 0 1 18.65 18.65A2.7 2.7 0 0 1 14.43 21.08A2.7 2.7 0 0 1 9.57 21.08A2.7 2.7 0 0 1 5.35 18.65A2.7 2.7 0 0 1 2.92 14.43A2.7 2.7 0 0 1 2.92 9.57A2.7 2.7 0 0 1 5.35 5.35A2.7 2.7 0 0 1 9.57 2.92A2.7 2.7 0 0 1 14.43 2.92Z",
-    desde: "var(--verificado-premium-desde, #b57bff)",
-    hasta: "var(--verificado-premium-hasta, #6d28d9)",
-    desdeRespaldo: "#b57bff",
-    hastaRespaldo: "#6d28d9",
-    fondo: "var(--verificado-premium-hasta, #6d28d9)",
-    fondoRespaldo: "#6d28d9",
+    desde: "var(--verificado-premium-desde, #a56ab4)",
+    medio: "var(--verificado-premium-medio, #6d3f8d)",
+    hasta: "var(--verificado-premium-hasta, #3b2b6a)",
+    desdeRespaldo: "#a56ab4",
+    medioRespaldo: "#6d3f8d",
+    hastaRespaldo: "#3b2b6a",
+    fondo: "var(--verificado-premium-medio, #6d3f8d)",
+    fondoRespaldo: "#6d3f8d",
     tilde: "var(--verificado-premium-tilde, #ffffff)",
     tildeRespaldo: "#ffffff"
   },
-  // Cuadrado redondeado (la forma de las organizaciones), dorado.
+  // Cuadrado redondeado (la forma de las organizaciones), dorado (paleta Gold).
   empresa: {
     forma: "M8 3h8a5 5 0 0 1 5 5v8a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5V8a5 5 0 0 1 5-5Z",
-    desde: "var(--verificado-empresa-desde, #f9dc7a)",
-    hasta: "var(--verificado-empresa-hasta, #c8930c)",
-    desdeRespaldo: "#f9dc7a",
-    hastaRespaldo: "#c8930c",
-    fondo: "var(--verificado-empresa-hasta, #c8930c)",
-    fondoRespaldo: "#c8930c",
+    desde: "var(--verificado-empresa-desde, #f6e7b8)",
+    medio: "var(--verificado-empresa-medio, #ddb866)",
+    hasta: "var(--verificado-empresa-hasta, #a87b2c)",
+    desdeRespaldo: "#f6e7b8",
+    medioRespaldo: "#ddb866",
+    hastaRespaldo: "#a87b2c",
+    fondo: "var(--verificado-empresa-medio, #ddb866)",
+    fondoRespaldo: "#ddb866",
     tilde: "var(--verificado-empresa-tilde, #3d2a00)",
     tildeRespaldo: "#3d2a00"
   },
   // Escudo, grafito.
   oficial: {
     forma: "M12 2.2l7.6 2.9a1.4 1.4 0 0 1 .9 1.3v5.1c0 4.8-3.3 8.7-8.1 10.3a1.3 1.3 0 0 1-.8 0C6.8 20.2 3.5 16.3 3.5 11.5V6.4a1.4 1.4 0 0 1 .9-1.3Z",
-    desde: "var(--verificado-oficial-desde, #7c8aa0)",
-    hasta: "var(--verificado-oficial-hasta, #1f2937)",
-    desdeRespaldo: "#7c8aa0",
-    hastaRespaldo: "#1f2937",
-    fondo: "var(--verificado-oficial-hasta, #1f2937)",
-    fondoRespaldo: "#1f2937",
+    desde: "var(--verificado-oficial-desde, #a9adb2)",
+    medio: "var(--verificado-oficial-medio, #6b7076)",
+    hasta: "var(--verificado-oficial-hasta, #3a3e43)",
+    desdeRespaldo: "#a9adb2",
+    medioRespaldo: "#6b7076",
+    hastaRespaldo: "#3a3e43",
+    fondo: "var(--verificado-oficial-medio, #6b7076)",
+    fondoRespaldo: "#6b7076",
     tilde: "var(--verificado-oficial-tilde, #ffffff)",
     tildeRespaldo: "#ffffff"
   }
@@ -948,6 +956,7 @@ function InsigniaVerificado({ tipo, tam, titulo, className }) {
     /* @__PURE__ */ jsx3("title", { children: rotulo }),
     /* @__PURE__ */ jsx3("defs", { children: /* @__PURE__ */ jsxs3("linearGradient", { id, x1: "0", y1: "0", x2: "1", y2: "1", children: [
       /* @__PURE__ */ jsx3("stop", { offset: "0", style: { stopColor: i.desde } }),
+      /* @__PURE__ */ jsx3("stop", { offset: "0.5", style: { stopColor: i.medio } }),
       /* @__PURE__ */ jsx3("stop", { offset: "1", style: { stopColor: i.hasta } })
     ] }) }),
     /* @__PURE__ */ jsx3("path", { d: i.forma, fill: `url(#${id})`, style: { stroke: "none" } }),
