@@ -7,6 +7,7 @@ var LOGO_SVG = '<g id="c" data-name="a"><path fill="currentColor" d="M.02,32.33V
 
 // react-src/iconosApps.js
 var ID_ICONO = "%ID%";
+var APPS_CON_ICONO = ["chat", "cloud", "jobs", "contable"];
 var ICONOS_APPS = {
   "chat": {
     "nombre": "Bling Chat",
@@ -1055,7 +1056,6 @@ function Logo({ alto = 28, titulo = marca_default.nombre, className, style }) {
     }
   );
 }
-var APPS_CON_ICONO = Object.freeze(Object.keys(ICONOS_APPS));
 var ESCAPES = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" };
 var escapar = (texto) => String(texto).replace(/[&<>"]/g, (c) => ESCAPES[c]);
 function IconoApp({ app, tam = 24, titulo, className, style }) {

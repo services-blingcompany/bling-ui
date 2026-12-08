@@ -34,7 +34,7 @@ export function Logo({ alto = 28, titulo = marca.nombre, className, style }) {
 /* ── Íconos de las apps ───────────────────────────────────────────────── */
 
 /** Apps con ícono propio: los valores que acepta `<IconoApp app>`. */
-export const APPS_CON_ICONO = Object.freeze(Object.keys(ICONOS_APPS));
+export { APPS_CON_ICONO } from './iconosApps.js';
 
 const ESCAPES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' };
 const escapar = (texto) => String(texto).replace(/[&<>"]/g, (c) => ESCAPES[c]);

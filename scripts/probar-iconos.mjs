@@ -60,5 +60,18 @@ for (const svg of doble.match(/<svg[\s\S]*?<\/svg>/g)) {
 // Una app sin ícono no rompe: no dibuja nada.
 ok(renderToStaticMarkup(h(r.IconoApp, { app: 'no-existe' })) === '', 'app sin ícono → nada');
 
+// Una app que usa sólo <Logo> no carga los íconos en su bundle.
+const { build } = await import('esbuild');
+const soloLogo = await build({
+  stdin: { contents: "import { Logo } from './react/index.js'; console.log(Logo);", resolveDir: raiz, loader: 'js' },
+  bundle: true,
+  format: 'esm',
+  write: false,
+  external: ['react', 'react/jsx-runtime'],
+  logLevel: 'silent',
+});
+const salida = soloLogo.outputFiles[0].text;
+ok(!salida.includes('%ID%') && !salida.includes('Bling Contable'), 'los íconos se descartan del bundle si no se usan');
+
 console.log(mal ? `iconos: ${mal} fallas` : `iconos: ok (${lista.length} apps)`);
 process.exit(mal ? 1 : 0);

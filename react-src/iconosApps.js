@@ -1,5 +1,7 @@
 // Generado por scripts/generar-marca.mjs desde marca/apps/. No editar a mano.
 export const ID_ICONO = "%ID%";
+// Lista literal (no Object.keys): así el bundler descarta los íconos en las apps que no los usan.
+export const APPS_CON_ICONO = ["chat","cloud","jobs","contable"];
 export const ICONOS_APPS = {
   "chat": {
     "nombre": "Bling Chat",

@@ -35,6 +35,8 @@ export function moduloIconosApps(raiz) {
   return (
     '// Generado por scripts/generar-marca.mjs desde marca/apps/. No editar a mano.\n' +
     `export const ID_ICONO = ${JSON.stringify(ID_ICONO)};\n` +
+    '// Lista literal (no Object.keys): así el bundler descarta los íconos en las apps que no los usan.\n' +
+    `export const APPS_CON_ICONO = ${JSON.stringify(Object.keys(iconos))};\n` +
     `export const ICONOS_APPS = ${JSON.stringify(iconos, null, 2)};\n`
   );
 }
