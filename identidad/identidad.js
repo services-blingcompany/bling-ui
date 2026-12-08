@@ -74,8 +74,8 @@ export const INSIGNIAS = {
     hastaRespaldo: '#a87b2c',
     fondo: 'var(--verificado-empresa-medio, #ddb866)',
     fondoRespaldo: '#ddb866',
-    tilde: 'var(--verificado-empresa-tilde, #3d2a00)',
-    tildeRespaldo: '#3d2a00',
+    tilde: 'var(--verificado-empresa-tilde, #ffffff)',
+    tildeRespaldo: '#ffffff',
   },
   // Escudo, grafito.
   oficial: {
