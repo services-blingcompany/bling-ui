@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+  <defs>
+    <mask id="bling-cloud-contour-mask" maskUnits="userSpaceOnUse" x="-24" y="-24" width="72" height="72">
+      <rect x="-24" y="-24" width="72" height="72" fill="black" />
+      <circle cx="6" cy="14" r="3" stroke="white" stroke-width="3" fill="white" />
+      <circle cx="19" cy="14" r="3" stroke="white" stroke-width="3" fill="white" />
+      <circle cx="10" cy="10" r="2" stroke="white" stroke-width="3" fill="white" />
+      <circle cx="12" cy="14" r="4.243" stroke="white" stroke-width="3" fill="white" />
+      <circle cx="14" cy="10" r="2.828" stroke="white" stroke-width="3" fill="white" />
+      <circle cx="6" cy="14" r="3" stroke="none" fill="black" />
+      <circle cx="19" cy="14" r="3" stroke="none" fill="black" />
+      <circle cx="10" cy="10" r="2" stroke="none" fill="black" />
+      <circle cx="12" cy="14" r="4.243" stroke="none" fill="black" />
+      <circle cx="14" cy="10" r="2.828" stroke="none" fill="black" />
+    </mask>
+  </defs>
+  <g mask="url(#bling-cloud-contour-mask)">
+    <circle cx="6" cy="14" r="3" stroke="currentColor" stroke-width="3" fill="currentColor" />
+    <circle cx="19" cy="14" r="3" stroke="currentColor" stroke-width="3" fill="currentColor" />
+    <circle cx="10" cy="10" r="2" stroke="currentColor" stroke-width="3" fill="currentColor" />
+    <circle cx="12" cy="14" r="4.243" stroke="currentColor" stroke-width="3" fill="currentColor" />
+    <circle cx="14" cy="10" r="2.828" stroke="currentColor" stroke-width="3" fill="currentColor" />
+  </g>
+</svg>

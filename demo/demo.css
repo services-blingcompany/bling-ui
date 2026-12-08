@@ -308,3 +308,8 @@ svg {
 .demo-identidades { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--esp-6); margin-top: var(--esp-4); }
 .demo-identidad { display: flex; flex-direction: column; gap: var(--esp-3); min-width: 0; max-width: 340px; }
 .demo-insignia { display: inline-flex; align-items: center; gap: var(--esp-2); }
+
+/* Íconos de apps */
+.demo-iconos-apps { display: grid; gap: var(--esp-3); margin-top: var(--esp-4); }
+.demo-icono-app { display: grid; grid-template-columns: repeat(5, 48px); align-items: center; justify-items: center; gap: var(--esp-1) var(--esp-2); }
+.demo-icono-app > .rotulo { grid-column: 1 / -1; justify-self: start; }

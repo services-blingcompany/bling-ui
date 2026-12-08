@@ -1,0 +1,762 @@
+{
+  "format": "forma-pack",
+  "version": 1,
+  "exportedAt": "2026-12-08T16:00:54.658Z",
+  "pack": {
+    "id": "pack-default",
+    "name": "bling-company-logos",
+    "icons": [
+      {
+        "id": "icon-1796742890032-jgot",
+        "name": "bling-chat",
+        "gridSize": 24,
+        "elements": [
+          {
+            "id": "el-1796684798135-mxvva",
+            "type": "circle",
+            "name": "Metaball",
+            "points": [
+              {
+                "x": 7,
+                "y": 12
+              },
+              {
+                "x": 8.5,
+                "y": 12
+              }
+            ],
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fill": "#0A0A0A",
+            "strokeLinecap": "round",
+            "strokeLinejoin": "round",
+            "opacity": 1,
+            "visible": true,
+            "metaballIsolate": false,
+            "metaballSpread": 3.2
+          },
+          {
+            "id": "el-1796684799215-rcald",
+            "type": "circle",
+            "name": "Metaball",
+            "points": [
+              {
+                "x": 12,
+                "y": 12
+              },
+              {
+                "x": 13.5,
+                "y": 12
+              }
+            ],
+            "stroke": "none",
+            "strokeWidth": 0.25,
+            "fill": "#0A0A0A",
+            "strokeLinecap": "round",
+            "strokeLinejoin": "round",
+            "opacity": 1,
+            "visible": true,
+            "metaballIsolate": false,
+            "metaballSpread": 3.2
+          },
+          {
+            "id": "el-1796684800383-ozssa",
+            "type": "circle",
+            "name": "Metaball",
+            "points": [
+              {
+                "x": 17,
+                "y": 12
+              },
+              {
+                "x": 18.5,
+                "y": 12
+              }
+            ],
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fill": "#0A0A0A",
+            "strokeLinecap": "round",
+            "strokeLinejoin": "round",
+            "opacity": 1,
+            "visible": true,
+            "metaballIsolate": false,
+            "metaballSpread": 3.2
+          },
+          {
+            "id": "el-1796685047743-bulj3",
+            "type": "path",
+            "name": "Trazo",
+            "points": [
+              {
+                "x": 3,
+                "y": 6
+              },
+              {
+                "x": 21,
+                "y": 6
+              },
+              {
+                "x": 21,
+                "y": 18
+              },
+              {
+                "x": 14,
+                "y": 18
+              },
+              {
+                "x": 12,
+                "y": 21
+              },
+              {
+                "x": 10,
+                "y": 18
+              },
+              {
+                "x": 3,
+                "y": 18
+              }
+            ],
+            "vertexRadii": [
+              3,
+              3,
+              3.36,
+              0,
+              0,
+              0,
+              3
+            ],
+            "closed": true,
+            "stroke": "#0A0A0A",
+            "strokeWidth": 1.75,
+            "fill": "none",
+            "strokeLinecap": "round",
+            "strokeLinejoin": "round",
+            "opacity": 1,
+            "visible": true,
+            "metaballIsolate": true
+          }
+        ],
+        "magneticStyle": "metaball",
+        "metaballSpread": 2.8,
+        "updatedAt": "2026-12-08T15:14:50.032Z"
+      },
+      {
+        "id": "icon-1796743479865-ac5k",
+        "name": "bling-cloud",
+        "gridSize": 24,
+        "elements": [
+          {
+            "id": "el-1796683384616-dpr16",
+            "type": "circle",
+            "name": "Metaball",
+            "points": [
+              {
+                "x": 6,
+                "y": 14
+              },
+              {
+                "x": 9,
+                "y": 14
+              }
+            ],
+            "stroke": "#0A0A0A",
+            "strokeWidth": 1.75,
+            "fill": "none",
+            "strokeLinecap": "round",
+            "strokeLinejoin": "round",
+            "opacity": 1,
+            "visible": true,
+            "metaballIsolate": false
+          },
+          {
+            "id": "el-1796683409624-7mjzi",
+            "type": "circle",
+            "name": "Metaball",
+            "points": [
+              {
+                "x": 19,
+                "y": 14
+              },
+              {
+                "x": 22,
+                "y": 14
+              }
+            ],
+            "stroke": "#0A0A0A",
+            "strokeWidth": 1.75,
+            "fill": "none",
+            "strokeLinecap": "round",
+            "strokeLinejoin": "round",
+            "opacity": 1,
+            "visible": true,
+            "metaballIsolate": false
+          },
+          {
+            "id": "el-1796683865999-7icz6",
+            "type": "circle",
+            "name": "Metaball",
+            "points": [
+              {
+                "x": 10,
+                "y": 10
+              },
+              {
+                "x": 12,
+                "y": 10
+              }
+            ],
+            "stroke": "#0A0A0A",
+            "strokeWidth": 1.75,
+            "fill": "none",
+            "strokeLinecap": "round",
+            "strokeLinejoin": "round",
+            "opacity": 1,
+            "visible": true,
+            "metaballIsolate": false
+          },
+          {
+            "id": "el-1796683809751-qg0fn",
+            "type": "circle",
+            "name": "Metaball",
+            "points": [
+              {
+                "x": 12,
+                "y": 14
+              },
+              {
+                "x": 15,
+                "y": 17
+              }
+            ],
+            "stroke": "#0A0A0A",
+            "strokeWidth": 1.75,
+            "fill": "none",
+            "strokeLinecap": "round",
+            "strokeLinejoin": "round",
+            "opacity": 1,
+            "visible": true,
+            "metaballIsolate": false
+          },
+          {
+            "id": "el-1796683212720-wj1pe",
+            "type": "circle",
+            "name": "Círculo",
+            "points": [
+              {
+                "x": 14,
+                "y": 10
+              },
+              {
+                "x": 12,
+                "y": 12
+              }
+            ],
+            "stroke": "#0A0A0A",
+            "strokeWidth": 1.75,
+            "fill": "none",
+            "strokeLinecap": "round",
+            "strokeLinejoin": "round",
+            "opacity": 1,
+            "visible": true,
+            "metaballIsolate": false
+          }
+        ],
+        "magneticStyle": "contour",
+        "metaballSpread": 1.2,
+        "contourStrokeWidth": 1.5,
+        "contourWithMetaball": false,
+        "updatedAt": "2026-12-08T15:24:39.865Z"
+      },
+      {
+        "id": "icon-1796744790281-6ajj",
+        "name": "bling-jobs",
+        "gridSize": 24,
+        "elements": [
+          {
+            "id": "el-1796744200512-2aua9",
+            "type": "path",
+            "name": "Trazo",
+            "points": [
+              {
+                "x": 8,
+                "y": 8
+              },
+              {
+                "x": 8,
+                "y": 4
+              },
+              {
+                "x": 16,
+                "y": 4
+              },
+              {
+                "x": 16,
+                "y": 8
+              }
+            ],
+            "closed": false,
+            "stroke": "#0A0A0A",
+            "strokeWidth": 1.75,
+            "fill": "none",
+            "strokeLinecap": "round",
+            "strokeLinejoin": "round",
+            "opacity": 1,
+            "visible": true,
+            "vertexRadii": [
+              0,
+              2.4,
+              2.4,
+              0
+            ],
+            "metaballIsolate": true
+          },
+          {
+            "id": "el-1796744361040-rbrzw",
+            "type": "rect",
+            "name": "Cuadrado",
+            "points": [
+              {
+                "x": 11,
+                "y": 11
+              },
+              {
+                "x": 13,
+                "y": 14
+              }
+            ],
+            "stroke": "#0A0A0A",
+            "strokeWidth": 1.75,
+            "fill": "none",
+            "strokeLinecap": "round",
+            "strokeLinejoin": "round",
+            "cornerRadius": 0,
+            "opacity": 1,
+            "visible": true,
+            "metaballIsolate": false
+          },
+          {
+            "id": "el-1796744618216-cwc2t",
+            "type": "path",
+            "name": "Trazo",
+            "points": [
+              {
+                "x": 10,
+                "y": 12
+              },
+              {
+                "x": 4,
+                "y": 10
+              },
+              {
+                "x": 4,
+                "y": 7
+              },
+              {
+                "x": 20,
+                "y": 7
+              },
+              {
+                "x": 20,
+                "y": 10
+              },
+              {
+                "x": 14,
+                "y": 12
+              }
+            ],
+            "closed": false,
+            "stroke": "#0A0A0A",
+            "strokeWidth": 1.75,
+            "fill": "none",
+            "strokeLinecap": "round",
+            "strokeLinejoin": "round",
+            "opacity": 1,
+            "visible": true,
+            "metaballIsolate": true,
+            "vertexRadii": [
+              0,
+              0,
+              2.4,
+              2.4,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "el-1796744648336-by4py",
+            "type": "path",
+            "name": "Trazo",
+            "points": [
+              {
+                "x": 10,
+                "y": 12
+              },
+              {
+                "x": 4,
+                "y": 10
+              },
+              {
+                "x": 4,
+                "y": 18
+              },
+              {
+                "x": 20,
+                "y": 18
+              },
+              {
+                "x": 20,
+                "y": 10
+              },
+              {
+                "x": 14,
+                "y": 12
+              }
+            ],
+            "closed": false,
+            "stroke": "#0A0A0A",
+            "strokeWidth": 1.75,
+            "fill": "none",
+            "strokeLinecap": "round",
+            "strokeLinejoin": "round",
+            "opacity": 1,
+            "visible": true,
+            "metaballIsolate": true,
+            "vertexRadii": [
+              0,
+              0,
+              2.88,
+              2.88,
+              0,
+              0
+            ]
+          }
+        ],
+        "magneticStyle": "contour",
+        "metaballSpread": 1.85,
+        "contourStrokeWidth": 1.5,
+        "contourWithMetaball": false,
+        "updatedAt": "2026-12-08T15:46:30.281Z"
+      },
+      {
+        "id": "icon-1796745311832-ttay",
+        "name": "bling-contable",
+        "gridSize": 24,
+        "elements": [
+          {
+            "id": "el-1796744884424-q9ty4",
+            "type": "path",
+            "name": "Línea",
+            "points": [
+              {
+                "x": 10,
+                "y": 14
+              },
+              {
+                "x": 10,
+                "y": 14
+              }
+            ],
+            "stroke": "#0A0A0A",
+            "strokeWidth": 1.75,
+            "fill": "none",
+            "strokeLinecap": "round",
+            "strokeLinejoin": "round",
+            "opacity": 1,
+            "visible": true,
+            "closed": false,
+            "metaballSpread": 1.6,
+            "metaballIsolate": false
+          },
+          {
+            "id": "el-1796744885432-m17n0",
+            "type": "line",
+            "name": "Línea",
+            "points": [
+              {
+                "x": 10,
+                "y": 17
+              },
+              {
+                "x": 10,
+                "y": 18
+              }
+            ],
+            "stroke": "#0A0A0A",
+            "strokeWidth": 1.75,
+            "fill": "none",
+            "strokeLinecap": "round",
+            "strokeLinejoin": "round",
+            "opacity": 1,
+            "visible": true
+          },
+          {
+            "id": "el-1796744886312-0vbj5",
+            "type": "path",
+            "name": "Línea",
+            "points": [
+              {
+                "x": 6,
+                "y": 16
+              },
+              {
+                "x": 6,
+                "y": 18
+              }
+            ],
+            "stroke": "#0A0A0A",
+            "strokeWidth": 1.75,
+            "fill": "none",
+            "strokeLinecap": "round",
+            "strokeLinejoin": "round",
+            "opacity": 1,
+            "visible": true,
+            "closed": false,
+            "metaballSpread": 1.5,
+            "metaballIsolate": false
+          },
+          {
+            "id": "el-1796744889576-oysea",
+            "type": "line",
+            "name": "Línea",
+            "points": [
+              {
+                "x": 14,
+                "y": 12
+              },
+              {
+                "x": 14,
+                "y": 12
+              }
+            ],
+            "stroke": "#0A0A0A",
+            "strokeWidth": 1.75,
+            "fill": "none",
+            "strokeLinecap": "round",
+            "strokeLinejoin": "round",
+            "opacity": 1,
+            "visible": true
+          },
+          {
+            "id": "el-1796744890400-ajk81",
+            "type": "line",
+            "name": "Línea",
+            "points": [
+              {
+                "x": 14,
+                "y": 14
+              },
+              {
+                "x": 14,
+                "y": 15
+              }
+            ],
+            "stroke": "#0A0A0A",
+            "strokeWidth": 1.75,
+            "fill": "none",
+            "strokeLinecap": "round",
+            "strokeLinejoin": "round",
+            "opacity": 1,
+            "visible": true
+          },
+          {
+            "id": "el-1796744891472-4qqkc",
+            "type": "line",
+            "name": "Línea",
+            "points": [
+              {
+                "x": 14,
+                "y": 17
+              },
+              {
+                "x": 14,
+                "y": 18
+              }
+            ],
+            "stroke": "#0A0A0A",
+            "strokeWidth": 1.75,
+            "fill": "none",
+            "strokeLinecap": "round",
+            "strokeLinejoin": "round",
+            "opacity": 1,
+            "visible": true
+          },
+          {
+            "id": "el-1796744897896-zbw3w",
+            "type": "path",
+            "name": "Línea",
+            "points": [
+              {
+                "x": 18,
+                "y": 10
+              },
+              {
+                "x": 18,
+                "y": 10
+              },
+              {
+                "x": 18,
+                "y": 10
+              }
+            ],
+            "stroke": "#0A0A0A",
+            "strokeWidth": 1.75,
+            "fill": "none",
+            "strokeLinecap": "round",
+            "strokeLinejoin": "round",
+            "opacity": 1,
+            "visible": true,
+            "closed": false
+          },
+          {
+            "id": "el-1796744899144-bvur0",
+            "type": "line",
+            "name": "Línea",
+            "points": [
+              {
+                "x": 18,
+                "y": 13
+              },
+              {
+                "x": 18,
+                "y": 14
+              }
+            ],
+            "stroke": "#0A0A0A",
+            "strokeWidth": 1.75,
+            "fill": "none",
+            "strokeLinecap": "round",
+            "strokeLinejoin": "round",
+            "opacity": 1,
+            "visible": true
+          },
+          {
+            "id": "el-1796744899912-1lxek",
+            "type": "path",
+            "name": "Línea",
+            "points": [
+              {
+                "x": 18,
+                "y": 17
+              },
+              {
+                "x": 18,
+                "y": 18
+              }
+            ],
+            "stroke": "#0A0A0A",
+            "strokeWidth": 1.75,
+            "fill": "none",
+            "strokeLinecap": "round",
+            "strokeLinejoin": "round",
+            "opacity": 1,
+            "visible": true,
+            "closed": false
+          },
+          {
+            "id": "el-1796745043200-olkbh",
+            "type": "circle",
+            "name": "Metaball",
+            "points": [
+              {
+                "x": 6,
+                "y": 12
+              },
+              {
+                "x": 7,
+                "y": 12
+              }
+            ],
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fill": "#0A0A0A",
+            "strokeLinecap": "round",
+            "strokeLinejoin": "round",
+            "opacity": 1,
+            "visible": true,
+            "metaballIsolate": false,
+            "metaballSpread": 2.45
+          },
+          {
+            "id": "el-1796745044096-1vgma",
+            "type": "circle",
+            "name": "Metaball",
+            "points": [
+              {
+                "x": 10,
+                "y": 10
+              },
+              {
+                "x": 11,
+                "y": 10
+              }
+            ],
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fill": "#0A0A0A",
+            "strokeLinecap": "round",
+            "strokeLinejoin": "round",
+            "opacity": 1,
+            "visible": true,
+            "metaballSpread": 2.65,
+            "metaballIsolate": false
+          },
+          {
+            "id": "el-1796745045216-e5axl",
+            "type": "circle",
+            "name": "Metaball",
+            "points": [
+              {
+                "x": 14,
+                "y": 7
+              },
+              {
+                "x": 15,
+                "y": 7
+              }
+            ],
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fill": "#0A0A0A",
+            "strokeLinecap": "round",
+            "strokeLinejoin": "round",
+            "opacity": 1,
+            "visible": true,
+            "metaballIsolate": false,
+            "metaballSpread": 2.55
+          },
+          {
+            "id": "el-1796745045880-y73gs",
+            "type": "circle",
+            "name": "Metaball",
+            "points": [
+              {
+                "x": 18,
+                "y": 6
+              },
+              {
+                "x": 19,
+                "y": 6
+              }
+            ],
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fill": "#0A0A0A",
+            "strokeLinecap": "round",
+            "strokeLinejoin": "round",
+            "opacity": 1,
+            "visible": true,
+            "metaballSpread": 1.8,
+            "metaballIsolate": false
+          }
+        ],
+        "magneticStyle": "metaball",
+        "metaballSpread": 1.85,
+        "contourStrokeWidth": 1.5,
+        "contourWithMetaball": false,
+        "updatedAt": "2026-12-08T15:55:11.832Z"
+      }
+    ],
+    "updatedAt": "2026-12-08T15:55:11.832Z"
+  }
+}

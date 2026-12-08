@@ -3,12 +3,13 @@
  * Usan las clases de css/componentes.css (.modal, .velo, .campo, .boton-*,
  * .cargador-*), así que siguen el tema activo sin configurar nada.
  *
- *   import { Logo, Cargador, PantallaDeCarga, ReportarProblema, crearClienteReportes } from '@blingcompany/bling-ui/react';
+ *   import { Logo, IconoApp, Cargador, PantallaDeCarga, ReportarProblema, crearClienteReportes } from '@blingcompany/bling-ui/react';
  *
  * Se compila a react/index.js con `npm run build:react` (React queda externo).
  */
 import { useEffect, useId, useRef, useState } from 'react';
 import { LOGO_SVG, VIEWBOX } from './logoTrazos.js';
+import { ICONOS_APPS, ID_ICONO } from './iconosApps.js';
 import marca from '../marca/marca.json';
 
 /* ── Logo ─────────────────────────────────────────────────────────────── */
@@ -26,6 +27,40 @@ export function Logo({ alto = 28, titulo = marca.nombre, className, style }) {
       className={className}
       style={style}
       dangerouslySetInnerHTML={{ __html: `<title>${titulo}</title>${LOGO_SVG}` }}
+    />
+  );
+}
+
+/* ── Íconos de las apps ───────────────────────────────────────────────── */
+
+/** Apps con ícono propio: los valores que acepta `<IconoApp app>`. */
+export const APPS_CON_ICONO = Object.freeze(Object.keys(ICONOS_APPS));
+
+const ESCAPES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' };
+const escapar = (texto) => String(texto).replace(/[&<>"]/g, (c) => ESCAPES[c]);
+
+/**
+ * Ícono de una app del ecosistema (marca/apps/), en el color del texto.
+ * Sin `titulo` es decorativo (va junto al nombre escrito); con `titulo` lo
+ * anuncian los lectores de pantalla. Contable se lee bien desde 20 px.
+ */
+export function IconoApp({ app, tam = 24, titulo, className, style }) {
+  // Id propio por copia: dos íconos iguales en la página no comparten máscara.
+  const idUnico = useId().replace(/[^\w-]/g, '');
+  const icono = ICONOS_APPS[app];
+  if (!icono) return null;
+  const cuerpo = icono.cuerpo.replaceAll(ID_ICONO, `icono-${app}-${idUnico}`);
+  const accesible = titulo ? { role: 'img', 'aria-label': titulo } : { 'aria-hidden': true };
+  return (
+    <svg
+      viewBox={icono.viewBox}
+      width={tam}
+      height={tam}
+      fill="none"
+      className={className}
+      style={style}
+      {...accesible}
+      dangerouslySetInnerHTML={{ __html: (titulo ? `<title>${escapar(titulo)}</title>` : '') + cuerpo }}
     />
   );
 }

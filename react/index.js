@@ -5,6 +5,31 @@ import { useEffect as useEffect3, useId as useId3, useRef as useRef3, useState a
 var VIEWBOX = "0 0 108.42 43.42";
 var LOGO_SVG = '<g id="c" data-name="a"><path fill="currentColor" d="M.02,32.33V0H12.51c3.01,0,5.28,.75,6.79,2.25,1.53,1.5,2.29,3.56,2.29,6.18,0,1.63-.28,2.96-.83,4-.55,1.04-1.46,1.93-2.72,2.65,2.08,.41,3.58,1.08,4.49,2.01,1.39,1.42,2.08,3.44,2.08,6.06s-.87,4.73-2.63,6.37c-1.97,1.86-4.81,2.79-8.52,2.79H0l.02,.02ZM8.42,12.72h1.54c1.28,0,2.26-.27,2.93-.81,.68-.54,1.02-1.32,1.02-2.35s-.33-1.81-1.01-2.35c-.67-.54-1.65-.81-2.95-.81h-1.54v6.32Zm0,13.08h1.87c1.86,0,3.24-.2,4.14-.59,.52-.24,.94-.61,1.24-1.13,.31-.51,.46-1.09,.46-1.72,0-1.31-.54-2.24-1.61-2.79-.47-.25-.98-.41-1.53-.49-.55-.07-1.5-.11-2.85-.11h-1.73v6.82h0Z"/><path fill="currentColor" d="M37.01,0V32.33h-7.76V0h7.76Z"/><path fill="currentColor" d="M50.04,12.72v19.61h-7.76V12.72h7.76Z"/><path fill="currentColor" d="M108.42,10.35V30.82c0,3-.37,5.2-1.11,6.59-1.17,2.21-2.92,3.82-5.25,4.83-1.8,.79-3.94,1.18-6.41,1.18-4.29,0-7.64-1.28-10.06-3.84-1.29-1.37-2.08-2.9-2.37-4.57h8.73c.52,1.47,1.75,2.2,3.69,2.2,1.56,0,2.79-.47,3.68-1.4s1.34-2.21,1.34-3.84v-2.08c-1.17,1.07-2.26,1.82-3.28,2.25s-2.23,.64-3.63,.64c-3.6,0-6.43-1.31-8.5-3.93-1.53-1.94-2.3-4.33-2.3-7.18,0-3.6,1.14-6.53,3.43-8.79,2.13-2.1,4.71-3.15,7.74-3.15,1.4,0,2.61,.23,3.63,.67,1.02,.45,1.98,1.2,2.9,2.24v-2.3h7.77Zm-12.4,5.93c-1.39,0-2.56,.49-3.53,1.47-.98,.98-1.47,2.14-1.47,3.48,0,1.42,.49,2.62,1.47,3.6,.96,.98,2.14,1.47,3.55,1.47s2.55-.49,3.53-1.47,1.47-2.16,1.47-3.55-.48-2.57-1.44-3.53-2.15-1.45-3.57-1.47h0Z"/><path fill="currentColor" d="M46.16,0c1.21,0,2.25,.43,3.1,1.28,.85,.85,1.28,1.88,1.28,3.08s-.43,2.25-1.28,3.1-1.88,1.28-3.08,1.28-2.26-.43-3.1-1.28c-.85-.87-1.28-1.92-1.28-3.15s.43-2.18,1.28-3.02,1.88-1.28,3.08-1.29Z"/><g transform="translate(41.209239 -5.170848) scale(0.078747)" style="fill:var(--nc-brand,#fc0)"><path d="M372.13,493.17c0,12.6-5.11,24.01-13.36,32.25-8.25,8.25-19.65,13.36-32.25,13.36s-24.01-5.11-32.25-13.36c-8.25-8.25-13.36-19.65-13.36-32.25,0-1.83,.1-3.62,.32-5.39,14.53,3.5,29.71,5.34,45.31,5.34s30.77-1.84,45.31-5.34c.22,1.77,.32,3.57,.32,5.39h-.04Z"/><path d="M277.86,149.16c-15.89,5.13-30.69,12.69-43.94,22.27-3.95,2.84-7.76,5.87-11.42,9.07-5.48,4.77-10.63,9.92-15.41,15.41-2.87,3.3-5.62,6.71-8.21,10.25-7.86,10.68-14.41,22.39-19.42,34.88-1.19,2.95-2.28,5.95-3.29,9l-33.17-10.8c.19-.58,.37-1.15,.57-1.72,5.96-17.49,14.37-33.86,24.81-48.69l2.28-3.18c11.94-16.27,26.37-30.6,42.74-42.42l4.8-3.37c13.15-8.92,27.46-16.26,42.64-21.74l6.22-2.12,10.77,33.17h.03Z"/><path d="M510,239.24l-33.17,10.78c-1-3.05-2.1-6.05-3.29-9-5.01-12.49-11.56-24.2-19.41-34.88-2.59-3.53-5.33-6.94-8.21-10.24-4.77-5.48-9.93-10.64-15.41-15.41-3.67-3.2-7.47-6.22-11.42-9.07-13.25-9.58-28.05-17.15-43.94-22.27l10.78-33.15,6.22,2.12c15.19,5.48,29.49,12.82,42.64,21.74l4.8,3.37c8.38,6.06,16.25,12.76,23.54,20.05,6.95,6.95,13.37,14.43,19.2,22.38,.78,1.06,1.54,2.12,2.3,3.21,10.43,14.82,18.82,31.18,24.78,48.66,.2,.57,.38,1.14,.57,1.72h.02Z"/><path d="M473.55,405.7v70.04H179.45v-70.04l18.44-13.38,9.2-6.68v-86.76c.1-12.85,2.25-25.22,6.11-36.81,.25-.75,.51-1.49,.77-2.23s.53-1.48,.81-2.21c.5-1.3,1.01-2.6,1.55-3.89,.16-.39,.33-.79,.51-1.18,.18-.44,.37-.88,.57-1.31,.24-.53,.49-1.08,.73-1.61,.31-.65,.62-1.3,.94-1.95,.32-.66,.65-1.31,.98-1.97h0c.37-.74,.75-1.46,1.14-2.18,.37-.7,.76-1.4,1.15-2.1l.06-.11c.37-.64,.73-1.27,1.1-1.91,.05-.07,.08-.15,.13-.22,.26-.44,.53-.89,.8-1.33,1.83-3.03,3.82-5.96,5.91-8.8,7.38-10.01,16.3-18.82,26.4-26.09,9.99-7.19,21.13-12.88,33.1-16.72,11.54-3.72,23.84-5.72,36.6-5.72s25.06,2,36.6,5.72c11.96,3.85,23.11,9.54,33.09,16.72,5.25,3.78,10.18,7.96,14.74,12.53,4.22,4.22,8.12,8.75,11.67,13.56,7.35,9.94,13.19,21.07,17.18,33.03,3.87,11.59,6.01,23.96,6.11,36.81v86.76l9.2,6.67,18.43,13.39,.02-.04h.06Z"/></g></g>';
 
+// react-src/iconosApps.js
+var ID_ICONO = "%ID%";
+var ICONOS_APPS = {
+  "chat": {
+    "nombre": "Bling Chat",
+    "viewBox": "0 0 24 24",
+    "cuerpo": '<path d="M 8.061 13.061 C 8.936 12.186 10.064 12.186 10.939 13.061 L 10.939 10.939 C 10.064 11.814 8.936 11.814 8.061 10.939 Z" fill="currentColor" stroke="none" /><path d="M 13.061 13.061 C 13.936 12.186 15.064 12.186 15.939 13.061 L 15.939 10.939 C 15.064 11.814 13.936 11.814 13.061 10.939 Z" fill="currentColor" stroke="none" /><circle cx="7" cy="12" r="1.5" stroke="none" fill="currentColor" /><circle cx="12" cy="12" r="1.5" stroke="none" fill="currentColor" /><circle cx="17" cy="12" r="1.5" stroke="none" fill="currentColor" /><path d="M 3 9 Q 3 6 6 6 L 18 6 Q 21 6 21 9 L 21 14.64 Q 21 18 17.64 18 L 14 18 L 12 21 L 10 18 L 6 18 Q 3 18 3 15 Z" stroke="currentColor" stroke-width="1.75" fill="none" stroke-linecap="round" stroke-linejoin="round" />'
+  },
+  "cloud": {
+    "nombre": "Bling Cloud",
+    "viewBox": "0 0 24 24",
+    "cuerpo": '<defs><mask id="%ID%-0" maskUnits="userSpaceOnUse" x="-24" y="-24" width="72" height="72"><rect x="-24" y="-24" width="72" height="72" fill="black" /><circle cx="6" cy="14" r="3" stroke="white" stroke-width="3" fill="white" /><circle cx="19" cy="14" r="3" stroke="white" stroke-width="3" fill="white" /><circle cx="10" cy="10" r="2" stroke="white" stroke-width="3" fill="white" /><circle cx="12" cy="14" r="4.243" stroke="white" stroke-width="3" fill="white" /><circle cx="14" cy="10" r="2.828" stroke="white" stroke-width="3" fill="white" /><circle cx="6" cy="14" r="3" stroke="none" fill="black" /><circle cx="19" cy="14" r="3" stroke="none" fill="black" /><circle cx="10" cy="10" r="2" stroke="none" fill="black" /><circle cx="12" cy="14" r="4.243" stroke="none" fill="black" /><circle cx="14" cy="10" r="2.828" stroke="none" fill="black" /></mask></defs><g mask="url(#%ID%-0)"><circle cx="6" cy="14" r="3" stroke="currentColor" stroke-width="3" fill="currentColor" /><circle cx="19" cy="14" r="3" stroke="currentColor" stroke-width="3" fill="currentColor" /><circle cx="10" cy="10" r="2" stroke="currentColor" stroke-width="3" fill="currentColor" /><circle cx="12" cy="14" r="4.243" stroke="currentColor" stroke-width="3" fill="currentColor" /><circle cx="14" cy="10" r="2.828" stroke="currentColor" stroke-width="3" fill="currentColor" /></g>'
+  },
+  "jobs": {
+    "nombre": "Bling Jobs",
+    "viewBox": "0 0 24 24",
+    "cuerpo": '<defs><mask id="%ID%-0" maskUnits="userSpaceOnUse" x="-24" y="-24" width="72" height="72"><rect x="-24" y="-24" width="72" height="72" fill="black" /><rect x="11" y="11" width="2" height="3" stroke="white" stroke-width="3" fill="white" stroke-linecap="round" stroke-linejoin="round" /><rect x="11" y="11" width="2" height="3" stroke="none" fill="black" /></mask></defs><g mask="url(#%ID%-0)"><rect x="11" y="11" width="2" height="3" stroke="currentColor" stroke-width="3" fill="currentColor" stroke-linecap="round" stroke-linejoin="round" /></g><path d="M 8 8 L 8 5.92 Q 8 4 9.92 4 L 14.08 4 Q 16 4 16 5.92 L 16 8" stroke="currentColor" stroke-width="1.75" fill="none" stroke-linecap="round" stroke-linejoin="round" /><path d="M 10 12 L 4 10 L 4 8.44 Q 4 7 5.44 7 L 18.56 7 Q 20 7 20 8.44 L 20 10 L 14 12" stroke="currentColor" stroke-width="1.75" fill="none" stroke-linecap="round" stroke-linejoin="round" /><path d="M 10 12 L 4 10 L 4 15.12 Q 4 18 6.88 18 L 17.12 18 Q 20 18 20 15.12 L 20 10 L 14 12" stroke="currentColor" stroke-width="1.75" fill="none" stroke-linecap="round" stroke-linejoin="round" />'
+  },
+  "contable": {
+    "nombre": "Bling Contable",
+    "viewBox": "0 0 24 24",
+    "cuerpo": '<path d="M 9.381 14.619 C 9.951 15.188 9.951 15.812 9.381 16.381 L 10.619 16.381 C 10.049 15.812 10.049 15.188 10.619 14.619 Z" fill="currentColor" stroke="none" /><path d="M 13.381 12.619 C 13.651 12.888 13.651 13.112 13.381 13.381 L 14.619 13.381 C 14.349 13.112 14.349 12.888 14.619 12.619 Z" fill="currentColor" stroke="none" /><path d="M 13.381 15.619 C 13.651 15.888 13.651 16.112 13.381 16.381 L 14.619 16.381 C 14.349 16.112 14.349 15.888 14.619 15.619 Z" fill="currentColor" stroke="none" /><path d="M 17.381 10.619 C 17.942 11.18 17.942 11.82 17.381 12.381 L 18.619 12.381 C 18.058 11.82 18.058 11.18 18.619 10.619 Z" fill="currentColor" stroke="none" /><path d="M 17.381 14.619 C 17.942 15.18 17.942 15.82 17.381 16.381 L 18.619 16.381 C 18.058 15.82 18.058 15.18 18.619 14.619 Z" fill="currentColor" stroke="none" /><path d="M 6.949 12.316 C 7.232 11.465 8.833 10.665 9.684 10.949 L 9.051 9.684 C 8.768 10.535 7.167 11.335 6.316 11.051 Z" fill="currentColor" stroke="none" /><path d="M 10.99 10.141 C 11.119 9.237 12.954 7.861 13.859 7.99 L 13.01 6.859 C 12.881 7.763 11.046 9.139 10.141 9.01 Z" fill="currentColor" stroke="none" /><path d="M 14.857 7.514 C 15.326 6.733 16.704 6.389 17.486 6.857 L 17.143 5.486 C 16.674 6.267 15.296 6.611 14.514 6.143 Z" fill="currentColor" stroke="none" /><path d="M 10 14 L 10 14" stroke="currentColor" stroke-width="1.75" fill="none" stroke-linecap="round" stroke-linejoin="round" /><line x1="10" y1="17" x2="10" y2="18" stroke="currentColor" stroke-width="1.75" fill="none" stroke-linecap="round" stroke-linejoin="round" /><path d="M 6 16 L 6 18" stroke="currentColor" stroke-width="1.75" fill="none" stroke-linecap="round" stroke-linejoin="round" /><line x1="14" y1="12" x2="14" y2="12" stroke="currentColor" stroke-width="1.75" fill="none" stroke-linecap="round" stroke-linejoin="round" /><line x1="14" y1="14" x2="14" y2="15" stroke="currentColor" stroke-width="1.75" fill="none" stroke-linecap="round" stroke-linejoin="round" /><line x1="14" y1="17" x2="14" y2="18" stroke="currentColor" stroke-width="1.75" fill="none" stroke-linecap="round" stroke-linejoin="round" /><path d="M 18 10 L 18 10 L 18 10" stroke="currentColor" stroke-width="1.75" fill="none" stroke-linecap="round" stroke-linejoin="round" /><line x1="18" y1="13" x2="18" y2="14" stroke="currentColor" stroke-width="1.75" fill="none" stroke-linecap="round" stroke-linejoin="round" /><path d="M 18 17 L 18 18" stroke="currentColor" stroke-width="1.75" fill="none" stroke-linecap="round" stroke-linejoin="round" /><circle cx="6" cy="12" r="1" stroke="none" fill="currentColor" /><circle cx="10" cy="10" r="1" stroke="none" fill="currentColor" /><circle cx="14" cy="7" r="1" stroke="none" fill="currentColor" /><circle cx="18" cy="6" r="1" stroke="none" fill="currentColor" />'
+  }
+};
+
 // marca/marca.json
 var marca_default = {
   $comentario: "Fuente \xFAnica de la marca. Para un rebrand: cambi\xE1 estos valores y/o marca/campana.png, corr\xE9 `npm run marca` y public\xE1 un tag nuevo de bling-ui.",
@@ -1030,6 +1055,29 @@ function Logo({ alto = 28, titulo = marca_default.nombre, className, style }) {
     }
   );
 }
+var APPS_CON_ICONO = Object.freeze(Object.keys(ICONOS_APPS));
+var ESCAPES = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" };
+var escapar = (texto) => String(texto).replace(/[&<>"]/g, (c) => ESCAPES[c]);
+function IconoApp({ app, tam = 24, titulo, className, style }) {
+  const idUnico = useId3().replace(/[^\w-]/g, "");
+  const icono = ICONOS_APPS[app];
+  if (!icono) return null;
+  const cuerpo = icono.cuerpo.replaceAll(ID_ICONO, `icono-${app}-${idUnico}`);
+  const accesible = titulo ? { role: "img", "aria-label": titulo } : { "aria-hidden": true };
+  return /* @__PURE__ */ jsx4(
+    "svg",
+    {
+      viewBox: icono.viewBox,
+      width: tam,
+      height: tam,
+      fill: "none",
+      className,
+      style,
+      ...accesible,
+      dangerouslySetInnerHTML: { __html: (titulo ? `<title>${escapar(titulo)}</title>` : "") + cuerpo }
+    }
+  );
+}
 var HIJOS = { rayas: 12, barras: 5, puntos: 3, onda: 2, anillo: 0, linea: 0 };
 function Cargador({ variante = "rayas", tam = "md", deMarca = false, etiqueta = "Cargando", className = "" }) {
   const clases = ["cargador", `cargador-${variante}`, tam === "sm" && "cargador-sm", tam === "lg" && "cargador-lg", deMarca && "cargador-marca", className].filter(Boolean).join(" ");
@@ -1299,6 +1347,7 @@ function ReportarProblema({ abierto, onCerrar, app, cliente, tipoInicial = "bug"
   );
 }
 export {
+  APPS_CON_ICONO,
   Afiliacion,
   BarraSegmentada,
   Buscador,
@@ -1306,6 +1355,7 @@ export {
   FotoPerfil,
   GraficoBarras,
   GraficoLineas,
+  IconoApp,
   Identidad,
   InsigniaVerificado,
   Logo,

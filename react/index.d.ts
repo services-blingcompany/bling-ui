@@ -9,6 +9,21 @@ export interface LogoProps {
 }
 export declare function Logo(props: LogoProps): JSX.Element;
 
+/** Apps con ícono propio en marca/apps/. */
+export type AppConIcono = 'chat' | 'cloud' | 'jobs' | 'contable';
+export declare const APPS_CON_ICONO: readonly AppConIcono[];
+export interface IconoAppProps {
+  app: AppConIcono;
+  /** Ancho y alto (px o cualquier medida CSS). Por defecto 24; Contable desde 20. */
+  tam?: number | string;
+  /** Sin título es decorativo (aria-hidden); con título lo anuncian los lectores de pantalla. */
+  titulo?: string;
+  className?: string;
+  style?: CSSProperties;
+}
+/** Ícono de una app del ecosistema, en el color del texto. `null` si la app no tiene ícono. */
+export declare function IconoApp(props: IconoAppProps): JSX.Element | null;
+
 export type VarianteCargador = 'rayas' | 'barras' | 'puntos' | 'anillo' | 'onda' | 'linea';
 export interface CargadorProps {
   variante?: VarianteCargador;

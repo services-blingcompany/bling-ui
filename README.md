@@ -14,9 +14,9 @@ CSS que nacieron en Bling Contable.
 | `tailwind/preset.cjs` | Preset para **Tailwind 3**: roles como utilidades (`bg-surface`, `text-ink`, `border-line`, `bg-strong`…), grises y familias de color que siguen al tema, escala del sistema |
 | `tailwind/v4.css` | Lo mismo para **Tailwind 4** (`@theme inline`) |
 | `colors.cjs` | Paleta institucional `BlingColors` (`bling-*`, `nc-*`); antes en `internal/packages/ui` |
-| `marca/` | **Fuente única de la marca**: `marca.json` (nombre, colores), `campana.png` y `logo.svg`. `marca/iconos/` son los favicons y el manifest generados |
+| `marca/` | **Fuente única de la marca**: `marca.json` (nombre, colores), `campana.png` y `logo.svg`. `marca/iconos/` son los favicons y el manifest generados; `marca/apps/`, los íconos de cada app |
 | `tema/` | Los temas en JS: `TEMAS`, `aplicarTema`, `temaGuardado`/`guardarTema` (`localStorage['bling-theme']`) y `scriptTemaInicial` para el `<head>` sin destello |
-| `react/` | Componentes React comunes: `<Logo>`, `<Cargador>`, `<PantallaDeCarga>`, `<ReportarProblema>` + `crearClienteReportes`, `<Identidad>` |
+| `react/` | Componentes React comunes: `<Logo>`, `<IconoApp>`, `<Cargador>`, `<PantallaDeCarga>`, `<ReportarProblema>` + `crearClienteReportes`, `<Identidad>` |
 | `identidad/` | Tipos de verificado, insignias (SVG) y afiliación a empresa, sin React (para HTML a mano y React Native) |
 | `assets/logos/` | `BlingBellNoBg.png` y los logos `BlingLogoBlack/White.svg` |
 
@@ -295,6 +295,27 @@ la ruta, el navegador, la resolución y el tema en `meta` (con `meta.app`).
 
 **Logo y cargadores.** `<Logo alto={28} />` (texto en el color del tema, campana
 en `--nc-brand`), `<Cargador variante="rayas" />`, `<PantallaDeCarga mensaje="…" />`.
+
+**Íconos de las apps (0.11).** Chat, Cloud, Jobs y Contable tienen ícono propio
+en `marca/apps/` (24×24, en `currentColor`: siguen el color del texto en los
+seis temas, sin variantes clara y oscura). Van donde hoy hay un ícono genérico
+que representa a la app: catálogos, accesos, el lanzador.
+
+```tsx
+import { IconoApp, APPS_CON_ICONO } from '@blingcompany/bling-ui/react';
+<IconoApp app="jobs" tam={20} />                    // decorativo, junto al nombre escrito
+<IconoApp app="chat" titulo="Abrir Bling Chat" />   // solo, lo anuncian los lectores de pantalla
+```
+
+- Sin `titulo` lleva `aria-hidden`; con `titulo`, `role="img"` y `<title>`.
+- Cada copia usa su propio id de máscara, así se puede repetir en la página.
+- Contable se lee desde 20 px; a 16 px se empasta.
+- Sin React: `@blingcompany/bling-ui/marca/apps/<app>.svg` (en `<img>` toma el
+  color negro; en línea, el del texto).
+- Para sumar o cambiar uno: su SVG en `marca/apps/`, su nombre en
+  `marca/apps/apps.json`, `npm run marca` y el tipo `AppConIcono` en
+  `react/index.d.ts`. El editable del diseño (Forma) está en
+  `docs/marca/bling-company-logos.pack.forma.json`.
 
 ## Cómo hacer un rebrand
 

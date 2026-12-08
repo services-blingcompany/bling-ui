@@ -3,7 +3,8 @@
 import { useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { createPortal } from 'react-dom';
-import { Buscador, PaletaComandos, Select, usarAtajo, Identidad, InsigniaVerificado } from '../react-src/index.jsx';
+import { APPS_CON_ICONO, Buscador, IconoApp, PaletaComandos, Select, usarAtajo, Identidad, InsigniaVerificado } from '../react-src/index.jsx';
+import { ICONOS_APPS } from '../react-src/iconosApps.js';
 import { ROTULOS_VERIFICADO, TIPOS_VERIFICADO } from '../identidad/identidad.js';
 import { TEMAS } from '../tema/tema.js';
 import './demo-datos.jsx';
@@ -107,6 +108,20 @@ montar(
     ))}
   </>,
 );
+montar(
+  'r-iconos-apps',
+  <>
+    {APPS_CON_ICONO.map((app) => (
+      <div key={app} className="demo-icono-app">
+        <span className="rotulo">{ICONOS_APPS[app].nombre}</span>
+        {[16, 20, 24, 32, 48].map((tam) => (
+          <IconoApp key={tam} app={app} tam={tam} />
+        ))}
+      </div>
+    ))}
+  </>,
+);
+
 for (const tam of ['sm', 'md', 'lg']) {
   montar(
     `r-identidad-${tam}`,

@@ -1,0 +1,7 @@
+{
+  "$comentario": "Íconos de las apps del ecosistema (24×24, dibujados en currentColor). Para sumar o cambiar uno: su SVG en esta carpeta con el nombre de la clave, su nombre acá y `npm run marca`.",
+  "chat": "Bling Chat",
+  "cloud": "Bling Cloud",
+  "jobs": "Bling Jobs",
+  "contable": "Bling Contable"
+}

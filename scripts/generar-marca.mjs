@@ -11,12 +11,16 @@
  *
  * Ícono: campana sobre un cuadrado oscuro redondeado (el del launcher), que se
  * lee bien en 16 px. Requiere las devDependencies (@resvg/resvg-js, png-to-ico).
+ *
+ * También arma, para los componentes React, react-src/logoTrazos.js (desde
+ * marca/logo.svg) y react-src/iconosApps.js (desde marca/apps/).
  */
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { Resvg } from '@resvg/resvg-js';
 import pngToIco from 'png-to-ico';
+import { moduloIconosApps } from './iconos-apps.mjs';
 
 const raiz = join(dirname(fileURLToPath(import.meta.url)), '..');
 const marca = JSON.parse(readFileSync(join(raiz, 'marca', 'marca.json'), 'utf8'));
@@ -95,3 +99,7 @@ writeFileSync(
   `// Generado por scripts/generar-marca.mjs desde marca/${marca.logo}. No editar a mano.\nexport const VIEWBOX = ${JSON.stringify(viewBox)};\nexport const LOGO_SVG = ${JSON.stringify(cuerpo)};\n`
 );
 console.log('Logo para React regenerado (react-src/logoTrazos.js).');
+
+// Íconos de las apps para <IconoApp/>, desde marca/apps/.
+writeFileSync(join(raiz, 'react-src', 'iconosApps.js'), moduloIconosApps(raiz));
+console.log('Íconos de apps para React regenerados (react-src/iconosApps.js).');
