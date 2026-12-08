@@ -296,7 +296,8 @@ la ruta, el navegador, la resolución y el tema en `meta` (con `meta.app`).
 **Logo y cargadores.** `<Logo alto={28} />` (texto en el color del tema, campana
 en `--nc-brand`), `<Cargador variante="rayas" />`, `<PantallaDeCarga mensaje="…" />`.
 
-**Íconos de las apps (0.11).** Chat, Cloud, Jobs y Contable tienen ícono propio
+**Íconos de las apps (0.11; Alias y Suite desde 0.12).** Chat, Cloud, Jobs,
+Contable, Alias y Suite tienen ícono propio
 en `marca/apps/` (24×24, en `currentColor`: siguen el color del texto en los
 seis temas, sin variantes clara y oscura). Van donde hoy hay un ícono genérico
 que representa a la app: catálogos, accesos, el lanzador.
@@ -309,7 +310,7 @@ import { IconoApp, APPS_CON_ICONO } from '@blingcompany/bling-ui/react';
 
 - Sin `titulo` lleva `aria-hidden`; con `titulo`, `role="img"` y `<title>`.
 - Cada copia usa su propio id de máscara, así se puede repetir en la página.
-- Contable se lee desde 20 px; a 16 px se empasta.
+- Contable se lee desde 20 px y Suite desde 24; más chicos se empastan.
 - Sin React: `@blingcompany/bling-ui/marca/apps/<app>.svg` (en `<img>` toma el
   color negro; en línea, el del texto).
 - Para sumar o cambiar uno: su SVG en `marca/apps/`, su nombre en

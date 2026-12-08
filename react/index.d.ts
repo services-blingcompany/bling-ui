@@ -10,7 +10,7 @@ export interface LogoProps {
 export declare function Logo(props: LogoProps): JSX.Element;
 
 /** Apps con ícono propio en marca/apps/. */
-export type AppConIcono = 'chat' | 'cloud' | 'jobs' | 'contable';
+export type AppConIcono = 'chat' | 'cloud' | 'jobs' | 'contable' | 'alias' | 'suite';
 export declare const APPS_CON_ICONO: readonly AppConIcono[];
 export interface IconoAppProps {
   app: AppConIcono;
