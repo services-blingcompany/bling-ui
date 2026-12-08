@@ -13,12 +13,16 @@ export interface Afiliacion {
 export interface FormaInsignia {
   /** Trazado en una caja de 24 × 24. */
   forma: string;
-  /** Color de fondo como CSS (variable del tema con respaldo). */
+  /** Degradado del relleno como CSS (variable del tema con respaldo): arriba a la izquierda → abajo a la derecha. */
+  desde: string;
+  hasta: string;
+  /** Los mismos colores en hex, para donde no hay CSS (React Native). */
+  desdeRespaldo: string;
+  hastaRespaldo: string;
+  /** Color liso (el «hasta»), para donde no se puede degradar. */
   fondo: string;
-  /** El mismo color en hex, para donde no hay CSS (React Native). */
   fondoRespaldo: string;
   tilde: string;
-  /** El color del tilde en hex. */
   tildeRespaldo: string;
 }
 

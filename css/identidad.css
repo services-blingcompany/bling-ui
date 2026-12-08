@@ -5,9 +5,9 @@
 
 /* Identidad de una cuenta: foto, nombre, insignia de verificado y logo de la
    empresa (afiliación), los dos del mismo tamaño. El nombre se recorta con
-   «…»; las insignias nunca. Sin tamaño, la insignia sigue al texto (1.15em). */
+   «…»; las insignias nunca. Sin tamaño, la insignia mide 1em del texto. */
 .identidad {
-  --identidad-insignia: 16px;
+  --identidad-insignia: 14px;
   display: flex;
   align-items: center;
   gap: var(--esp-3);
@@ -20,11 +20,11 @@ a.identidad:hover .identidad-nombre {
   text-underline-offset: 2px;
 }
 .identidad-sm {
-  --identidad-insignia: 14px;
+  --identidad-insignia: 12px;
   gap: var(--esp-2);
 }
 .identidad-lg {
-  --identidad-insignia: 20px;
+  --identidad-insignia: 18px;
 }
 .identidad-foto {
   border-radius: var(--radio-pildora);
@@ -81,29 +81,27 @@ a.identidad:hover .identidad-nombre {
 .verificado {
   display: block;
   flex: none;
-  width: var(--identidad-insignia, 1.15em);
-  height: var(--identidad-insignia, 1.15em);
+  width: var(--identidad-insignia, 1em);
+  height: var(--identidad-insignia, 1em);
 }
 .afiliacion {
   display: inline-grid;
   place-items: center;
   flex: none;
   box-sizing: border-box;
-  width: var(--identidad-insignia, 1.15em);
-  height: var(--identidad-insignia, 1.15em);
+  width: var(--identidad-insignia, 1em);
+  height: var(--identidad-insignia, 1em);
   overflow: hidden;
-  border: 1px solid var(--nc-line);
-  border-radius: calc(var(--identidad-insignia, 1.15em) * 0.2);
+  border-radius: calc(var(--identidad-insignia, 1em) * 0.22);
   background-color: var(--color-surface-2);
   color: var(--color-ink-soft);
-  font-size: calc(var(--identidad-insignia, 1.15em) * 0.5);
+  font-size: calc(var(--identidad-insignia, 1em) * 0.5);
   font-weight: 700;
   line-height: 1;
   text-decoration: none;
 }
 .afiliacion-inicial {
   /* Sin logo: la inicial en la banda fuerte, que se lea como un logo chico. */
-  border-color: var(--color-strong);
   background-color: var(--color-strong);
   color: var(--color-on-strong);
 }

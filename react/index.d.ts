@@ -194,7 +194,7 @@ export type { Afiliacion as DatosAfiliacion } from '../identidad/identidad';
 export interface InsigniaVerificadoProps {
   /** Sin tipo (o con uno desconocido) no muestra nada. */
   tipo?: TipoVerificado | string | null;
-  /** Lado en px; sin esto sigue al texto (1.15em) o a la Identidad que la contiene. */
+  /** Lado en px; sin esto mide 1em del texto o lo que diga la Identidad que la contiene. */
   tam?: number;
   titulo?: string;
   className?: string;

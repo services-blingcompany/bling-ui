@@ -589,13 +589,21 @@ html.light,
   --esp-control: var(--esp-3);
   --esp-interno: var(--esp-2);
 
-  /* Insignias de verificado: colores fijos en los seis temas, para que se
+  /* Insignias de verificado: degradados fijos en los seis temas, para que se
      reconozcan igual en todas las apps (como una marca, no como un estado).
      Cada tipo también tiene su forma, así no dependen sólo del color. */
-  --verificado-persona: #2563eb;
-  --verificado-premium: #7c3aed;
-  --verificado-empresa: #e3a008;
-  --verificado-empresa-tilde: #2b1d00;
+  --verificado-persona-desde: #4f9dff;
+  --verificado-persona-hasta: #1d4ed8;
+  --verificado-persona-tilde: #ffffff;
+  --verificado-premium-desde: #b57bff;
+  --verificado-premium-hasta: #6d28d9;
+  --verificado-premium-tilde: #ffffff;
+  --verificado-empresa-desde: #f9dc7a;
+  --verificado-empresa-hasta: #c8930c;
+  --verificado-empresa-tilde: #3d2a00;
+  --verificado-oficial-desde: #7c8aa0;
+  --verificado-oficial-hasta: #1f2937;
+  --verificado-oficial-tilde: #ffffff;
 
   --texto-rotulo: 11px;
   --texto-base: 12px;

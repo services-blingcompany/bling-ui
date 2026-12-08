@@ -110,19 +110,19 @@ import { Identidad, NombreVerificado, InsigniaVerificado, Afiliacion } from '@bl
 | `persona` | Roseta azul | `USER_PERSONAL_VERIFIED`, `USER_PERSONAL_APPROVED` |
 | `premium` | Roseta violeta de 12 puntas | `USER_PERSONAL_PREMIUM` |
 | `empresa` | Cuadrado dorado (y foto cuadrada) | `USER_BUSINESS_VERIFIED`, `_APPROVED`, `_PREMIUM` |
-| `oficial` | Escudo con la tinta del tema | staff de Bling |
+| `oficial` | Escudo grafito | staff de Bling |
 
 - El backend manda `verificado` y `empresa` (`{ nombre, alias, logo }`) ya
   resueltos. Para respuestas que sólo traen el rol: `tipoVerificado(rol, tipoCuenta)`
   de `@blingcompany/bling-ui/identidad`. `is_verified` es el correo confirmado y
   **no** cuenta como verificado.
-- Colores fijos en los seis temas (`--verificado-*`): la insignia se reconoce
-  igual en todas partes. Cada tipo tiene además su forma.
-- Tamaños: `sm` (foto 24, insignia 14), `md` (32 y 16) y `lg` (48 y 20). Sin
-  `.identidad` alrededor, la insignia mide 1.15em del texto.
+- Degradados fijos en los seis temas (`--verificado-<tipo>-desde/-hasta/-tilde`),
+  sin borde: la insignia se reconoce igual en todas partes. Cada tipo tiene además su forma.
+- Tamaños: `sm` (foto 24, insignia 12), `md` (32 y 14) y `lg` (48 y 18). Sin
+  `.identidad` alrededor, la insignia mide 1em del texto.
 - El nombre se recorta con «…»; la insignia y el logo nunca.
 - HTML a mano: `insigniaSVG(tipo, { tam })`. React Native: `INSIGNIAS[tipo]`
-  trae el trazado (caja de 24) y los colores en hex.
+  trae el trazado (caja de 24) y el degradado en hex.
 
 ## Cargadores
 

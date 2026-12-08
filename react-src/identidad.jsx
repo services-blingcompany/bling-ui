@@ -18,19 +18,29 @@ import {
   normalizarVerificado,
 } from '../identidad/identidad.js';
 
+import { useId } from 'react';
+
 const unir = (...clases) => clases.filter(Boolean).join(' ');
 
 /** Insignia de verificado. Sin `tam` toma el tamaño del texto que la rodea. */
 export function InsigniaVerificado({ tipo, tam, titulo, className }) {
+  const idUnico = useId();
   const t = normalizarVerificado(tipo);
   if (!t) return null;
   const i = INSIGNIAS[t];
   const rotulo = titulo ?? ROTULOS_VERIFICADO[t];
   const estilo = tam ? { width: tam, height: tam } : undefined;
+  const id = `verificado-${t}-${idUnico.replace(/:/g, '')}`;
   return (
     <svg className={unir('verificado', `verificado-${t}`, className)} viewBox="0 0 24 24" style={estilo} role="img" aria-label={rotulo}>
       <title>{rotulo}</title>
-      <path d={i.forma} style={{ fill: i.fondo, stroke: 'none' }} />
+      <defs>
+        <linearGradient id={id} x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" style={{ stopColor: i.desde }} />
+          <stop offset="1" style={{ stopColor: i.hasta }} />
+        </linearGradient>
+      </defs>
+      <path d={i.forma} fill={`url(#${id})`} style={{ stroke: 'none' }} />
       <path d={TILDE_INSIGNIA} fill="none" style={{ stroke: i.tilde }} strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
