@@ -15,7 +15,8 @@ CSS que nacieron en Bling Contable.
 | `colors.cjs` | Paleta institucional `BlingColors` (`bling-*`, `nc-*`); antes en `internal/packages/ui` |
 | `marca/` | **Fuente única de la marca**: `marca.json` (nombre, colores), `campana.png` y `logo.svg`. `marca/iconos/` son los favicons y el manifest generados |
 | `tema/` | Los temas en JS: `TEMAS`, `aplicarTema`, `temaGuardado`/`guardarTema` (`localStorage['bling-theme']`) y `scriptTemaInicial` para el `<head>` sin destello |
-| `react/` | Componentes React comunes: `<Logo>`, `<Cargador>`, `<PantallaDeCarga>`, `<ReportarProblema>` + `crearClienteReportes` |
+| `react/` | Componentes React comunes: `<Logo>`, `<Cargador>`, `<PantallaDeCarga>`, `<ReportarProblema>` + `crearClienteReportes`, `<Identidad>` |
+| `identidad/` | Tipos de verificado, insignias (SVG) y afiliación a empresa, sin React (para HTML a mano y React Native) |
 | `assets/logos/` | `BlingBellNoBg.png` y los logos `BlingLogoBlack/White.svg` |
 
 ## Instalación
@@ -85,6 +86,42 @@ React, en HTML o en cualquier framework; cada app pone sus enlaces:
   así que cada ítem lleva `title` o `aria-label`.
 - El menú de la cuenta va en `.menu-flotante` con filas `.item-menu`.
 - Fondo blanco en el tema claro (`--nc-bg-100`); el alto lo da el contenedor.
+
+## Identidad y verificados (0.10)
+
+Una sola forma de mostrar a una cuenta en todas las apps: foto, nombre y
+apellido, descripción, la **insignia de verificado** y, del mismo tamaño, el
+**logo de la empresa** cuando la cuenta es del equipo de una empresa con plan
+de equipo (como las afiliaciones de X).
+
+```jsx
+import { Identidad, NombreVerificado, InsigniaVerificado, Afiliacion } from '@blingcompany/bling-ui/react';
+
+<Identidad foto={u.avatar} nombre="Lucía" apellido="Fernández" alias="luciaf"
+           descripcion="Contadora pública" verificado={u.verificado} empresa={u.empresa}
+           tam="md" href="/u/luciaf" />
+
+<NombreVerificado nombre={autor} verificado="empresa" />   {/* una línea, sigue al texto */}
+```
+
+| `verificado` | Insignia | Roles del backend |
+|---|---|---|
+| `persona` | Roseta azul | `USER_PERSONAL_VERIFIED`, `USER_PERSONAL_APPROVED` |
+| `premium` | Roseta violeta de 12 puntas | `USER_PERSONAL_PREMIUM` |
+| `empresa` | Cuadrado dorado (y foto cuadrada) | `USER_BUSINESS_VERIFIED`, `_APPROVED`, `_PREMIUM` |
+| `oficial` | Escudo con la tinta del tema | staff de Bling |
+
+- El backend manda `verificado` y `empresa` (`{ nombre, alias, logo }`) ya
+  resueltos. Para respuestas que sólo traen el rol: `tipoVerificado(rol, tipoCuenta)`
+  de `@blingcompany/bling-ui/identidad`. `is_verified` es el correo confirmado y
+  **no** cuenta como verificado.
+- Colores fijos en los seis temas (`--verificado-*`): la insignia se reconoce
+  igual en todas partes. Cada tipo tiene además su forma.
+- Tamaños: `sm` (foto 24, insignia 14), `md` (32 y 16) y `lg` (48 y 20). Sin
+  `.identidad` alrededor, la insignia mide 1.15em del texto.
+- El nombre se recorta con «…»; la insignia y el logo nunca.
+- HTML a mano: `insigniaSVG(tipo, { tam })`. React Native: `INSIGNIAS[tipo]`
+  trae el trazado (caja de 24) y los colores en hex.
 
 ## Cargadores
 

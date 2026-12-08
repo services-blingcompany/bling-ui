@@ -185,3 +185,63 @@ export interface TablaProps<F> {
 export declare function Tabla<F extends Record<string, unknown>>(props: TablaProps<F>): JSX.Element;
 export declare function colorSerie(i: number): string;
 export declare function formatoNumero(n: number): string;
+
+/* ── Identidad (0.10) ─────────────────────────────────────────────────── */
+import type { Afiliacion as DatosAfiliacion, TipoVerificado } from '../identidad/identidad';
+export type { TipoVerificado } from '../identidad/identidad';
+export type { Afiliacion as DatosAfiliacion } from '../identidad/identidad';
+
+export interface InsigniaVerificadoProps {
+  /** Sin tipo (o con uno desconocido) no muestra nada. */
+  tipo?: TipoVerificado | string | null;
+  /** Lado en px; sin esto sigue al texto (1.15em) o a la Identidad que la contiene. */
+  tam?: number;
+  titulo?: string;
+  className?: string;
+}
+export declare function InsigniaVerificado(props: InsigniaVerificadoProps): JSX.Element | null;
+
+export interface AfiliacionProps {
+  empresa?: DatosAfiliacion | null;
+  tam?: number;
+  className?: string;
+}
+export declare function Afiliacion(props: AfiliacionProps): JSX.Element | null;
+
+export interface NombreVerificadoProps {
+  nombre?: string | null;
+  apellido?: string | null;
+  verificado?: TipoVerificado | string | null;
+  empresa?: DatosAfiliacion | null;
+  /** Etiqueta de la línea (span por defecto; h1, h2… en cabeceras). */
+  como?: keyof JSX.IntrinsicElements;
+  className?: string;
+}
+export declare function NombreVerificado(props: NombreVerificadoProps): JSX.Element;
+
+export interface FotoPerfilProps {
+  foto?: string | null;
+  nombre?: string | null;
+  tam?: number;
+  cuadrada?: boolean;
+  className?: string;
+}
+export declare function FotoPerfil(props: FotoPerfilProps): JSX.Element;
+
+export interface IdentidadProps {
+  nombre?: string | null;
+  apellido?: string | null;
+  /** Sin @: se agrega solo. */
+  alias?: string | null;
+  descripcion?: string | null;
+  foto?: string | null;
+  verificado?: TipoVerificado | string | null;
+  empresa?: DatosAfiliacion | null;
+  tam?: 'sm' | 'md' | 'lg';
+  sinFoto?: boolean;
+  href?: string;
+  /** Algo más al final de la fila (hora, botón). */
+  extra?: import('react').ReactNode;
+  className?: string;
+}
+export declare function Identidad(props: IdentidadProps): JSX.Element;

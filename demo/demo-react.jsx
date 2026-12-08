@@ -3,7 +3,8 @@
 import { useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { createPortal } from 'react-dom';
-import { Buscador, PaletaComandos, Select, usarAtajo } from '../react-src/index.jsx';
+import { Buscador, PaletaComandos, Select, usarAtajo, Identidad, InsigniaVerificado } from '../react-src/index.jsx';
+import { ROTULOS_VERIFICADO, TIPOS_VERIFICADO } from '../identidad/identidad.js';
 import { TEMAS } from '../tema/tema.js';
 import './demo-datos.jsx';
 
@@ -79,3 +80,41 @@ function Paleta() {
 }
 montar('r-paleta', <Paleta />);
 
+
+// Identidad: fotos y logos de muestra como SVG en línea (sin pedir nada afuera).
+const foto = (a, b, letra) =>
+  'data:image/svg+xml,' +
+  encodeURIComponent(
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="64" height="64" fill="url(#g)"/><text x="32" y="41" font-family="Arial" font-size="26" font-weight="700" fill="#fff" text-anchor="middle">${letra}</text></svg>`,
+  );
+const ESTUDIO = { nombre: 'Estudio Rivera & Asoc.', logo: foto('#0f172a', '#334155', 'R') };
+const CUENTAS = [
+  { nombre: 'Lucía', apellido: 'Fernández', alias: 'luciaf', descripcion: 'Contadora pública', foto: foto('#f59e0b', '#ef4444', 'LF'), verificado: 'persona', empresa: ESTUDIO },
+  { nombre: 'Martín', apellido: 'Sosa', alias: 'msosa', descripcion: 'Fotógrafo', foto: foto('#8b5cf6', '#ec4899', 'MS'), verificado: 'premium' },
+  { nombre: 'Estudio Rivera & Asoc.', alias: 'estudiorivera', descripcion: 'Estudio contable · Montevideo', foto: ESTUDIO.logo, verificado: 'empresa' },
+  { nombre: 'Soporte Bling', alias: 'soporte', descripcion: 'Equipo de Bling', verificado: 'oficial' },
+  { nombre: 'Agustina', apellido: 'Pereira Rodríguez de los Santos', alias: 'agus', descripcion: 'Sin verificar, con un nombre largo que se recorta', empresa: { nombre: 'Panadería Sur' } },
+];
+
+montar(
+  'r-insignias',
+  <>
+    {TIPOS_VERIFICADO.map((t) => (
+      <span key={t} className="demo-insignia">
+        <InsigniaVerificado tipo={t} tam={20} />
+        <span className="rotulo">{ROTULOS_VERIFICADO[t]}</span>
+      </span>
+    ))}
+  </>,
+);
+for (const tam of ['sm', 'md', 'lg']) {
+  montar(
+    `r-identidad-${tam}`,
+    <div className="demo-identidad">
+      <span className="rotulo-mayus">{tam}</span>
+      {(tam === 'lg' ? CUENTAS.slice(0, 2) : CUENTAS).map((c) => (
+        <Identidad key={c.alias} {...c} tam={tam} href={tam === 'md' ? `#${c.alias}` : undefined} />
+      ))}
+    </div>,
+  );
+}

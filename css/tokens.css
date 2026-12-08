@@ -589,6 +589,14 @@ html.light,
   --esp-control: var(--esp-3);
   --esp-interno: var(--esp-2);
 
+  /* Insignias de verificado: colores fijos en los seis temas, para que se
+     reconozcan igual en todas las apps (como una marca, no como un estado).
+     Cada tipo también tiene su forma, así no dependen sólo del color. */
+  --verificado-persona: #2563eb;
+  --verificado-premium: #7c3aed;
+  --verificado-empresa: #e3a008;
+  --verificado-empresa-tilde: #2b1d00;
+
   --texto-rotulo: 11px;
   --texto-base: 12px;
   --texto-titulo: 14px;
