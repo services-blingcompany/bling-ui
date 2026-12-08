@@ -89,7 +89,7 @@ export function PantallaDeCarga({ mensaje, variante = 'rayas' }) {
     <div
       role="status"
       aria-live="polite"
-      style={{ minHeight: '100dvh', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 20, background: 'var(--color-bg)', color: 'var(--color-ink)' }}
+      style={{ minHeight: '100dvh', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 'var(--esp-6, 24px)', background: 'var(--color-bg)', color: 'var(--color-ink)' }}
     >
       <Logo alto={36} />
       <Cargador variante={variante} tam="lg" deMarca etiqueta={mensaje || 'Cargando'} />
@@ -255,13 +255,13 @@ export function ReportarProblema({ abierto, onCerrar, app, cliente, tipoInicial 
     }
   }
 
-  const etiqueta = { display: 'block', fontSize: 13, fontWeight: 500, marginBottom: 6, color: 'var(--color-ink)' };
-  const ayuda = { fontSize: 12, color: 'var(--color-muted)', marginTop: 4 };
+  const etiqueta = { display: 'block', fontSize: 13, fontWeight: 500, marginBottom: 'var(--esp-1, 4px)', color: 'var(--color-ink)' };
+  const ayuda = { fontSize: 12, color: 'var(--color-muted)', marginTop: 'var(--esp-1, 4px)' };
 
   return (
     <div
       className="velo"
-      style={{ position: 'fixed', inset: 0, zIndex: 1000, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 16 }}
+      style={{ position: 'fixed', inset: 0, zIndex: 1000, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 'var(--esp-4, 16px)' }}
       onMouseDown={(e) => e.target === e.currentTarget && !enviando && cerrar()}
     >
       <div
@@ -269,9 +269,9 @@ export function ReportarProblema({ abierto, onCerrar, app, cliente, tipoInicial 
         role="dialog"
         aria-modal="true"
         aria-labelledby={`${id}-t`}
-        style={{ boxSizing: 'border-box', width: '100%', maxWidth: 480, maxHeight: 'calc(100dvh - 32px)', overflowY: 'auto', padding: 20, color: 'var(--color-ink)' }}
+        style={{ boxSizing: 'border-box', width: '100%', maxWidth: 480, maxHeight: 'calc(100dvh - 32px)', overflowY: 'auto', padding: 'var(--esp-6, 24px)', color: 'var(--color-ink)' }}
       >
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, marginBottom: 16 }}>
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--esp-3, 12px)', marginBottom: 'var(--esp-4, 16px)' }}>
           <h2 id={`${id}-t`} style={{ margin: 0, fontSize: 17, fontWeight: 600 }}>
             {enviado ? '¡Gracias!' : 'Reportar un problema'}
           </h2>
@@ -298,7 +298,7 @@ export function ReportarProblema({ abierto, onCerrar, app, cliente, tipoInicial 
           </div>
         ) : (
           <form onSubmit={enviar} noValidate>
-            <div role="radiogroup" aria-label="Tipo de reporte" style={{ display: 'flex', gap: 6, marginBottom: 14 }}>
+            <div role="radiogroup" aria-label="Tipo de reporte" style={{ display: 'flex', gap: 'var(--esp-2, 8px)', marginBottom: 'var(--esp-4, 16px)' }}>
               {TIPOS.map((t) => (
                 <button
                   key={t.id}
@@ -349,7 +349,7 @@ export function ReportarProblema({ abierto, onCerrar, app, cliente, tipoInicial 
             <div style={{ marginBottom: 12 }}>
               <span style={etiqueta}>Captura (opcional)</span>
               {vista ? (
-                <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--esp-2, 8px)' }}>
                   <img src={vista} alt="Captura adjunta" style={{ width: 64, height: 48, objectFit: 'cover', borderRadius: 6, border: '1px solid var(--nc-line)' }} />
                   <span style={{ fontSize: 13, flex: 1, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{imagen?.name}</span>
                   <button
@@ -382,12 +382,12 @@ export function ReportarProblema({ abierto, onCerrar, app, cliente, tipoInicial 
             ) : null}
 
             {error ? (
-              <p role="alert" style={{ fontSize: 13, margin: '0 0 12px', padding: '8px 10px', borderRadius: 8, color: 'var(--bling-danger)', background: 'var(--bling-danger-bg)', border: '1px solid var(--bling-danger-border)' }}>
+              <p role="alert" style={{ fontSize: 13, margin: '0 0 var(--esp-3, 12px)', padding: 'var(--esp-2, 8px) var(--esp-3, 12px)', borderRadius: 'var(--radio-control, 8px)', color: 'var(--bling-danger)', background: 'var(--bling-danger-bg)', border: '1px solid var(--bling-danger-border)' }}>
                 {error}
               </p>
             ) : null}
 
-            <p style={{ ...ayuda, marginBottom: 14 }}>Mandamos también la página, el navegador y el tema que usás, para poder reproducirlo.</p>
+            <p style={{ ...ayuda, marginBottom: 'var(--esp-4, 16px)' }}>Mandamos también la página, el navegador y el tema que usás, para poder reproducirlo.</p>
 
             <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 8 }}>
               <button type="button" className="boton boton-secundario" onClick={cerrar} disabled={enviando}>

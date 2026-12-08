@@ -561,14 +561,18 @@ html.light,
 
    Espaciado en una escala de 4 px y con nombre por uso, así cada bloque,
    tarjeta y control respira igual y nada queda pegado a un borde:
-   - página: margen del contenido contra la ventana (24 / 16 en móvil);
-   - bloque: separación entre tarjetas y secciones (16);
+   - marco y página: margen contra la ventana (12);
+   - bloque: separación entre tarjetas y secciones (12);
    - tarjeta: padding interno de tarjetas y paneles (16);
    - control: padding horizontal de botones, campos y selectores (12);
    - interno: separación entre elementos dentro de un bloque (8).
+   Dentro de un control, ícono y texto van a 8; en piezas chicas (insignias,
+   leyendas, contadores) a 4. Fuera de la escala sólo quedan ajustes de 1 a
+   2 px que centran algo (un ícono contra la primera línea de texto).
 
    Tipografía en cuatro tamaños: rótulo 11, base 12, título 14, cifra 20.
-   Radio en dos valores: control 6, panel 10.
+   Radio en tres valores: control 8, panel 16 y píldora. Un radio adentro de
+   otro es el de afuera menos el padding que los separa (mínimo 4).
    Alturas de control: 32 (28 compacto), iguales para botón, campo, selector
    y pestaña, así quedan alineados en la misma fila.
    ───────────────────────────────────────────────────────────────────────────── */
@@ -673,10 +677,4 @@ html.light,
   --text-cifra--line-height: var(--interlineado-cifra);
   --radius-control: var(--radio-control);
   --radius-panel: var(--radio-panel);
-}
-
-@media (max-width: 639px) {
-  :root {
-    --esp-tarjeta: var(--esp-4);
-  }
 }

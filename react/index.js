@@ -1099,7 +1099,7 @@ function PantallaDeCarga({ mensaje, variante = "rayas" }) {
     {
       role: "status",
       "aria-live": "polite",
-      style: { minHeight: "100dvh", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 20, background: "var(--color-bg)", color: "var(--color-ink)" },
+      style: { minHeight: "100dvh", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: "var(--esp-6, 24px)", background: "var(--color-bg)", color: "var(--color-ink)" },
       children: [
         /* @__PURE__ */ jsx4(Logo, { alto: 36 }),
         /* @__PURE__ */ jsx4(Cargador, { variante, tam: "lg", deMarca: true, etiqueta: mensaje || "Cargando" }),
@@ -1239,13 +1239,13 @@ function ReportarProblema({ abierto, onCerrar, app, cliente, tipoInicial = "bug"
       setEnviando(false);
     }
   }
-  const etiqueta = { display: "block", fontSize: 13, fontWeight: 500, marginBottom: 6, color: "var(--color-ink)" };
-  const ayuda = { fontSize: 12, color: "var(--color-muted)", marginTop: 4 };
+  const etiqueta = { display: "block", fontSize: 13, fontWeight: 500, marginBottom: "var(--esp-1, 4px)", color: "var(--color-ink)" };
+  const ayuda = { fontSize: 12, color: "var(--color-muted)", marginTop: "var(--esp-1, 4px)" };
   return /* @__PURE__ */ jsx4(
     "div",
     {
       className: "velo",
-      style: { position: "fixed", inset: 0, zIndex: 1e3, display: "flex", alignItems: "center", justifyContent: "center", padding: 16 },
+      style: { position: "fixed", inset: 0, zIndex: 1e3, display: "flex", alignItems: "center", justifyContent: "center", padding: "var(--esp-4, 16px)" },
       onMouseDown: (e) => e.target === e.currentTarget && !enviando && cerrar(),
       children: /* @__PURE__ */ jsxs4(
         "div",
@@ -1254,9 +1254,9 @@ function ReportarProblema({ abierto, onCerrar, app, cliente, tipoInicial = "bug"
           role: "dialog",
           "aria-modal": "true",
           "aria-labelledby": `${id}-t`,
-          style: { boxSizing: "border-box", width: "100%", maxWidth: 480, maxHeight: "calc(100dvh - 32px)", overflowY: "auto", padding: 20, color: "var(--color-ink)" },
+          style: { boxSizing: "border-box", width: "100%", maxWidth: 480, maxHeight: "calc(100dvh - 32px)", overflowY: "auto", padding: "var(--esp-6, 24px)", color: "var(--color-ink)" },
           children: [
-            /* @__PURE__ */ jsxs4("div", { style: { display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, marginBottom: 16 }, children: [
+            /* @__PURE__ */ jsxs4("div", { style: { display: "flex", alignItems: "center", justifyContent: "space-between", gap: "var(--esp-3, 12px)", marginBottom: "var(--esp-4, 16px)" }, children: [
               /* @__PURE__ */ jsx4("h2", { id: `${id}-t`, style: { margin: 0, fontSize: 17, fontWeight: 600 }, children: enviado ? "\xA1Gracias!" : "Reportar un problema" }),
               /* @__PURE__ */ jsx4("button", { type: "button", className: "boton boton-fantasma boton-icono boton-compacto", onClick: cerrar, disabled: enviando, "aria-label": "Cerrar", children: /* @__PURE__ */ jsx4("svg", { width: "16", height: "16", viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: "2", strokeLinecap: "round", "aria-hidden": "true", children: /* @__PURE__ */ jsx4("path", { d: "M18 6 6 18M6 6l12 12" }) }) })
             ] }),
@@ -1267,7 +1267,7 @@ function ReportarProblema({ abierto, onCerrar, app, cliente, tipoInicial = "bug"
                 /* @__PURE__ */ jsx4("button", { type: "button", className: "boton boton-primario", onClick: cerrar, children: "Listo" })
               ] })
             ] }) : /* @__PURE__ */ jsxs4("form", { onSubmit: enviar, noValidate: true, children: [
-              /* @__PURE__ */ jsx4("div", { role: "radiogroup", "aria-label": "Tipo de reporte", style: { display: "flex", gap: 6, marginBottom: 14 }, children: TIPOS.map((t) => /* @__PURE__ */ jsx4(
+              /* @__PURE__ */ jsx4("div", { role: "radiogroup", "aria-label": "Tipo de reporte", style: { display: "flex", gap: "var(--esp-2, 8px)", marginBottom: "var(--esp-4, 16px)" }, children: TIPOS.map((t) => /* @__PURE__ */ jsx4(
                 "button",
                 {
                   type: "button",
@@ -1317,7 +1317,7 @@ function ReportarProblema({ abierto, onCerrar, app, cliente, tipoInicial = "bug"
               ] }),
               /* @__PURE__ */ jsxs4("div", { style: { marginBottom: 12 }, children: [
                 /* @__PURE__ */ jsx4("span", { style: etiqueta, children: "Captura (opcional)" }),
-                vista ? /* @__PURE__ */ jsxs4("div", { style: { display: "flex", alignItems: "center", gap: 10 }, children: [
+                vista ? /* @__PURE__ */ jsxs4("div", { style: { display: "flex", alignItems: "center", gap: "var(--esp-2, 8px)" }, children: [
                   /* @__PURE__ */ jsx4("img", { src: vista, alt: "Captura adjunta", style: { width: 64, height: 48, objectFit: "cover", borderRadius: 6, border: "1px solid var(--nc-line)" } }),
                   /* @__PURE__ */ jsx4("span", { style: { fontSize: 13, flex: 1, minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }, children: imagen?.name }),
                   /* @__PURE__ */ jsx4(
@@ -1340,8 +1340,8 @@ function ReportarProblema({ abierto, onCerrar, app, cliente, tipoInicial = "bug"
                 /* @__PURE__ */ jsx4("label", { htmlFor: `${id}-email`, style: etiqueta, children: "Correo para responderte (opcional)" }),
                 /* @__PURE__ */ jsx4("input", { id: `${id}-email`, type: "email", className: "campo", style: { width: "100%", boxSizing: "border-box" }, value: email, onChange: (e) => setEmail(e.target.value), placeholder: "tu@correo.com" })
               ] }) : null,
-              error ? /* @__PURE__ */ jsx4("p", { role: "alert", style: { fontSize: 13, margin: "0 0 12px", padding: "8px 10px", borderRadius: 8, color: "var(--bling-danger)", background: "var(--bling-danger-bg)", border: "1px solid var(--bling-danger-border)" }, children: error }) : null,
-              /* @__PURE__ */ jsx4("p", { style: { ...ayuda, marginBottom: 14 }, children: "Mandamos tambi\xE9n la p\xE1gina, el navegador y el tema que us\xE1s, para poder reproducirlo." }),
+              error ? /* @__PURE__ */ jsx4("p", { role: "alert", style: { fontSize: 13, margin: "0 0 var(--esp-3, 12px)", padding: "var(--esp-2, 8px) var(--esp-3, 12px)", borderRadius: "var(--radio-control, 8px)", color: "var(--bling-danger)", background: "var(--bling-danger-bg)", border: "1px solid var(--bling-danger-border)" }, children: error }) : null,
+              /* @__PURE__ */ jsx4("p", { style: { ...ayuda, marginBottom: "var(--esp-4, 16px)" }, children: "Mandamos tambi\xE9n la p\xE1gina, el navegador y el tema que us\xE1s, para poder reproducirlo." }),
               /* @__PURE__ */ jsxs4("div", { style: { display: "flex", justifyContent: "flex-end", gap: 8 }, children: [
                 /* @__PURE__ */ jsx4("button", { type: "button", className: "boton boton-secundario", onClick: cerrar, disabled: enviando, children: "Cancelar" }),
                 /* @__PURE__ */ jsxs4("button", { type: "submit", className: "boton boton-primario", disabled: !listo, children: [
