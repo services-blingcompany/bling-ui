@@ -43,7 +43,7 @@ export function Afiliacion({ empresa, tam, className }) {
   const rotulo = `Integrante de ${e.nombre}`;
   const estilo = tam ? { width: tam, height: tam, fontSize: Math.max(7, Math.round(tam * 0.45)) } : undefined;
   const contenido = e.logo ? <img src={e.logo} alt="" loading="lazy" /> : <span aria-hidden="true">{inicialesDe(e.nombre).slice(0, 1)}</span>;
-  const props = { className: unir('afiliacion', className), style: estilo, title: rotulo, 'aria-label': rotulo };
+  const props = { className: unir('afiliacion', !e.logo && 'afiliacion-inicial', className), style: estilo, title: rotulo, 'aria-label': rotulo };
   return e.href ? (
     <a {...props} href={e.href}>
       {contenido}

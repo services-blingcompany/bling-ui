@@ -937,7 +937,7 @@ function Afiliacion({ empresa, tam, className }) {
   const rotulo = `Integrante de ${e.nombre}`;
   const estilo = tam ? { width: tam, height: tam, fontSize: Math.max(7, Math.round(tam * 0.45)) } : void 0;
   const contenido = e.logo ? /* @__PURE__ */ jsx3("img", { src: e.logo, alt: "", loading: "lazy" }) : /* @__PURE__ */ jsx3("span", { "aria-hidden": "true", children: inicialesDe(e.nombre).slice(0, 1) });
-  const props = { className: unir("afiliacion", className), style: estilo, title: rotulo, "aria-label": rotulo };
+  const props = { className: unir("afiliacion", !e.logo && "afiliacion-inicial", className), style: estilo, title: rotulo, "aria-label": rotulo };
   return e.href ? /* @__PURE__ */ jsx3("a", { ...props, href: e.href, children: contenido }) : /* @__PURE__ */ jsx3("span", { role: "img", ...props, children: contenido });
 }
 function NombreVerificado({ nombre, apellido, verificado, empresa, como: Etiqueta = "span", className }) {
