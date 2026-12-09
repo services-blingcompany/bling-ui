@@ -248,7 +248,7 @@
     padding: 0 calc(var(--esp-2) + var(--alto-control-compacto) / 2 * 0.2146);
   }
   .boton-pildora.boton-compacto:has(> svg:first-child) {
-    padding-inline-start: calc((var(--alto-control-compacto) - 14px) / 2);
+    padding-inline-start: calc((var(--alto-control-compacto) - var(--icono-control, 14px)) / 2);
   }
 
   /* Campos y selectores. */
@@ -475,6 +475,19 @@
   }
   .tabla-datos tr:last-child td {
     border-bottom: 0;
+  }
+  /* Tabla de borde a borde dentro de una tarjeta: la primera y la última
+     columna se alinean con el padding de la tarjeta. */
+  :is(.tarjeta, .tabla-contenedor) > .tabla-datos :is(th, td):first-child {
+    padding-left: var(--esp-tarjeta);
+  }
+  :is(.tarjeta, .tabla-contenedor) > .tabla-datos :is(th, td):last-child {
+    padding-right: var(--esp-tarjeta);
+  }
+  /* Casillas en celdas: centradas en la fila, no sobre la línea de base. */
+  .tabla-datos :is(th, td) > .casilla {
+    display: block;
+    margin: 0;
   }
   .tabla-datos .num {
     text-align: right;
@@ -734,14 +747,14 @@
     position: absolute;
     top: 50%;
     left: var(--esp-control);
-    width: 14px;
-    height: 14px;
+    width: var(--icono-control, 14px);
+    height: var(--icono-control, 14px);
     transform: translateY(-50%);
     color: var(--color-muted);
     pointer-events: none;
   }
   .campo-con-icono > .campo {
-    padding-left: calc(var(--esp-control) + 14px + var(--esp-2));
+    padding-left: calc(var(--esp-control) + var(--icono-control, 14px) + var(--esp-2));
   }
 
   /* Grupo de campo: rótulo, campo y ayuda o error debajo. */
@@ -953,8 +966,8 @@
     cursor: not-allowed;
   }
   .paginacion svg {
-    width: 14px;
-    height: 14px;
+    width: var(--icono-control, 14px);
+    height: var(--icono-control, 14px);
   }
 
   /* Estado vacío: qué pasa y qué se puede hacer. */
@@ -989,6 +1002,10 @@
   .vacio-texto {
     max-width: 36ch;
     color: var(--color-muted);
+  }
+  /* La acción se separa del texto: 16 en vez de los 8 entre ícono, título y texto. */
+  .vacio > :is(.boton, .enlace) {
+    margin-top: var(--esp-2);
   }
 
   /* Progreso con valor: <progress class="progreso" value="40" max="100">. */
@@ -1118,7 +1135,9 @@
     display: inline-flex;
     align-items: center;
     height: 18px;
-    padding: 0 5px;
+    /* El borde de abajo es de 2 px y las letras de Obel Mono quedan altas:
+       3 px arriba las centran en la tecla. */
+    padding: 3px 5px 0;
     border: 1px solid var(--nc-line);
     border-bottom-width: 2px;
     border-radius: 4px;

@@ -130,7 +130,9 @@
   flex: none;
   min-width: 18px;
   height: 18px;
-  padding: 0 calc(var(--esp-1) + 18px / 2 * 0.2146);
+  /* Las cifras de Obel Mono quedan 1 px altas con line-height 1: 2 px arriba
+     las bajan al centro óptico. */
+  padding: 2px calc(var(--esp-1) + 18px / 2 * 0.2146) 0;
   border-radius: var(--radio-pildora);
   background-color: color-mix(in srgb, currentColor 13%, transparent);
   font-family: var(--font-mono);
@@ -240,6 +242,9 @@
   cursor: pointer;
   transition: background-color var(--duracion-rapida), color var(--duracion-rapida);
 }
+.campo-accion:first-child {
+  margin-inline-start: calc(6px - var(--esp-control));
+}
 .campo-accion:last-child {
   margin-inline-end: calc(6px - var(--esp-control));
 }
@@ -298,6 +303,10 @@
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
+}
+/* Con etiquetas adentro: el mismo aire alrededor de la píldora (radio concéntrico). */
+.select-disparador:has(.select-etiqueta) {
+  padding-inline-start: calc((var(--alto-control) - 20px) / 2);
 }
 .select-valor[data-vacio] {
   color: var(--color-placeholder);

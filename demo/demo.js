@@ -34,7 +34,7 @@ const densidades = document.getElementById('densidades');
 function elegirDensidad(d) {
   if (d === 'comoda') document.documentElement.dataset.densidad = 'comoda';
   else delete document.documentElement.dataset.densidad;
-  densidades.querySelectorAll('.pestana').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.densidad === d)));
+  densidades.querySelectorAll('.pestana').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.opcion === d)));
   try {
     localStorage.setItem('bling-ui-demo-densidad', d);
   } catch {
@@ -43,7 +43,7 @@ function elegirDensidad(d) {
 }
 densidades.addEventListener('click', (e) => {
   const b = e.target.closest('.pestana');
-  if (b) elegirDensidad(b.dataset.densidad);
+  if (b) elegirDensidad(b.dataset.opcion);
 });
 window.addEventListener('demo-densidad', (e) => elegirDensidad(e.detail));
 try {

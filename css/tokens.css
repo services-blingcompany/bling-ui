@@ -645,6 +645,15 @@ html.light,
   --linea-punteada: color-mix(in srgb, var(--nc-text-muted) 28%, transparent);
 }
 
+/* Relleno de controles en claro (buscador, pestañas, insignias, teclas, ítem
+   activo): el #e8eaed del canónico es el gris de hover del ecosistema y como
+   relleno quedaba pesado al lado de los campos blancos. Va el escalón 30 del
+   propio tema (#f1f2f4); la rampa de Tailwind (--rama-100) no cambia. */
+html.light,
+.isla-clara {
+  --nc-surface-2: var(--nc-surface-30, #f1f2f4);
+}
+
 html.light,
 .isla-clara {
   /* #ea580c: el relleno llega a 3:1 sobre blanco (marcas de gráficas). */
