@@ -30,5 +30,35 @@ if (m.temaGuardado() !== 'horizon') { mal++; console.log('MAL temaGuardado', m.t
 globalThis.document = { cookie: '' };
 if (m.temaGuardado() !== 'light') { mal++; console.log('MAL respaldo'); }
 
+// escucharTema: mensajes de un marco de Bling, localStorage de otra pestaña y la cookie al volver
+{
+  const oyentes = {};
+  const en = (o) => ({ addEventListener: (t, f) => ((oyentes[o + t] = f)), removeEventListener: (t) => delete oyentes[o + t] });
+  globalThis.window = { ...en('w:') };
+  globalThis.location = { origin: 'https://chat.bling.uy', hostname: 'chat.bling.uy', protocol: 'https:' };
+  globalThis.document = { cookie: 'bling-theme=light', visibilityState: 'visible', ...en('d:') };
+  const guardados = {};
+  globalThis.localStorage = { getItem: () => null, setItem: (k, v) => (guardados[k] = v) };
+  const vistos = [];
+  const dejar = m.escucharTema((t) => vistos.push(t));
+  oyentes['w:message']({ origin: 'https://malo.com', data: { tipo: 'bling-tema', tema: 'dark' } });
+  oyentes['w:message']({ origin: 'https://contable.bling.uy', data: { tipo: 'otro', tema: 'dark' } });
+  oyentes['w:message']({ origin: 'https://contable.bling.uy', data: { tipo: 'bling-tema', tema: 'dark' } });
+  oyentes['w:message']({ origin: 'https://contable.bling.uy', data: { tipo: 'bling-tema', tema: 'dark' } });
+  if (guardados['bling-theme'] !== 'dark' || !/bling-theme=dark;.*Domain=\.bling\.uy/.test(document.cookie)) { mal++; console.log('MAL guardar desde mensaje', document.cookie); }
+  oyentes['w:storage']({ key: 'bling-theme', newValue: 'horizon' });
+  oyentes['w:storage']({ key: 'otra', newValue: 'light' });
+  document.cookie = 'bling-theme=corporate';
+  oyentes['d:visibilitychange']();
+  oyentes['w:focus']();
+  if (vistos.join() !== 'dark,horizon,corporate') { mal++; console.log('MAL escucharTema', vistos); }
+  dejar();
+  if (Object.keys(oyentes).length) { mal++; console.log('MAL dejar de escuchar', Object.keys(oyentes)); }
+  if (m.origenDeBling('https://bling.uy.malo.com') || !m.origenDeBling('https://www.bling.uy')) { mal++; console.log('MAL origenDeBling'); }
+  const enviados = [];
+  m.enviarTema({ postMessage: (d, o) => enviados.push([d, o]) }, 'black', 'https://chat.bling.uy');
+  if (JSON.stringify(enviados) !== '[[{"tipo":"bling-tema","tema":"amoled"},"https://chat.bling.uy"]]') { mal++; console.log('MAL enviarTema', enviados); }
+}
+
 console.log(mal ? `${mal} fallas` : 'tema: ok');
 process.exit(mal ? 1 : 0);

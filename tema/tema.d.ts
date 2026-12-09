@@ -20,3 +20,7 @@ export declare function dominioCompartido(host?: string): '.bling.uy' | '';
 export declare function temaGuardado(): Tema | null;
 export declare function guardarTema(tema: Tema): void;
 export declare function scriptTemaInicial(porDefecto?: TemaOficial): string;
+export declare const MENSAJE_TEMA: 'bling-tema';
+export declare function origenDeBling(origen: string): boolean;
+export declare function enviarTema(ventana: Window | null | undefined, tema: Tema | string | null | undefined, origen?: string): void;
+export declare function escucharTema(alCambiar: (tema: Tema) => void): () => void;
