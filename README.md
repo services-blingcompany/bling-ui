@@ -15,7 +15,7 @@ CSS que nacieron en Bling Contable.
 | `tailwind/v4.css` | Lo mismo para **Tailwind 4** (`@theme inline`) |
 | `colors.cjs` | Paleta institucional `BlingColors` (`bling-*`, `nc-*`); antes en `internal/packages/ui` |
 | `marca/` | **Fuente única de la marca**: `marca.json` (nombre, colores), `campana.png` y `logo.svg`. `marca/iconos/` son los favicons y el manifest generados; `marca/apps/`, los íconos de cada app |
-| `tema/` | Los temas en JS: `TEMAS`, `aplicarTema`, `temaGuardado`/`guardarTema` (`localStorage['bling-theme']`) y `scriptTemaInicial` para el `<head>` sin destello |
+| `tema/` | Los temas en JS: `TEMAS`, `aplicarTema`, `temaGuardado`/`guardarTema` (cookie `bling-theme` de `.bling.uy`), `escucharTema`/`enviarTema` y `scriptTemaInicial` para el `<head>` sin destello |
 | `react/` | Componentes React comunes: `<Logo>`, `<IconoApp>`, `<Cargador>`, `<PantallaDeCarga>`, `<ReportarProblema>` + `crearClienteReportes`, `<Identidad>` |
 | `identidad/` | Tipos de verificado, insignias (SVG) y afiliación a empresa, sin React (para HTML a mano y React Native) |
 | `assets/logos/` | `BlingBellNoBg.png` y los logos `BlingLogoBlack/White.svg` |
@@ -280,6 +280,10 @@ En el `<head>` (en Next, `metadata.icons` + `manifest`):
 **Tema.** `scriptTemaInicial('light')` en el `<head>` y, al cambiar, `aplicarTema(t)` + `guardarTema(t)`.
 El tema elegido se guarda en la cookie `bling-theme` de `.bling.uy`: lo comparten www, dashboard, jobs e
 internal (localStorage es por subdominio y queda sólo de respaldo).
+Para que una pestaña abierta siga el cambio hecho en otra app sin recargar:
+`useEffect(() => escucharTema((t) => { setTema(t); aplicarTema(t); }), [])` (cookie al instante donde hay
+`cookieStore`, si no al volver a la pestaña). Una app que muestra otra en un marco (el minichat de Contable)
+le pasa el tema con `enviarTema(iframe.contentWindow, t)`; el marco lo toma con el mismo `escucharTema`.
 La lista `TEMAS` trae nombre, detalle y colores de muestra para el selector.
 
 **Reportes.** El mismo modal en todas las apps, contra `/api/v1/reports`:

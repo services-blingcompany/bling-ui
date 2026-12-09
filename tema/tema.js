@@ -101,3 +101,78 @@ export function guardarTema(tema) {
 export function scriptTemaInicial(porDefecto = 'light') {
   return `(function(){try{var t=null,m=document.cookie.match(/(?:^|; *)${CLAVE_GUARDADO}=([^;]+)/);if(m)t=decodeURIComponent(m[1]);if(!t)t=localStorage.getItem('${CLAVE_GUARDADO}');if(t==='black')t='amoled';var ids=${JSON.stringify(IDS_TEMAS)};if(t!=='system'&&ids.indexOf(t)<0)t=null;t=t||'${porDefecto}';if(t==='system')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';var h=document.documentElement;ids.forEach(function(i){h.classList.remove(i)});h.classList.add(t);h.style.colorScheme=t==='light'?'light':'dark';}catch(e){}})();`;
 }
+
+/** Tipo del mensaje con el que una app le pasa el tema a un marco suyo (el minichat). */
+export const MENSAJE_TEMA = 'bling-tema';
+
+/** ¿El origen es de Bling (https://bling.uy o un subdominio) o esta misma página? */
+export function origenDeBling(origen) {
+  if (typeof location !== 'undefined' && origen === location.origin) return true;
+  return /^https:\/\/([a-z0-9-]+\.)*bling\.uy$/.test(origen || '');
+}
+
+/**
+ * Le pasa el tema a un marco de otra app de Bling (p. ej. chat.bling.uy en el
+ * panel de Contable), que lo aplica con `escucharTema`.
+ *   enviarTema(iframe.contentWindow, 'dark');
+ */
+export function enviarTema(ventana, tema, origen = '*') {
+  const valor = normalizarTema(tema);
+  if (!ventana || !valor) return;
+  try {
+    ventana.postMessage({ tipo: MENSAJE_TEMA, tema: valor }, origen);
+  } catch {
+    /* marco cerrado */
+  }
+}
+
+/**
+ * Avisa cuando otra pestaña u otra app de Bling cambió el tema, para aplicarlo
+ * sin recargar. Mira la cookie compartida (al instante donde existe
+ * cookieStore; si no, al volver a la pestaña), el localStorage de otras
+ * pestañas de esta app y los mensajes `enviarTema` de una app de Bling que
+ * contiene a esta en un marco. Devuelve la función para dejar de escuchar.
+ *   useEffect(() => escucharTema((t) => { setTema(t); aplicarTema(t); }), []);
+ */
+export function escucharTema(alCambiar) {
+  if (typeof window === 'undefined') return () => {};
+  let ultimo = temaGuardado();
+  const avisar = (tema) => {
+    const valor = normalizarTema(tema);
+    if (!valor || valor === ultimo) return;
+    ultimo = valor;
+    alCambiar(valor);
+  };
+  const releer = () => {
+    if (typeof document !== 'undefined' && document.visibilityState === 'hidden') return;
+    avisar(temaGuardado());
+  };
+  const alGuardar = (e) => {
+    if (e.key === CLAVE_GUARDADO) avisar(e.newValue);
+  };
+  const alMensaje = (e) => {
+    if (e.data?.tipo !== MENSAJE_TEMA || !origenDeBling(e.origin)) return;
+    const valor = normalizarTema(e.data.tema);
+    if (!valor) return;
+    // Queda guardado en este navegador también (la cookie es la misma en .bling.uy).
+    if (valor !== temaGuardado()) guardarTema(valor);
+    avisar(valor);
+  };
+  const alCambiarCookie = (e) => {
+    const cambio = [...(e.changed || []), ...(e.deleted || [])].some((c) => c.name === CLAVE_GUARDADO);
+    if (cambio) avisar(temaGuardado());
+  };
+  const tienda = window.cookieStore;
+  document.addEventListener('visibilitychange', releer);
+  window.addEventListener('focus', releer);
+  window.addEventListener('storage', alGuardar);
+  window.addEventListener('message', alMensaje);
+  tienda?.addEventListener?.('change', alCambiarCookie);
+  return () => {
+    document.removeEventListener('visibilitychange', releer);
+    window.removeEventListener('focus', releer);
+    window.removeEventListener('storage', alGuardar);
+    window.removeEventListener('message', alMensaje);
+    tienda?.removeEventListener?.('change', alCambiarCookie);
+  };
+}
