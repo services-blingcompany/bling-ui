@@ -11,6 +11,8 @@ updates:
       time: "06:00"
       timezone: "America/Montevideo"
     open-pull-requests-limit: 5
+    cooldown:
+      default-days: 7  # no proponer versiones con menos de 7 días (paquetes envenenados)
     groups:
       menores:
         update-types: ["minor", "patch"]
@@ -22,6 +24,8 @@ updates:
       time: "06:00"
       timezone: "America/Montevideo"
     open-pull-requests-limit: 5
+    cooldown:
+      default-days: 7  # no proponer versiones con menos de 7 días (paquetes envenenados)
     groups:
       menores:
         update-types: ["minor", "patch"]
