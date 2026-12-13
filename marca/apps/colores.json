@@ -1,0 +1,11 @@
+{
+  "$comentario": "Fondo del ícono móvil de cada app: degradé suave de arriba a la izquierda (desde) a abajo a la derecha (hasta), con el dibujo en blanco. Cada app tiene su color: no repetir. El blanco tiene que contrastar 3:1 o más con las dos puntas. Lo usa scripts/icono-movil.mjs.",
+  "chat": { "desde": "#0f97bd", "hasta": "#0a7da3" },
+  "social": { "desde": "#9a6cf0", "hasta": "#7443d2" },
+  "contable": { "desde": "#e3700f", "hasta": "#cf5a08" },
+  "pay": { "desde": "#22a558", "hasta": "#12803f" },
+  "shop": { "desde": "#ea4a80", "hasta": "#c62760" },
+  "jobs": { "desde": "#3b82f6", "hasta": "#1f5fdb" },
+  "cloud": { "desde": "#8790a0", "hasta": "#6f7987" },
+  "alias": { "desde": "#5a55d6", "hasta": "#3a33a8" }
+}

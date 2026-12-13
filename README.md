@@ -300,8 +300,8 @@ la ruta, el navegador, la resolución y el tema en `meta` (con `meta.app`).
 **Logo y cargadores.** `<Logo alto={28} />` (texto en el color del tema, campana
 en `--nc-brand`), `<Cargador variante="rayas" />`, `<PantallaDeCarga mensaje="…" />`.
 
-**Íconos de las apps (0.11; Alias y Suite desde 0.12).** Chat, Cloud, Jobs,
-Contable, Alias y Suite tienen ícono propio
+**Íconos de las apps (0.11; Alias y Suite desde 0.12; Social, Pay y Shop desde
+0.14).** Chat, Cloud, Jobs, Contable, Alias, Suite, Social, Pay y Shop tienen ícono propio
 en `marca/apps/` (24×24, en `currentColor`: siguen el color del texto en los
 seis temas, sin variantes clara y oscura). Van donde hoy hay un ícono genérico
 que representa a la app: catálogos, accesos, el lanzador.
@@ -321,6 +321,18 @@ import { IconoApp, APPS_CON_ICONO } from '@blingcompany/bling-ui/react';
   `marca/apps/apps.json`, `npm run marca` y el tipo `AppConIcono` en
   `react/index.d.ts`. El editable del diseño (Forma) está en
   `docs/marca/bling-company-logos.pack.forma.json`.
+
+**Íconos para el celular (0.14).** Un color por app, en degradé suave, con el
+dibujo en trazo blanco. Los colores están en `marca/apps/colores.json` y no se
+repiten. La app principal (Bling) sigue con la campana amarilla sobre negro.
+
+```bash
+npm run marca:movil -- chat ../mi-app/assets
+```
+
+Deja `icon.png` y los tres de Android (`android-icon-foreground`, `-background` y
+`-monochrome`), para `icon` y `android.adaptiveIcon` en `app.json`. Para una app
+que no va en este repo, se le pasa su SVG y los dos colores.
 
 ## Cómo hacer un rebrand
 

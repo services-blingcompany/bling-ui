@@ -27,6 +27,21 @@ for (const app of lista) {
   ok(colores.length === 0, `${app}: sólo currentColor fuera de las máscaras (aparece ${colores})`);
 }
 
+// Colores del ícono móvil: apps conocidas, sin repetir, y el blanco se lee (3:1) en las dos puntas.
+const { coloresApps, svgsMovil } = await import('./icono-movil.mjs');
+const colores = coloresApps();
+const luz = (hex) => {
+  const [r1, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+  return 0.2126 * r1 + 0.7152 * g + 0.0722 * b;
+};
+for (const [app, { desde, hasta }] of Object.entries(colores)) {
+  ok(lista.includes(app), `colores.json: ${app} está en apps.json`);
+  for (const c of [desde, hasta]) ok(/^#[0-9a-f]{6}$/.test(c) && 1.05 / (luz(c) + 0.05) >= 3, `${app}: el blanco se lee sobre ${c}`);
+}
+ok(new Set(Object.values(colores).map((c) => c.desde)).size === Object.keys(colores).length, 'colores.json: no se repiten');
+const movil = svgsMovil(readFileSync(join(carpeta, 'chat.svg'), 'utf8'), colores.chat);
+ok(Object.keys(movil).length === 4 && !Object.values(movil).some((s) => s.includes('currentColor')), 'ícono móvil: cuatro archivos, sin currentColor');
+
 // El archivo generado está al día con los SVG (si falla: npm run marca).
 ok(readFileSync(join(raiz, 'react-src', 'iconosApps.js'), 'utf8') === moduloIconosApps(raiz), 'react-src/iconosApps.js al día (correr npm run marca)');
 
