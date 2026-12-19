@@ -1,7 +1,7 @@
 /* ─────────────────────────────────────────────────────────────────────────────
    @blingcompany/bling-ui — Tema del ecosistema (FUENTE DE VERDAD)
    ─────────────────────────────────────────────────────────────────────────────
-   Los 6 temas (corporate, light, dark, daltonico, horizon, amoled) como
+   Los 7 temas (corporate, light, dark, daltonico, horizon, amoled, hud) como
    variables --nc-* / --bling-* sobre la clase del <html>. Antes vivía en el
    repo bling y se copiaba con `theme:sync`; desde bling-ui se instala como
    dependencia (o se vendoriza con scripts/vendorizar.mjs).
@@ -11,7 +11,7 @@
 /* ========================================
    Bling Theme — CSS Custom Properties
    Default: Corporate (warm dark + emerald)
-   Other themes: Light, Dark, AMOLED, Horizon, Daltonico
+   Other themes: Light, Dark, AMOLED, Horizon, Daltonico, HUD
    ======================================== */
 
 /* ── Fuente de verdad del ecosistema ──────────────────────────────────────
@@ -23,7 +23,7 @@
    ───────────────────────────────────────────────────────────────────────── */
 
 /* ─── Corporate — warm dark + emerald accent, luxury corporate feel ─── */
-:root, html.corporate, html:not(.light):not(.amoled):not(.dark):not(.horizon):not(.daltonico) {
+:root, html.corporate, html:not(.light):not(.amoled):not(.dark):not(.horizon):not(.daltonico):not(.hud) {
   --nc-bg-0: #0c0d0f;
   --nc-bg-30: #151618;
   --nc-bg-70: #121315;
@@ -266,6 +266,89 @@ html.dark {
   --bling-urgent-rgb: 240, 98, 95;
   --bling-brand-rgb: 255, 204, 0;
   --nc-primary-rgb: 77, 127, 224;
+  --bling-overlay: rgba(0, 0, 0, 0.55);
+}
+
+/* ─── Naranja HUD — negro con naranja, estilo de interfaz de nave (líneas finas, cifras mono) ─── */
+html.hud {
+  --nc-bg-0: #0b0b0c;
+  --nc-bg-30: #141416;
+  --nc-bg-70: #18181b;
+  --nc-bg-100: #080809;
+  --nc-surface-0: #141416;
+  --nc-surface-30: #1e1e21;
+  --nc-surface-70: #242428;
+  --nc-surface-100: #19191c;
+  --nc-text-body: #d6d2cc;
+  --nc-text-muted: #a29e98;
+  --nc-text-h2: #f4f1ec;
+  --nc-text-h1: #ffffff;
+  --nc-text-focus: #ebe7e1;
+  --nc-border: rgba(162, 158, 152, 0.18);
+  --nc-border-focus: rgba(255, 106, 26, 0.5);
+  --nc-placeholder: rgba(162, 158, 152, 0.5);
+  --nc-primary: #ff6a1a;
+  --nc-primary-hover: #ff8a4a;
+  --nc-brand: #ffcc00;
+  --nc-brand-hover: #ffd83c;
+  --nc-surface-hover: rgba(48, 46, 44, 0.6);
+
+  /* ── Glass palette ── */
+  --bling-surface-rgb: 12, 13, 16;
+  --bling-surface-highlight-rgb: 45, 50, 60;
+  --bling-surface-hover-rgb: 55, 65, 85;
+  --bling-surface-hover-base-rgb: 16, 18, 22;
+  --bling-edge-light-rgb: 180, 190, 205;
+  --bling-edge-mid-rgb: 90, 100, 120;
+  --bling-edge-dark-rgb: 70, 90, 130;
+  --bling-shadow-rgb: 0, 0, 0;
+  --bling-glow-rgb: 160, 70, 20;
+  --bling-ambient-a-rgb: 60, 80, 120;
+  --bling-ambient-b-rgb: 80, 95, 130;
+  --bling-ambient-c-rgb: 40, 55, 90;
+  --bling-btn-bg-rgb: 10, 11, 14;
+  --bling-accent-rgb: 200, 85, 25;
+  --bling-accent-bright-rgb: 255, 138, 74;
+  --bling-accent-dim-rgb: 140, 60, 20;
+  --bling-btn-shine-rgb: 255, 255, 255;
+  --bling-btn-shade-rgb: 0, 0, 0;
+  --bling-accent: #c8551a;
+
+  /* ── Semantic variables ── */
+  --bling-danger: #f0625f;
+  --bling-danger-bg: rgba(240, 98, 95, 0.1);
+  --bling-danger-border: rgba(240, 98, 95, 0.18);
+  --bling-success: #36c98f;
+  --bling-success-bg: rgba(54, 201, 143, 0.09);
+  --bling-success-border: rgba(54, 201, 143, 0.16);
+  --bling-warning: #e0a83e;
+  --bling-warning-bg: rgba(224, 168, 62, 0.08);
+  --bling-warning-border: rgba(224, 168, 62, 0.15);
+  --bling-info: #7cb1f5;
+  --bling-info-bg: rgba(96, 165, 250, 0.08);
+  --bling-info-border: rgba(96, 165, 250, 0.15);
+  --bling-live: #36c98f;
+  --bling-live-bg: rgba(54, 201, 143, 0.09);
+  --bling-urgent: #f0625f;
+  --bling-urgent-bg: rgba(240, 98, 95, 0.1);
+  --bling-primary-fg: #0b0b0c;
+  --bling-avatar-0: rgba(255, 106, 26, 0.75);
+  --bling-avatar-1: rgba(54, 201, 143, 0.75);
+  --bling-avatar-2: rgba(154, 110, 230, 0.75);
+  --bling-avatar-3: rgba(220, 90, 145, 0.75);
+  --bling-avatar-4: rgba(224, 168, 62, 0.75);
+  --bling-avatar-5: rgba(60, 165, 195, 0.75);
+  --bling-avatar-6: rgba(240, 98, 95, 0.75);
+  --bling-avatar-7: rgba(120, 100, 220, 0.75);
+
+  /* ── Semantic RGB variants ── */
+  --bling-danger-rgb: 240, 98, 95;
+  --bling-success-rgb: 54, 201, 143;
+  --bling-warning-rgb: 224, 168, 62;
+  --bling-live-rgb: 54, 201, 143;
+  --bling-urgent-rgb: 240, 98, 95;
+  --bling-brand-rgb: 255, 204, 0;
+  --nc-primary-rgb: 255, 106, 26;
   --bling-overlay: rgba(0, 0, 0, 0.55);
 }
 
@@ -684,7 +767,8 @@ html {
   --bling-thumb-hover: rgba(200, 210, 230, 0.40);
   --bling-thumb-active: rgba(220, 230, 245, 0.55);
 }
-html.dark {
+html.dark,
+html.hud {
   --bling-thumb: rgba(180, 190, 210, 0.25);
   --bling-thumb-hover: rgba(200, 210, 230, 0.40);
   --bling-thumb-active: rgba(220, 230, 245, 0.55);

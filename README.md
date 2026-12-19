@@ -6,7 +6,7 @@ CSS que nacieron en Bling Contable.
 
 | Pieza | Qué es |
 |---|---|
-| `css/tema.css` | Los 6 temas del ecosistema (corporate, light, dark, daltonico, horizon, amoled) como variables `--nc-*` / `--bling-*` sobre la clase del `<html>` |
+| `css/tema.css` | Los 7 temas del ecosistema (corporate, light, dark, daltonico, horizon, amoled, hud) como variables `--nc-*` / `--bling-*` sobre la clase del `<html>` |
 | `css/tokens.css` | Roles derivados (rampa neutra `--rama-*`, `--color-ink/surface/line/strong…`, semánticos `--color-success-*`…), medidas (`--esp-*`, `--radio-*`, `--texto-*`) y el acento |
 | `css/identidad.css` | `.identidad`, `.verificado`, `.afiliacion` (aparte para llevarlo solo, como hace el chat) |
 | `css/componentes.css` | `.tarjeta`, `.boton-*`, `.insignia-*`, `.campo`, `.selector`, `.pestana(s)`, `.cifra`, `.rotulo-mayus`, `.item-menu`, `.modal`, `.barra-lateral` y `.menu-flotante`, cargadores (`.cargador-*`) y `.esqueleto`, foco visible con teclado |
@@ -181,7 +181,7 @@ paginación y las migas.
 
 **Demo.** `npm run demo` compila la parte React y abre http://localhost:4173/demo/:
 un catálogo con la barra lateral nueva, todos los componentes, sus estados, las
-dos densidades y los seis temas. `npm test` comprueba que cada clase
+dos densidades y los siete temas. `npm test` comprueba que cada clase
 de la demo exista en `css/componentes.css`. Las correcciones ópticas siguen
 `docs/precision-grafica.md`.
 
@@ -256,6 +256,41 @@ dependencias. Siguen la guía de visualización de datos:
 | `BarraSegmentada` | Partes de un total: fina (8 px) o alta (28 px) con el porcentaje adentro si entra |
 | `Sparkline` | Tendencia chica: gris, con el último tramo en el color 1 |
 | `Tabla` (`.tabla-contenedor`, `.tabla-orden`, `.tabla-acciones`) | Orden por columna (`aria-sort`), selección de filas con «elegir todas» y encabezado fijo |
+
+## Detalles HUD y tema Naranja HUD (0.15)
+
+`css/hud.css` (ya en `index.css`): detalles "de nave" sacados de referencias de
+interfaces HUD, pero redondeados (radios del sistema y círculos) y con el color
+de **cada tema**. Rellenos y trazos salen de `--nc-primary`, el texto chico de
+`--hud-texto` (el tono del primario que se lee sobre las superficies del tema;
+en Horizon y Daltónico va uno más claro) y lo que va sobre el relleno de
+`--bling-primary-fg`. Nada de hex sueltos en las apps.
+
+Tema nuevo **`hud` (Naranja HUD)**: negro cálido con naranja `#ff6a1a`. Está en
+`TEMAS`, así que aparece solo en los selectores de tema que recorren esa lista.
+
+| # | Clase | React | Para qué |
+|---|---|---|---|
+| 01 | `.hud-rotulo`, `.hud-rotulo-doble`, `.hud-marcas` | `<HudRotulo>`, `<HudRotuloDoble>` | Nombres de sección o carpeta en Obel Mono |
+| 02 | `.hud-encabezado` (+ `-valor`) | `<HudEncabezado>` | // TÍTULO ──── valor, separa bloques sin cajas |
+| 03 | `.hud-esquinas` (`data-esquinas="dos"`) | — | Tarjeta con sólo las curvas de las esquinas marcadas (elegido, foco) |
+| 04 | `.hud-boton-circulo` (+ `-icono`), `.hud-boton-redondo` | — | Acción en pastilla que termina en un círculo; botón redondo de 44 px |
+| 05 | `.hud-progreso`, `.hud-aviso` | `<HudProgreso>`, `<HudAviso>` | Progreso rayado (se mueve con `andando`, quieto con movimiento reducido); aviso con triángulo |
+| 06 | `.hud-medidor` | `<HudMedidor>` | Arco de 270° con marcas: espacio, cuota, avance |
+| 07 | `.hud-segmentos`, `.hud-puntos` | `<HudSegmentos>`, `<HudPuntos>` | Bloques de punta redonda o puntos para pasos |
+| 08 | `.hud-guia` | `<HudGuia>` | Círculo numerado con línea guía (recorridos de bienvenida) |
+| 09 | `.hud-anillo` (`data-estado`) | `<HudAnillo>` | Presencia como anillo alrededor de la foto |
+| 10 | `.hud-interruptor`, `.hud-perilla` | `<HudInterruptor>`, `<HudPerilla>` | Interruptor con el estado escrito; perilla circular (flechas, Inicio, Fin, arrastre) |
+| 11 | `.hud-pestanas`, `.hud-pestana`, `.hud-casilla` | `<HudPestanas>` | Control segmentado en pastilla; casillas y radios nativos con el color del tema |
+| 12 | `.hud-cifra` | `<HudCifra>` | Número grande con detalle chico apilado |
+| 13 | `.hud-linea-tiempo` | `<HudLineaTiempo>` | Historial con círculos (actual, hecho, pendiente) |
+| 14 | `.hud-fondo`, `.hud-fondo-anillos` | — | Retícula de puntos y anillos para pantallas vacías, login y portadas |
+
+```tsx
+<HudMedidor valor={7.2} maximo={10} cifra="7,2" unidad="de 10 GB" etiqueta="Almacenamiento" />
+<HudPestanas valor={v} onCambio={setV} opciones={[{ valor: 'todos', etiqueta: 'Todos' }, { valor: 'grupos', etiqueta: 'Grupos' }]} />
+<HudAnillo estado="activo"><FotoPerfil nombre="Martina Paz" /></HudAnillo>
+```
 
 ## Marca: íconos, logo, tema y reportes
 

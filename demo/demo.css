@@ -313,3 +313,10 @@ svg {
 .demo-iconos-apps { display: grid; gap: var(--esp-3); margin-top: var(--esp-4); }
 .demo-icono-app { display: grid; grid-template-columns: repeat(5, 48px); align-items: center; justify-items: center; gap: var(--esp-1) var(--esp-2); }
 .demo-icono-app > .rotulo { grid-column: 1 / -1; justify-self: start; }
+
+/* Detalles HUD */
+.demo-hud { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+.demo-hud > div { display: flex; flex-direction: column; gap: 12px; padding: 16px; border: 1px solid var(--nc-line); border-radius: var(--radio-panel); background: var(--nc-surface); }
+.demo-hud-fila { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.demo-hud-foto { display: inline-flex; width: 40px; height: 40px; align-items: center; justify-content: center; background: var(--nc-surface-2); font-weight: 600; font-size: 13px; }
+.demo-hud-vacio { min-height: 120px; display: flex; align-items: center; justify-content: center; border: 1px solid var(--nc-line); border-radius: 12px; }

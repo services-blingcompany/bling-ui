@@ -11,7 +11,7 @@
  * Ojo: localStorage es por subdominio, no se comparte entre apps.
  */
 
-/** Los 6 temas oficiales, en el orden en que se muestran. */
+/** Los 7 temas oficiales, en el orden en que se muestran. */
 export const TEMAS = [
   { id: 'light', nombre: 'Claro', detalle: 'Fondo blanco, ideal de día', claro: true, muestra: { fondo: '#f8f9fa', superficie: '#ffffff', acento: '#3b82f6', texto: '#0b0c0d' } },
   { id: 'dark', nombre: 'Oscuro', detalle: 'Gris oscuro, descansa la vista', claro: false, muestra: { fondo: '#0a0b0d', superficie: '#111317', acento: '#4d7fe0', texto: '#ffffff' } },
@@ -19,6 +19,7 @@ export const TEMAS = [
   { id: 'corporate', nombre: 'Corporate', detalle: 'Oscuro cálido con verde esmeralda', claro: false, muestra: { fondo: '#0c0d0f', superficie: '#151618', acento: '#10b981', texto: '#ffffff' } },
   { id: 'horizon', nombre: 'Horizon', detalle: 'El de la web de Bling', claro: false, muestra: { fondo: '#020305', superficie: '#05080f', acento: '#4a5a74', texto: '#ffffff' } },
   { id: 'daltonico', nombre: 'Daltónico', detalle: 'Colores seguros para daltonismo', claro: false, muestra: { fondo: '#0a1628', superficie: '#0f1f38', acento: '#0077bb', texto: '#ffffff' } },
+  { id: 'hud', nombre: 'Naranja HUD', detalle: 'Negro con naranja, líneas finas', claro: false, muestra: { fondo: '#0b0b0c', superficie: '#141416', acento: '#ff6a1a', texto: '#f1eee9' } },
 ];
 
 export const IDS_TEMAS = TEMAS.map((t) => t.id);

@@ -413,3 +413,6 @@ export * from './datos.jsx';
 
 /* ── Identidad (0.10): foto, nombre, verificado y afiliación ───────── */
 export * from './identidad.jsx';
+
+/* ── Detalles HUD (0.15) ─────────────────────────────────────────────── */
+export * from './hud.jsx';

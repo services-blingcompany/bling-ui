@@ -1,4 +1,4 @@
-export type TemaOficial = 'light' | 'dark' | 'amoled' | 'corporate' | 'horizon' | 'daltonico';
+export type TemaOficial = 'light' | 'dark' | 'amoled' | 'corporate' | 'horizon' | 'daltonico' | 'hud';
 export type Tema = TemaOficial | 'system';
 
 export interface InfoTema {

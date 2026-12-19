@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { createPortal } from 'react-dom';
-import { APPS_CON_ICONO, Buscador, IconoApp, PaletaComandos, Select, usarAtajo, Identidad, InsigniaVerificado } from '../react-src/index.jsx';
+import { APPS_CON_ICONO, Buscador, IconoApp, PaletaComandos, Select, usarAtajo, Identidad, InsigniaVerificado, HudRotulo, HudRotuloDoble, HudEncabezado, HudProgreso, HudAviso, HudMedidor, HudSegmentos, HudPuntos, HudGuia, HudAnillo, HudInterruptor, HudPerilla, HudPestanas, HudCifra, HudLineaTiempo } from '../react-src/index.jsx';
 import { ICONOS_APPS } from '../react-src/iconosApps.js';
 import { ROTULOS_VERIFICADO, TIPOS_VERIFICADO } from '../identidad/identidad.js';
 import { TEMAS } from '../tema/tema.js';
@@ -133,3 +133,96 @@ for (const tam of ['sm', 'md', 'lg']) {
     </div>,
   );
 }
+
+/* ── Detalles HUD (0.15) ─────────────────────────────────────────────── */
+function DemoHud() {
+  const [pestana, setPestana] = useState('todos');
+  const [avisos, setAvisos] = useState(true);
+  const [sonido, setSonido] = useState(false);
+  const [nivel, setNivel] = useState(6.8);
+  return (
+    <div className="demo-hud">
+      <div>
+        <p className="tarjeta-titulo">01 Rótulos</p>
+        <HudRotulo>Mensajes recientes</HudRotulo>
+        <HudRotuloDoble app="Cloud" seccion="mis_archivos" />
+        <span className="hud-marcas">Estudio Pérez</span>
+      </div>
+      <div>
+        <p className="tarjeta-titulo">02 Encabezado con regla</p>
+        <HudEncabezado nivel={3} valor="128">Archivos</HudEncabezado>
+        <HudEncabezado nivel={3} valor="03 pend." destacado>Conciliación</HudEncabezado>
+      </div>
+      <div>
+        <p className="tarjeta-titulo">03 Esquinas marcadas</p>
+        <div className="hud-esquinas" style={{ padding: 16, background: 'var(--nc-surface-2)' }}>Balance 2026.xlsx</div>
+        <div className="hud-esquinas" data-esquinas="dos" style={{ padding: 16 }}>Sólo dos esquinas</div>
+      </div>
+      <div>
+        <p className="tarjeta-titulo">04 Botones redondos</p>
+        <div className="demo-hud-fila">
+          <button type="button" className="hud-boton-circulo">Subir archivo<span className="hud-boton-circulo-icono" aria-hidden="true">↑</span></button>
+          <button type="button" className="hud-boton-redondo" aria-label="Cerrar">×</button>
+        </div>
+      </div>
+      <div>
+        <p className="tarjeta-titulo">05 Progreso y aviso</p>
+        <HudProgreso valor={62} etiqueta="Subiendo 3 archivos" andando />
+        <HudAviso>Falta el extracto de marzo</HudAviso>
+      </div>
+      <div>
+        <p className="tarjeta-titulo">06 Medidor circular</p>
+        <HudMedidor valor={7.2} maximo={10} cifra="7,2" unidad="de 10 GB" etiqueta="Almacenamiento: 7,2 de 10 GB" />
+      </div>
+      <div>
+        <p className="tarjeta-titulo">07 Segmentos y puntos</p>
+        <HudSegmentos llenos={8} total={12} etiqueta="8 de 12 conciliados" />
+        <HudPuntos actual={5} total={16} />
+      </div>
+      <div>
+        <p className="tarjeta-titulo">08 Línea guía</p>
+        <HudGuia numero={1} titulo="Escribí acá" texto="El redactor acepta stickers" />
+      </div>
+      <div>
+        <p className="tarjeta-titulo">09 Anillo de estado</p>
+        <div className="demo-hud-fila">
+          <HudAnillo estado="activo"><span className="demo-hud-foto">MP</span></HudAnillo>
+          <HudAnillo estado="ausente"><span className="demo-hud-foto">JR</span></HudAnillo>
+          <HudAnillo estado="ocupado"><span className="demo-hud-foto">EC</span></HudAnillo>
+          <HudAnillo><span className="demo-hud-foto">LG</span></HudAnillo>
+        </div>
+      </div>
+      <div>
+        <p className="tarjeta-titulo">10 Interruptor y perilla</p>
+        <HudInterruptor activo={avisos} onCambio={setAvisos}>Avisos</HudInterruptor>
+        <HudInterruptor activo={sonido} onCambio={setSonido}>Sonido</HudInterruptor>
+        <HudPerilla valor={nivel} onCambio={setNivel} etiqueta="Volumen" />
+      </div>
+      <div>
+        <p className="tarjeta-titulo">11 Pestañas pastilla y casillas</p>
+        <HudPestanas valor={pestana} onCambio={setPestana} etiqueta="Conversaciones" opciones={[{ valor: 'todos', etiqueta: 'Todos' }, { valor: 'grupos', etiqueta: 'Grupos' }, { valor: 'empresas', etiqueta: 'Empresas', contador: 3 }]} />
+        <div className="demo-hud-fila">
+          <label className="demo-hud-fila"><input type="checkbox" className="hud-casilla" defaultChecked />Extracto</label>
+          <label className="demo-hud-fila"><input type="radio" name="hud-periodo" className="hud-casilla" defaultChecked />Mensual</label>
+          <label className="demo-hud-fila"><input type="checkbox" className="hud-casilla" />Recibos</label>
+        </div>
+      </div>
+      <div>
+        <p className="tarjeta-titulo">12 Cifra grande</p>
+        <div className="demo-hud-fila">
+          <HudCifra rotulo="Movimientos" valor="329" detalle={'35\n031'} />
+          <HudCifra rotulo="Conciliados" valor="206" detalle={'80\n912'} destacada />
+        </div>
+      </div>
+      <div>
+        <p className="tarjeta-titulo">13 Línea de tiempo</p>
+        <HudLineaTiempo hitos={[{ cuando: '19.12 · 14:02', texto: 'Versión 3 subida', estado: 'actual' }, { cuando: '18.12 · 09:40', texto: 'Compartido con 2', estado: 'hecho' }, { cuando: '15.12 · 17:15', texto: 'Creado' }]} />
+      </div>
+      <div>
+        <p className="tarjeta-titulo">14 Fondo de puntos y anillos</p>
+        <div className="hud-fondo demo-hud-vacio"><span className="hud-fondo-anillos" aria-hidden="true" /><HudRotulo sinPunto>Sin mensajes todavía</HudRotulo></div>
+      </div>
+    </div>
+  );
+}
+montar('r-hud', <DemoHud />);
