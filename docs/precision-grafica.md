@@ -12,6 +12,7 @@ paquete: lo que ya existe se usa, no se duplica.
 4. **Bordes de 1 px antes que sombras**; sombras sólo en lo que flota (menús, modales).
 5. **Una corrección óptica necesita**: un problema que se vea, su causa, un fallback y una captura antes/después en el tema claro y en uno oscuro.
 6. **Clases en castellano** (`.boton`, `.insignia`), como el resto del paquete.
+7. **Un ícono nunca va solo en su renglón, con el texto abajo**: deja mucho espacio vacío. Va en la misma línea que el título o el texto que acompaña, o no va. Caso real: el símbolo de Ecos arriba de «Un lugar para no estar solo» (Nickolas, 25/12/2026).
 
 ## Mejoras candidatas
 
