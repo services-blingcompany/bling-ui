@@ -1,0 +1,582 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+   @blingcompany/bling-ui — Detalles HUD (0.15)
+   ─────────────────────────────────────────────────────────────────────────────
+   Detalles de interfaz "de nave": rótulos en Obel Mono, reglas finas, esquinas
+   marcadas, medidores circulares, puntos y anillos. Redondeados (radios del
+   sistema y círculos) y con el color de CADA tema: el trazo y los rellenos
+   salen de --nc-primary, el texto de --hud-texto (el tono del primario que se
+   lee chico sobre las superficies del tema) y lo que va sobre el relleno de
+   --bling-primary-fg. El tema «hud» (Naranja HUD) los pinta de naranja.
+   ───────────────────────────────────────────────────────────────────────────── */
+
+:root,
+.isla-clara {
+  --hud-color: var(--nc-primary);
+  --hud-trazo: var(--nc-primary);
+  --hud-texto: var(--nc-primary-hover);
+  --hud-sobre: var(--bling-primary-fg);
+  --hud-linea: var(--nc-line);
+  --hud-tenue: var(--nc-text-muted);
+  --hud-relleno: var(--nc-surface-2);
+  --hud-mono: var(--font-mono, "Obel Mono", ui-monospace, monospace);
+}
+
+/* Horizon: el primario (#4a5a74) es apagado a propósito; como trazo fino y
+   como texto chico no llega a 3:1 y 4,5:1 sobre su negro. */
+html.horizon {
+  --hud-trazo: #7d8fae;
+  --hud-texto: #a9bad6;
+}
+/* Daltónico: el azul seguro, un escalón más claro para texto chico. */
+html.daltonico {
+  --hud-texto: #56b4e9;
+}
+
+/* ── 01 Rótulo pastilla ───────────────────────────────────────────────── */
+.hud-rotulo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px;
+  border: 1px solid var(--hud-linea);
+  border-radius: var(--radio-pildora);
+  font: 500 var(--texto-base) / var(--interlineado-base) var(--hud-mono);
+  color: var(--nc-text-h1);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.hud-rotulo::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--hud-color);
+  flex: none;
+}
+.hud-rotulo[data-sin-punto]::before { display: none; }
+
+/* Dos tramos: el primero lleno (la app) y el segundo de línea (la sección). */
+.hud-rotulo-doble {
+  display: inline-flex;
+  font: 500 var(--texto-base) / var(--interlineado-base) var(--hud-mono);
+  white-space: nowrap;
+}
+.hud-rotulo-doble > :first-child {
+  padding: 4px 11px 4px 12px;
+  border: 1px solid var(--hud-color);
+  border-radius: var(--radio-pildora) 0 0 var(--radio-pildora);
+  background: var(--hud-color);
+  color: var(--hud-sobre);
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.hud-rotulo-doble > :last-child {
+  padding: 4px 12px 4px 11px;
+  border: 1px solid var(--hud-color);
+  border-left: 0;
+  border-radius: 0 var(--radio-pildora) var(--radio-pildora) 0;
+  color: var(--hud-texto);
+}
+
+/* Nombre entre marcas ‹ › */
+.hud-marcas {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.hud-marcas::before,
+.hud-marcas::after {
+  font-family: var(--hud-mono);
+  color: var(--hud-texto);
+}
+.hud-marcas::before { content: "‹›"; }
+.hud-marcas::after { content: "‹›"; }
+
+/* ── 02 Encabezado con regla ──────────────────────────────────────────── */
+.hud-encabezado {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font: 500 var(--texto-base) / var(--interlineado-base) var(--hud-mono);
+  color: var(--nc-text-h1);
+  text-transform: uppercase;
+}
+.hud-encabezado::before {
+  content: "//";
+  color: var(--hud-texto);
+}
+.hud-encabezado::after {
+  content: "";
+  order: 2;
+  flex: 1;
+  min-width: 16px;
+  height: 1px;
+  background: var(--hud-linea);
+}
+.hud-encabezado-valor {
+  order: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--hud-tenue);
+}
+.hud-encabezado-valor::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--hud-linea);
+}
+.hud-encabezado-valor[data-destacado] { color: var(--hud-texto); }
+.hud-encabezado-valor[data-destacado]::before { background: var(--hud-color); }
+
+/* ── 03 Esquinas curvas marcadas ──────────────────────────────────────── */
+.hud-esquinas {
+  position: relative;
+  border-radius: var(--radio-panel);
+}
+.hud-esquinas::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 2px solid var(--hud-trazo);
+  border-radius: inherit;
+  pointer-events: none;
+  --t: 18px;
+  -webkit-mask:
+    linear-gradient(#000 0 0) top left / var(--t) var(--t) no-repeat,
+    linear-gradient(#000 0 0) top right / var(--t) var(--t) no-repeat,
+    linear-gradient(#000 0 0) bottom left / var(--t) var(--t) no-repeat,
+    linear-gradient(#000 0 0) bottom right / var(--t) var(--t) no-repeat;
+  mask:
+    linear-gradient(#000 0 0) top left / var(--t) var(--t) no-repeat,
+    linear-gradient(#000 0 0) top right / var(--t) var(--t) no-repeat,
+    linear-gradient(#000 0 0) bottom left / var(--t) var(--t) no-repeat,
+    linear-gradient(#000 0 0) bottom right / var(--t) var(--t) no-repeat;
+}
+/* Sólo dos esquinas opuestas (arriba a la izquierda y abajo a la derecha). */
+.hud-esquinas[data-esquinas="dos"]::before {
+  -webkit-mask:
+    linear-gradient(#000 0 0) top left / var(--t) var(--t) no-repeat,
+    linear-gradient(#000 0 0) bottom right / var(--t) var(--t) no-repeat;
+  mask:
+    linear-gradient(#000 0 0) top left / var(--t) var(--t) no-repeat,
+    linear-gradient(#000 0 0) bottom right / var(--t) var(--t) no-repeat;
+}
+
+/* ── 04 Botón pastilla con círculo ────────────────────────────────────── */
+.hud-boton-circulo {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  height: 44px;
+  padding: 0 6px 0 18px;
+  border: 0;
+  border-radius: var(--radio-pildora);
+  background: var(--hud-color);
+  color: var(--hud-sobre);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  transition: filter 0.15s ease;
+}
+.hud-boton-circulo:hover { filter: brightness(1.08); }
+.hud-boton-circulo:disabled { opacity: 0.5; cursor: not-allowed; }
+.hud-boton-circulo-icono {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--hud-sobre);
+  color: var(--hud-color);
+  flex: none;
+}
+.hud-boton-circulo-icono svg { width: 16px; height: 16px; }
+.hud-boton-redondo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--hud-linea);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--nc-text-h1);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+.hud-boton-redondo:hover { background: var(--hud-relleno); }
+
+/* ── 05 Progreso rayado y aviso ───────────────────────────────────────── */
+.hud-progreso {
+  height: 14px;
+  padding: 2px;
+  border: 1px solid var(--hud-linea);
+  border-radius: var(--radio-pildora);
+  box-sizing: border-box;
+}
+.hud-progreso-relleno {
+  display: block;
+  height: 100%;
+  width: var(--valor, 0%);
+  border-radius: inherit;
+  background: repeating-linear-gradient(-45deg, var(--hud-color) 0 6px, transparent 6px 11px);
+  background-size: 15.56px 100%;
+  transition: width 0.3s ease;
+}
+.hud-progreso[data-andando] .hud-progreso-relleno {
+  animation: hud-rayas 0.8s linear infinite;
+}
+@keyframes hud-rayas {
+  to { background-position: 15.56px 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hud-progreso[data-andando] .hud-progreso-relleno { animation: none; }
+  .hud-progreso-relleno { transition: none; }
+}
+.hud-progreso-pie {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 6px;
+  font: 500 var(--texto-rotulo) / var(--interlineado-rotulo) var(--hud-mono);
+  color: var(--hud-tenue);
+  text-transform: uppercase;
+}
+.hud-progreso-pie > :last-child { color: var(--hud-texto); }
+
+.hud-aviso {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border: 1px solid var(--hud-trazo);
+  border-radius: 12px;
+  font: 500 var(--texto-base) / var(--interlineado-base) var(--hud-mono);
+  color: var(--nc-text-h1);
+}
+.hud-aviso-icono { flex: none; color: var(--hud-color); }
+.hud-aviso-icono-marca { fill: var(--hud-sobre); stroke: none; }
+.hud-aviso[data-tono="peligro"] .hud-aviso-icono-marca { fill: #fff; }
+.hud-aviso[data-tono="peligro"] { border-color: var(--sem-danger); }
+.hud-aviso[data-tono="peligro"] .hud-aviso-icono { color: var(--sem-danger); }
+
+/* ── 06 Medidor circular ──────────────────────────────────────────────── */
+.hud-medidor {
+  display: inline-grid;
+  place-items: center;
+  position: relative;
+  flex: none;
+}
+.hud-medidor > svg,
+.hud-perilla > svg { display: block; fill: none; stroke: none; }
+.hud-medidor-pista { stroke: var(--hud-linea); }
+.hud-medidor-valor { stroke: var(--hud-trazo); transition: stroke-dasharray 0.4s ease; }
+.hud-medidor-marcas { stroke: var(--hud-linea); }
+.hud-medidor-centro {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  line-height: 1.1;
+}
+.hud-medidor-cifra { font: 500 var(--texto-cifra) / 1 var(--hud-mono); color: var(--nc-text-h1); }
+.hud-medidor-unidad { font: 400 var(--texto-rotulo) / 1.3 var(--hud-mono); color: var(--hud-tenue); }
+@media (prefers-reduced-motion: reduce) {
+  .hud-medidor-valor { transition: none; }
+}
+
+/* ── 07 Segmentos y puntos ────────────────────────────────────────────── */
+.hud-segmentos {
+  display: grid;
+  grid-template-columns: repeat(var(--cantidad, 12), minmax(0, 1fr));
+  gap: 4px;
+}
+.hud-segmentos > span {
+  height: 10px;
+  border-radius: var(--radio-pildora);
+  background: var(--hud-linea);
+}
+.hud-segmentos > span[data-lleno] { background: var(--hud-color); }
+.hud-puntos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+}
+.hud-puntos > span {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--hud-linea);
+}
+.hud-puntos > span[data-lleno] { background: var(--hud-color); }
+.hud-puntos > span[data-actual] { background: var(--nc-text-h1); }
+
+/* ── 08 Marcador con línea guía ───────────────────────────────────────── */
+.hud-guia { display: block; overflow: visible; stroke: none; }
+.hud-guia-punto { fill: var(--hud-color); }
+.hud-guia-halo { fill: none; stroke: var(--hud-color); stroke-opacity: 0.35; }
+.hud-guia-numero { fill: var(--hud-sobre); font-family: var(--hud-mono); font-size: 11px; font-weight: 600; }
+.hud-guia-linea { fill: none; stroke: var(--nc-text-h1); stroke-opacity: 0.6; }
+.hud-guia-fin { fill: var(--nc-text-h1); }
+.hud-guia-titulo { fill: var(--nc-text-h1); font-family: var(--hud-mono); font-size: 13px; font-weight: 500; }
+.hud-guia-texto { fill: var(--hud-tenue); font-family: var(--font-sans, sans-serif); font-size: 12px; font-weight: 400; }
+
+/* ── 09 Anillo de estado ──────────────────────────────────────────────── */
+.hud-anillo {
+  --hud-anillo-color: var(--hud-linea);
+  position: relative;
+  display: inline-flex;
+  padding: 2px;
+  border: 2px solid var(--hud-anillo-color);
+  border-radius: 50%;
+  flex: none;
+}
+.hud-anillo > * { border-radius: 50%; }
+.hud-anillo[data-estado="activo"] { --hud-anillo-color: var(--sem-success); }
+.hud-anillo[data-estado="ausente"] { --hud-anillo-color: var(--sem-warning); border-style: dashed; }
+.hud-anillo[data-estado="ocupado"] { --hud-anillo-color: var(--sem-danger); }
+.hud-anillo[data-estado="activo"]::after {
+  content: "";
+  position: absolute;
+  right: -2px;
+  bottom: -2px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--sem-success);
+  border: 2px solid var(--nc-surface);
+  animation: hud-latido 2s ease-in-out infinite;
+}
+@keyframes hud-latido {
+  50% { box-shadow: 0 0 0 4px color-mix(in srgb, var(--sem-success) 25%, transparent); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hud-anillo[data-estado="activo"]::after { animation: none; }
+}
+
+/* ── 10 Interruptor y perilla ─────────────────────────────────────────── */
+.hud-interruptor {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--hud-tenue);
+  font: 500 var(--texto-base) / var(--interlineado-base) var(--hud-mono);
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.hud-interruptor-pista {
+  position: relative;
+  width: 44px;
+  height: 24px;
+  border: 1px solid var(--hud-linea);
+  border-radius: var(--radio-pildora);
+  box-sizing: border-box;
+  flex: none;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+.hud-interruptor-pista::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--hud-tenue);
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+.hud-interruptor[aria-checked="true"] { color: var(--nc-text-h1); }
+.hud-interruptor[aria-checked="true"] .hud-interruptor-pista { background: var(--hud-color); border-color: var(--hud-color); }
+.hud-interruptor[aria-checked="true"] .hud-interruptor-pista::after { transform: translateX(20px); background: var(--hud-sobre); }
+.hud-interruptor:disabled { opacity: 0.5; cursor: not-allowed; }
+@media (prefers-reduced-motion: reduce) {
+  .hud-interruptor-pista, .hud-interruptor-pista::after { transition: none; }
+}
+
+.hud-perilla {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  border-radius: 50%;
+  cursor: grab;
+  touch-action: none;
+}
+.hud-perilla > svg { flex: none; }
+.hud-perilla-marcas { fill: none; stroke: var(--hud-linea); }
+.hud-perilla-cuerpo { fill: var(--hud-relleno); stroke: var(--hud-linea); }
+.hud-perilla-tapa { fill: var(--nc-surface); stroke: var(--hud-linea); }
+.hud-perilla-aguja { stroke: var(--hud-color); stroke-width: 3; stroke-linecap: round; }
+.hud-perilla-eje { fill: var(--hud-color); }
+.hud-perilla-valor { font: 500 22px/1 var(--hud-mono); color: var(--nc-text-h1); }
+.hud-perilla-valor small { font-size: var(--texto-rotulo); color: var(--hud-tenue); }
+
+/* ── 11 Pestañas pastilla y casillas ──────────────────────────────────── */
+.hud-pestanas {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--hud-linea);
+  border-radius: var(--radio-pildora);
+  background: var(--hud-relleno);
+}
+.hud-pestana {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: var(--radio-pildora);
+  background: transparent;
+  color: var(--hud-tenue);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+}
+.hud-pestana:hover { color: var(--nc-text-h1); }
+.hud-pestana[aria-selected="true"] { background: var(--hud-color); color: var(--hud-sobre); }
+.hud-pestana-contador { font: 500 11px var(--hud-mono); color: var(--hud-texto); }
+.hud-pestana[aria-selected="true"] .hud-pestana-contador { color: inherit; }
+
+.hud-casilla {
+  appearance: none;
+  -webkit-appearance: none;
+  display: inline-grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  border: 1px solid var(--hud-linea);
+  border-radius: 6px;
+  background: transparent;
+  cursor: pointer;
+  flex: none;
+}
+.hud-casilla[type="radio"] { border-radius: 50%; }
+.hud-casilla:checked { border-color: var(--hud-color); background: var(--hud-color); }
+.hud-casilla[type="checkbox"]:checked::after {
+  content: "";
+  width: 5px;
+  height: 9px;
+  margin-top: -2px;
+  border: solid var(--hud-sobre);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+.hud-casilla[type="radio"]:checked { background: transparent; border-width: 5px; }
+
+/* ── 12 Cifra grande con detalle ──────────────────────────────────────── */
+.hud-cifra {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.hud-cifra-rotulo {
+  font: 500 var(--texto-rotulo) / var(--interlineado-rotulo) var(--hud-mono);
+  color: var(--hud-tenue);
+  text-transform: uppercase;
+}
+.hud-cifra-numero {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  font: 500 48px/1 var(--hud-mono);
+  color: var(--nc-text-h1);
+  font-variant-numeric: tabular-nums;
+}
+.hud-cifra[data-destacada] .hud-cifra-numero { color: var(--hud-texto); }
+.hud-cifra-detalle {
+  margin-top: 3px;
+  font-size: 13px;
+  line-height: 1.25;
+  color: var(--hud-tenue);
+  white-space: pre-line;
+}
+
+/* ── 13 Línea de tiempo con círculos ──────────────────────────────────── */
+.hud-linea-tiempo {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font: 400 var(--texto-base) / var(--interlineado-base) var(--hud-mono);
+  color: var(--nc-text-h1);
+}
+.hud-linea-tiempo > li {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 6px 0 6px 26px;
+}
+.hud-linea-tiempo > li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: calc(6px + (var(--interlineado-base) - 12px) / 2);
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  box-sizing: border-box;
+  border: 2px solid var(--hud-tenue);
+}
+.hud-linea-tiempo > li + li::after {
+  content: "";
+  position: absolute;
+  left: 5px;
+  bottom: calc(100% - 6px - (var(--interlineado-base) - 12px) / 2);
+  height: 14px;
+  width: 2px;
+  border-radius: 2px;
+  background: var(--hud-linea);
+}
+.hud-linea-tiempo > li[data-estado="hecho"]::before { background: var(--nc-text-h1); border-color: var(--nc-text-h1); }
+.hud-linea-tiempo > li[data-estado="actual"]::before {
+  background: var(--hud-color);
+  border-color: var(--hud-color);
+  box-shadow: 0 0 0 4px var(--hud-relleno);
+}
+.hud-linea-tiempo time { color: var(--hud-tenue); white-space: nowrap; }
+.hud-linea-tiempo > li[data-estado="actual"] time { color: var(--hud-texto); }
+
+/* ── 14 Fondo de puntos y anillos ─────────────────────────────────────── */
+.hud-fondo {
+  position: relative;
+  overflow: hidden;
+  background-image: radial-gradient(var(--hud-linea) 1px, transparent 1.2px);
+  background-size: 16px 16px;
+}
+.hud-fondo-anillos {
+  position: absolute;
+  width: 220px;
+  height: 220px;
+  right: -60px;
+  top: -50px;
+  border-radius: 50%;
+  border: 1px dashed var(--hud-linea);
+  pointer-events: none;
+}
+.hud-fondo-anillos::after {
+  content: "";
+  position: absolute;
+  inset: 30px;
+  border-radius: 50%;
+  border: 1px solid transparent;
+  border-top-color: var(--hud-trazo);
+  opacity: 0.6;
+}

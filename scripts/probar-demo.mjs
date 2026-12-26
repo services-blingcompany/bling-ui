@@ -10,10 +10,10 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const raiz = join(dirname(fileURLToPath(import.meta.url)), '..');
-const css = ['css/componentes.css', 'css/identidad.css', 'css/controles.css', 'css/datos.css'].map((f) => readFileSync(join(raiz, f), 'utf8')).join('\n');
+const css = ['css/componentes.css', 'css/identidad.css', 'css/controles.css', 'css/datos.css', 'css/hud.css'].map((f) => readFileSync(join(raiz, f), 'utf8')).join('\n');
 const fuentes = ['demo/index.html', 'demo/demo.js'].map((f) => readFileSync(join(raiz, f), 'utf8')).join('\n');
 
-const TEMAS = new Set(['light', 'dark', 'amoled', 'corporate', 'horizon', 'daltonico']);
+const TEMAS = new Set(['light', 'dark', 'amoled', 'corporate', 'horizon', 'daltonico', 'hud']);
 const usadas = new Set();
 for (const m of fuentes.matchAll(/class(?:Name)?\s*=\s*["']([^"']+)["']/g)) {
   for (const c of m[1].split(/\s+/)) if (c) usadas.add(c);

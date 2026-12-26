@@ -260,3 +260,27 @@ export interface IdentidadProps {
   className?: string;
 }
 export declare function Identidad(props: IdentidadProps): JSX.Element;
+
+/* ── Detalles HUD (0.15) ──────────────────────────────────────────────── */
+type Nodo = import('react').ReactNode;
+
+export declare function HudRotulo(props: { children?: Nodo; sinPunto?: boolean; className?: string } & Record<string, unknown>): JSX.Element;
+export declare function HudRotuloDoble(props: { app: Nodo; seccion: Nodo; className?: string }): JSX.Element;
+export declare function HudEncabezado(props: { children?: Nodo; valor?: Nodo; destacado?: boolean; nivel?: 1 | 2 | 3 | 4 | 5 | 6; className?: string }): JSX.Element;
+/** valor de 0 a 100. */
+export declare function HudProgreso(props: { valor?: number; etiqueta?: string; andando?: boolean; className?: string }): JSX.Element;
+export declare function HudAviso(props: { children?: Nodo; tono?: 'peligro'; className?: string }): JSX.Element;
+export declare function HudMedidor(props: { valor?: number; maximo?: number; tamano?: number; grosor?: number; cifra?: Nodo; unidad?: Nodo; etiqueta?: string; marcas?: boolean; className?: string }): JSX.Element;
+export declare function HudSegmentos(props: { llenos?: number; total?: number; etiqueta?: string; className?: string }): JSX.Element;
+/** actual empieza en 0. */
+export declare function HudPuntos(props: { actual?: number; total?: number; etiqueta?: string; className?: string }): JSX.Element;
+export declare function HudGuia(props: { numero?: Nodo; titulo?: string; texto?: string; ancho?: number; className?: string }): JSX.Element;
+export type EstadoPresencia = 'activo' | 'ausente' | 'ocupado' | 'desconectado';
+export declare function HudAnillo(props: { estado?: EstadoPresencia; children?: Nodo; className?: string }): JSX.Element;
+export declare function HudInterruptor(props: { activo?: boolean; onCambio?: (activo: boolean) => void; children?: Nodo; textoSi?: string; textoNo?: string; disabled?: boolean; className?: string }): JSX.Element;
+export declare function HudPerilla(props: { valor?: number; min?: number; max?: number; paso?: number; onCambio?: (valor: number) => void; etiqueta?: string; tamano?: number; formato?: (valor: number) => string; className?: string }): JSX.Element;
+export interface OpcionHudPestana<V extends string | number = string> { valor: V; etiqueta: Nodo; contador?: Nodo }
+export declare function HudPestanas<V extends string | number = string>(props: { opciones: OpcionHudPestana<V>[]; valor: V; onCambio?: (valor: V) => void; etiqueta?: string; className?: string }): JSX.Element;
+export declare function HudCifra(props: { rotulo?: Nodo; valor: Nodo; detalle?: Nodo; destacada?: boolean; className?: string }): JSX.Element;
+export interface HitoHud { cuando: Nodo; texto: Nodo; estado?: 'actual' | 'hecho' | 'pendiente'; fecha?: string }
+export declare function HudLineaTiempo(props: { hitos: HitoHud[]; className?: string }): JSX.Element;
