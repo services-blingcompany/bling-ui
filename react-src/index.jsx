@@ -190,12 +190,17 @@ export function ReportarProblema({ abierto, onCerrar, app, cliente, tipoInicial 
     if (!abierto) return undefined;
     const alTeclear = (e) => e.key === 'Escape' && !enviando && cerrar();
     document.addEventListener('keydown', alTeclear);
-    const t = setTimeout(() => primerCampo.current?.focus(), 30);
-    return () => {
-      document.removeEventListener('keydown', alTeclear);
-      clearTimeout(t);
-    };
+    return () => document.removeEventListener('keydown', alTeclear);
   });
+
+  // El foco va al título sólo al abrir (o al volver con «Enviar otro»). Con
+  // cada tecla se vuelve a dibujar el modal: sin estas dependencias, el foco
+  // saltaba al título y no se podía escribir en el detalle.
+  useEffect(() => {
+    if (!abierto || enviado) return undefined;
+    const t = setTimeout(() => primerCampo.current?.focus(), 30);
+    return () => clearTimeout(t);
+  }, [abierto, enviado]);
 
   useEffect(() => () => vista && URL.revokeObjectURL(vista), [vista]);
 
