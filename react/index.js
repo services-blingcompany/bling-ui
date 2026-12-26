@@ -965,12 +965,13 @@ function ReportarProblema({ abierto, onCerrar, app, cliente, tipoInicial = "bug"
     if (!abierto) return void 0;
     const alTeclear = (e) => e.key === "Escape" && !enviando && cerrar();
     document.addEventListener("keydown", alTeclear);
-    const t = setTimeout(() => primerCampo.current?.focus(), 30);
-    return () => {
-      document.removeEventListener("keydown", alTeclear);
-      clearTimeout(t);
-    };
+    return () => document.removeEventListener("keydown", alTeclear);
   });
+  useEffect3(() => {
+    if (!abierto || enviado) return void 0;
+    const t = setTimeout(() => primerCampo.current?.focus(), 30);
+    return () => clearTimeout(t);
+  }, [abierto, enviado]);
   useEffect3(() => () => vista && URL.revokeObjectURL(vista), [vista]);
   if (!abierto) return null;
   function reiniciar() {
