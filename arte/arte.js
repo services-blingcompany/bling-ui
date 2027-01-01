@@ -522,7 +522,9 @@ export function montarArte(elemento, opciones = {}) {
     if (clave === pintado || ancho < 2 || alto < 2) return;
     pintado = clave;
     try {
-      pintarArte(canvas, { ...o, ancho, alto, densidad });
+      // Con `escala` 0.5 se pinta el doble de superficie y se muestra a la mitad: el mismo dibujo, más chico.
+      const { escala = 1 } = o;
+      pintarArte(canvas, { ...o, ancho: ancho / escala, alto: alto / escala, densidad: densidad * escala });
       canvas.dataset.listo = '';
     } catch {
       /* sin dibujo queda el color de base */
@@ -569,6 +571,63 @@ export function montarArte(elemento, opciones = {}) {
       medidas?.disconnect();
       vista?.disconnect();
       canvas.remove();
+    },
+  };
+}
+
+/* ── Detalle: el dibujo asomando en un borde ──────────────────────────── */
+
+/** Dibujos de pieza grande: en un detalle van a la mitad, para que entren varias. */
+const ACHICAR = new Set(['mosaico']);
+const LADOS = ['arriba', 'abajo', 'derecha'];
+
+/** ¿El fondo que se ve detrás de `elemento` es claro? Busca el primer antepasado con color opaco. */
+function fondoClaro(elemento) {
+  for (let e = elemento.parentElement; e; e = e.parentElement) {
+    const [r, g, b, a = 1] = (getComputedStyle(e).backgroundColor.match(/[\d.]+/g) ?? []).map(Number);
+    if (r !== undefined && a > 0.5) {
+      // color(srgb …) viene de 0 a 1; rgb(…), de 0 a 255.
+      const tope = getComputedStyle(e).backgroundColor.startsWith('color(') ? 1 : 255;
+      return (0.2126 * r + 0.7152 * g + 0.0722 * b) / tope > 0.5;
+    }
+  }
+  return true;
+}
+
+/**
+ * Un toque del arte de la app en un menú o una barra que está siempre a la
+ * vista. El dibujo asoma por un lado, se funde con el fondo que haya y no tapa
+ * ni frena nada. Sigue el tema solo: mira si el fondo es claro u oscuro.
+ *
+ *   <aside style="position: relative"><span></span>…</aside>
+ *   const detalle = montarDetalle(span, { app: 'chat', lado: 'abajo' });
+ *   detalle.destruir();
+ */
+export function montarDetalle(elemento, { lado = 'arriba', ...opciones } = {}) {
+  const modo = () => (fondoClaro(elemento) ? 'claro' : 'oscuro');
+  elemento.classList.add('arte-detalle');
+  elemento.dataset.lado = LADOS.includes(lado) ? lado : 'arriba';
+  elemento.setAttribute('aria-hidden', 'true');
+  const escala = ACHICAR.has(resolverArte(opciones).tipo) ? 0.5 : 1;
+  const arte = montarArte(elemento, { ...opciones, escala, calma: 'ninguna', modo: modo() });
+  let espera = 0;
+  // El tema se cambia en <html> o <body>. Se espera a que termine la transición de color.
+  const alCambiar = () => {
+    clearTimeout(espera);
+    espera = setTimeout(() => arte.actualizar({ modo: modo() }), 250);
+  };
+  const tema = typeof MutationObserver === 'undefined' ? null : new MutationObserver(alCambiar);
+  for (const n of [document.documentElement, document.body]) {
+    if (n) tema?.observe(n, { attributes: true, attributeFilter: ['class', 'style', 'data-theme', 'data-tema'] });
+  }
+  return {
+    actualizar(nuevas) {
+      arte.actualizar(nuevas);
+    },
+    destruir() {
+      clearTimeout(espera);
+      tema?.disconnect();
+      arte.destruir();
     },
   };
 }

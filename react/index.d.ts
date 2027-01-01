@@ -262,7 +262,7 @@ export interface IdentidadProps {
 export declare function Identidad(props: IdentidadProps): JSX.Element;
 
 /* ── Arte (0.15) ── */
-import type { AppConArte, OpcionesArte } from '../arte/arte';
+import type { AppConArte, OpcionesArte, OpcionesDetalle } from '../arte/arte';
 export { ARTE_POR_APP, ROTULOS_ARTE, TIPOS_ARTE } from '../arte/arte';
 export type { AppConArte, OpcionesArte, TipoArte } from '../arte/arte';
 
@@ -274,6 +274,13 @@ export interface ArteProps extends OpcionesArte, Omit<import('react').HTMLAttrib
   href?: string;
 }
 export declare function Arte(props: ArteProps): JSX.Element;
+
+export interface ArteDetalleProps extends OpcionesDetalle {
+  className?: string;
+  style?: import('react').CSSProperties;
+}
+/** El dibujo de la app asomando en un menú o una barra con `position: relative` y su propio plano (`isolate`). Sigue el tema solo. */
+export declare function ArteDetalle(props: ArteDetalleProps): JSX.Element;
 
 export interface TirasAppsProps {
   apps: readonly AppConIcono[];

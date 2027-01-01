@@ -215,6 +215,43 @@
   white-space: nowrap;
 }
 
+/* ── Detalle: el dibujo de la app asomando en un menú o una barra ───────── */
+/* Lo monta montarDetalle o <ArteDetalle>. Va detrás del contenido: el
+   contenedor lleva position: relative y su propio plano (isolation: isolate o
+   un z-index); sin eso queda tapado por su fondo. Se mezcla con el fondo (suma luz en los oscuros, tinta en los
+   claros), así que el texto que le queda cerca no pierde contraste. */
+.arte-detalle {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: none;
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+.arte-detalle[data-modo='claro'] {
+  mix-blend-mode: multiply;
+}
+.arte-detalle[data-lado='arriba'] {
+  bottom: auto;
+  height: 150px;
+  -webkit-mask-image: radial-gradient(120% 110% at 100% 0, #000 15%, transparent 72%);
+  mask-image: radial-gradient(120% 110% at 100% 0, #000 15%, transparent 72%);
+}
+.arte-detalle[data-lado='abajo'] {
+  top: auto;
+  height: min(46%, 320px);
+  /* Abajo del todo suele haber íconos: ahí se atenúa. */
+  -webkit-mask-image: linear-gradient(transparent, #000 50%, rgb(0 0 0 / 0.5) 80%);
+  mask-image: linear-gradient(transparent, #000 50%, rgb(0 0 0 / 0.5) 80%);
+}
+.arte-detalle[data-lado='derecha'] {
+  left: auto;
+  width: min(60%, 560px);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 80%);
+  mask-image: linear-gradient(90deg, transparent, #000 80%);
+}
+
 /* ── Detalles: sólo CSS, para cualquier tarjeta, en los seis temas ──────── */
 
 /* Una línea de luz en el borde de arriba. Color: --detalle-color. */

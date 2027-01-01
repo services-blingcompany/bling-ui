@@ -5,7 +5,7 @@
  *   <TirasApps apps={['contable', 'jobs', 'chat']} href={(app) => `/suite/${app}`} />
  */
 import { useEffect, useRef } from 'react';
-import { baseArte, montarArte, resolverArte } from '../arte/arte.js';
+import { baseArte, montarArte, montarDetalle, resolverArte } from '../arte/arte.js';
 import { ICONOS_APPS } from './iconosApps.js';
 import { IconoApp } from './index.jsx';
 
@@ -38,6 +38,16 @@ export function Arte({ app, tipo, desde, hasta, modo, calma, semilla, encender =
       {children}
     </Etiqueta>
   );
+}
+
+/** El dibujo de la app asomando en un menú o una barra (position: relative e isolation: isolate). `lado`: 'arriba', 'abajo' o 'derecha'. */
+export function ArteDetalle({ app, tipo, desde, hasta, semilla, lado = 'arriba', className, style }) {
+  const ref = useRef(null);
+  useEffect(() => {
+    const detalle = montarDetalle(ref.current, { app, tipo, desde, hasta, semilla, lado });
+    return () => detalle.destruir();
+  }, [app, tipo, desde, hasta, semilla, lado]);
+  return <span ref={ref} aria-hidden="true" className={['arte', 'arte-detalle', className].filter(Boolean).join(' ')} data-lado={lado} style={style} />;
 }
 
 /** Las apps en tiras, cada una con su dibujo. Con `href` son enlaces; con `onElegir`, botones. */

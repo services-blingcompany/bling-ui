@@ -24,3 +24,10 @@ export declare function resolverArte(opciones?: OpcionesArte): Required<Omit<Opc
 export declare function baseArte(opciones?: OpcionesArte): string;
 export declare function pintarArte(canvas: HTMLCanvasElement, opciones: OpcionesArte & { ancho: number; alto: number; densidad?: number }): void;
 export declare function montarArte(elemento: HTMLElement, opciones?: OpcionesArte): { actualizar(opciones: OpcionesArte): void; destruir(): void };
+
+/** Por dónde asoma el detalle: la esquina de arriba, el pie o la punta derecha de una barra. */
+export type LadoDetalle = 'arriba' | 'abajo' | 'derecha';
+export interface OpcionesDetalle extends Omit<OpcionesArte, 'modo' | 'calma'> {
+  lado?: LadoDetalle;
+}
+export declare function montarDetalle(elemento: HTMLElement, opciones?: OpcionesDetalle): { actualizar(opciones: OpcionesArte): void; destruir(): void };

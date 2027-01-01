@@ -1527,7 +1527,8 @@ function montarArte(elemento, opciones = {}) {
     if (clave === pintado || ancho < 2 || alto < 2) return;
     pintado = clave;
     try {
-      pintarArte(canvas, { ...o, ancho, alto, densidad });
+      const { escala: escala2 = 1 } = o;
+      pintarArte(canvas, { ...o, ancho: ancho / escala2, alto: alto / escala2, densidad: densidad * escala2 });
       canvas.dataset.listo = "";
     } catch {
     }
@@ -1568,6 +1569,45 @@ function montarArte(elemento, opciones = {}) {
     }
   };
 }
+var ACHICAR = /* @__PURE__ */ new Set(["mosaico"]);
+var LADOS = ["arriba", "abajo", "derecha"];
+function fondoClaro(elemento) {
+  for (let e = elemento.parentElement; e; e = e.parentElement) {
+    const [r, g, b, a = 1] = (getComputedStyle(e).backgroundColor.match(/[\d.]+/g) ?? []).map(Number);
+    if (r !== void 0 && a > 0.5) {
+      const tope = getComputedStyle(e).backgroundColor.startsWith("color(") ? 1 : 255;
+      return (0.2126 * r + 0.7152 * g + 0.0722 * b) / tope > 0.5;
+    }
+  }
+  return true;
+}
+function montarDetalle(elemento, { lado = "arriba", ...opciones } = {}) {
+  const modo = () => fondoClaro(elemento) ? "claro" : "oscuro";
+  elemento.classList.add("arte-detalle");
+  elemento.dataset.lado = LADOS.includes(lado) ? lado : "arriba";
+  elemento.setAttribute("aria-hidden", "true");
+  const escala2 = ACHICAR.has(resolverArte(opciones).tipo) ? 0.5 : 1;
+  const arte = montarArte(elemento, { ...opciones, escala: escala2, calma: "ninguna", modo: modo() });
+  let espera = 0;
+  const alCambiar = () => {
+    clearTimeout(espera);
+    espera = setTimeout(() => arte.actualizar({ modo: modo() }), 250);
+  };
+  const tema = typeof MutationObserver === "undefined" ? null : new MutationObserver(alCambiar);
+  for (const n of [document.documentElement, document.body]) {
+    if (n) tema?.observe(n, { attributes: true, attributeFilter: ["class", "style", "data-theme", "data-tema"] });
+  }
+  return {
+    actualizar(nuevas) {
+      arte.actualizar(nuevas);
+    },
+    destruir() {
+      clearTimeout(espera);
+      tema?.disconnect();
+      arte.destruir();
+    }
+  };
+}
 
 // react-src/arte.jsx
 import { jsx as jsx4, jsxs as jsxs4 } from "react/jsx-runtime";
@@ -1594,6 +1634,14 @@ function Arte({ app, tipo, desde, hasta, modo, calma, semilla, encender = false,
       children
     }
   );
+}
+function ArteDetalle({ app, tipo, desde, hasta, semilla, lado = "arriba", className, style }) {
+  const ref = useRef3(null);
+  useEffect3(() => {
+    const detalle = montarDetalle(ref.current, { app, tipo, desde, hasta, semilla, lado });
+    return () => detalle.destruir();
+  }, [app, tipo, desde, hasta, semilla, lado]);
+  return /* @__PURE__ */ jsx4("span", { ref, "aria-hidden": "true", className: ["arte", "arte-detalle", className].filter(Boolean).join(" "), "data-lado": lado, style });
 }
 function TirasApps({ apps, actual, href, onElegir, modo, className }) {
   return /* @__PURE__ */ jsx4("nav", { className: ["arte-tiras", className].filter(Boolean).join(" "), "aria-label": "Apps de Bling", children: apps.filter((app) => ICONOS_APPS[app]).map((app) => /* @__PURE__ */ jsxs4(
@@ -1930,6 +1978,7 @@ export {
   ARTE_POR_APP,
   Afiliacion,
   Arte,
+  ArteDetalle,
   BarraSegmentada,
   Buscador,
   Cargador,
