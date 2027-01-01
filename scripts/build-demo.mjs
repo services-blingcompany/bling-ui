@@ -7,8 +7,8 @@ import { fileURLToPath } from 'node:url';
 
 const raiz = join(dirname(fileURLToPath(import.meta.url)), '..');
 await build({
-  entryPoints: [join(raiz, 'demo/demo-react.jsx')],
-  outfile: join(raiz, 'demo/demo-react.js'),
+  entryPoints: [join(raiz, 'demo/demo-react.jsx'), join(raiz, 'demo/arte-demo.jsx')],
+  outdir: join(raiz, 'demo'),
   bundle: true,
   format: 'esm',
   jsx: 'automatic',
@@ -16,4 +16,4 @@ await build({
   define: { 'process.env.NODE_ENV': '"production"' },
   logLevel: 'warning',
 });
-console.log('demo/demo-react.js listo');
+console.log('demo/demo-react.js y demo/arte-demo.js listos');

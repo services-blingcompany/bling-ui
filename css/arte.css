@@ -1,0 +1,337 @@
+/* @blingcompany/bling-ui — Arte: fondos dibujados por código y detalles finos.
+   El dibujo lo pone arte/arte.js (montarArte) o <Arte> en React; acá van el
+   lugar donde vive, las piezas listas y los detalles que son sólo CSS. */
+
+@property --arte-onda {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 150%;
+}
+
+/* ── El fondo ───────────────────────────────────────────────────────────── */
+.arte {
+  --arte-tinta: #fff;
+  --arte-tinta-suave: rgb(255 255 255 / 0.74);
+  --arte-linea: rgb(255 255 255 / 0.28);
+  --arte-velo: rgb(255 255 255 / 0.12);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background-color: var(--arte-base, #030304);
+  color: var(--arte-tinta);
+}
+.arte[data-modo='claro'] {
+  --arte-tinta: #101114;
+  --arte-tinta-suave: rgb(16 17 20 / 0.74);
+  --arte-linea: rgb(16 17 20 / 0.24);
+  --arte-velo: rgb(16 17 20 / 0.07);
+}
+.arte-lienzo {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 400ms ease-out;
+  pointer-events: none;
+}
+.arte-lienzo[data-listo] {
+  opacity: 1;
+}
+
+/* Encendido: una onda descubre el dibujo una sola vez, al aparecer. */
+.arte[data-encender] > .arte-lienzo[data-listo] {
+  animation: arte-encender 1400ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  -webkit-mask-image: radial-gradient(circle farthest-corner at 80% 20%, #000 calc(var(--arte-onda) - 30%), transparent var(--arte-onda));
+  mask-image: radial-gradient(circle farthest-corner at 80% 20%, #000 calc(var(--arte-onda) - 30%), transparent var(--arte-onda));
+}
+@keyframes arte-encender {
+  from { --arte-onda: 0%; }
+  to { --arte-onda: 160%; }
+}
+
+/* Botones sobre el dibujo: el principal, lleno; el otro, sólo borde. */
+.arte .boton-primario {
+  --tinta: var(--arte-base);
+  background-color: var(--arte-tinta);
+  color: var(--arte-base);
+  box-shadow: none;
+}
+.arte .boton-primario:hover:not(:disabled) {
+  background-color: color-mix(in srgb, var(--arte-tinta) 86%, var(--arte-base));
+}
+.arte .boton-secundario {
+  --tinta: var(--arte-tinta);
+  background-color: color-mix(in srgb, var(--arte-base) 55%, transparent);
+  border-color: var(--arte-linea);
+  color: var(--arte-tinta);
+  box-shadow: none;
+}
+.arte .boton-secundario:hover:not(:disabled) {
+  background-color: var(--arte-velo);
+  border-color: var(--arte-tinta-suave);
+}
+.arte :focus-visible,
+.arte-tira:focus-visible {
+  outline: 2px solid var(--arte-tinta);
+  outline-offset: 2px;
+}
+
+/* ── Portada: el encabezado de una sección o un aviso grande ────────────── */
+.arte-portada {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: var(--esp-3);
+  min-height: 220px;
+  padding: var(--esp-8);
+  border-radius: var(--radio-panel);
+}
+.arte-portada-compacta {
+  min-height: 112px;
+  padding: var(--esp-4) var(--esp-6);
+  gap: var(--esp-1);
+}
+.arte-titulo {
+  max-width: 22ch;
+  margin: 0;
+  font-size: clamp(22px, 1.1rem + 1.4vw, 32px);
+  line-height: 1.15;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+.arte-portada-compacta .arte-titulo {
+  max-width: 40ch;
+  font-size: 17px;
+  line-height: 1.3;
+  letter-spacing: 0;
+}
+.arte-texto {
+  max-width: 44ch;
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--arte-tinta-suave);
+}
+.arte-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--esp-2);
+  margin-top: var(--esp-2);
+}
+/* Vacío con arte: mismas piezas que .vacio, sobre el dibujo. */
+.arte.vacio {
+  justify-content: center;
+  min-height: 260px;
+  border-radius: var(--radio-panel);
+}
+.arte.vacio > .vacio-titulo {
+  color: var(--arte-tinta);
+}
+.arte.vacio > .vacio-texto {
+  color: var(--arte-tinta-suave);
+}
+
+/* ── Acceso: el dibujo de un lado y el formulario del otro ──────────────── */
+.arte-acceso {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  min-height: 480px;
+  overflow: hidden;
+  border: 1px solid var(--nc-line);
+  border-radius: var(--radio-panel);
+  background-color: var(--nc-surface);
+}
+.arte-acceso > .arte {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: var(--esp-2);
+  padding: var(--esp-8);
+}
+.arte-acceso-formulario {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--esp-4);
+  width: min(100%, 360px);
+  margin: auto;
+  padding: var(--esp-6);
+}
+
+/* ── Tiras: una por app, con su dibujo, su ícono y su nombre ────────────── */
+.arte-tiras {
+  display: flex;
+  gap: var(--esp-2);
+  height: 420px;
+}
+.arte-tira {
+  flex: 1 1 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  padding: var(--esp-6) 0;
+  border: 0;
+  border-radius: var(--radio-panel);
+  color: var(--arte-tinta);
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  transition: flex-grow 320ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+/* El dibujo no cambia de tamaño cuando la tira se abre: sólo se ve más. */
+.arte-tira > .arte-lienzo {
+  inset: 0 auto 0 50%;
+  width: 260px;
+  translate: -50% 0;
+}
+/* Debajo del nombre el dibujo baja, para que se lea. */
+.arte-tira::after {
+  content: '';
+  position: absolute;
+  inset: 62% 0 0;
+  z-index: -1;
+  background: linear-gradient(transparent, color-mix(in srgb, var(--arte-base) 82%, transparent) 55%);
+}
+.arte-tira:is(:hover, :focus-visible, [aria-current]) {
+  flex-grow: 1.7;
+}
+.arte-tira > svg {
+  margin-block: auto;
+  flex: none;
+}
+.arte-tira-nombre {
+  position: absolute;
+  bottom: var(--esp-6);
+  writing-mode: vertical-rl;
+  rotate: 180deg;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+/* ── Detalles: sólo CSS, para cualquier tarjeta, en los seis temas ──────── */
+
+/* Una línea de luz en el borde de arriba. Color: --detalle-color. */
+.detalle-luz {
+  position: relative;
+}
+.detalle-luz::before {
+  content: '';
+  position: absolute;
+  inset: -1px 8% auto;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--detalle-color, var(--nc-brand)) 30% 55%, transparent);
+  pointer-events: none;
+}
+/* Cruces en las cuatro esquinas, como marcas de registro. */
+.detalle-cruces {
+  --cruz: var(--detalle-color, var(--color-muted));
+  position: relative;
+}
+.detalle-cruces::after {
+  --h: linear-gradient(var(--cruz), var(--cruz));
+  content: '';
+  position: absolute;
+  inset: 8px;
+  background:
+    var(--h) 0 4px / 9px 1px, var(--h) 4px 0 / 1px 9px,
+    var(--h) 100% 4px / 9px 1px, var(--h) calc(100% - 4px) 0 / 1px 9px,
+    var(--h) 0 calc(100% - 4px) / 9px 1px, var(--h) 4px 100% / 1px 9px,
+    var(--h) 100% calc(100% - 4px) / 9px 1px, var(--h) calc(100% - 4px) 100% / 1px 9px;
+  background-repeat: no-repeat;
+  opacity: 0.6;
+  pointer-events: none;
+}
+/* Puntos o cuadrícula que se apagan hacia el texto. El contenido va encima. */
+.detalle-puntos,
+.detalle-cuadricula {
+  --trazo: color-mix(in srgb, var(--detalle-color, var(--color-muted)) 55%, transparent);
+  position: relative;
+  isolation: isolate;
+}
+.detalle-puntos::before,
+.detalle-cuadricula::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  -webkit-mask-image: linear-gradient(255deg, #000, transparent 55%);
+  mask-image: linear-gradient(255deg, #000, transparent 55%);
+  pointer-events: none;
+}
+.detalle-puntos::before {
+  background: radial-gradient(circle, var(--trazo) 1.2px, transparent 1.6px) 100% 0 / 11px 11px;
+}
+.detalle-cuadricula::before {
+  background:
+    linear-gradient(var(--trazo) 1px, transparent 1px) 100% 0 / 22px 22px,
+    linear-gradient(90deg, var(--trazo) 1px, transparent 1px) 100% 0 / 22px 22px;
+  opacity: 0.5;
+}
+
+/* ── Celular ────────────────────────────────────────────────────────────── */
+@media (max-width: 640px) {
+  .arte-portada {
+    justify-content: flex-end;
+    min-height: 340px;
+    padding: var(--esp-6);
+  }
+  .arte-portada-compacta {
+    justify-content: center;
+    min-height: 112px;
+    padding: var(--esp-4);
+  }
+  .arte-acceso {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .arte-acceso > .arte {
+    min-height: 200px;
+    padding: var(--esp-6);
+  }
+  .arte-tiras {
+    flex-direction: column;
+    height: auto;
+  }
+  .arte-tira {
+    flex: none;
+    flex-direction: row;
+    gap: var(--esp-3);
+    height: 64px;
+    padding: 0 var(--esp-4);
+  }
+  .arte-tira > .arte-lienzo {
+    inset: 0;
+    width: 100%;
+    translate: none;
+  }
+  .arte-tira::after {
+    inset: 0 45% 0 0;
+    background: linear-gradient(270deg, transparent, color-mix(in srgb, var(--arte-base) 82%, transparent) 55%);
+  }
+  .arte-tira > svg {
+    margin: 0;
+  }
+  .arte-tira-nombre {
+    position: static;
+    writing-mode: horizontal-tb;
+    rotate: none;
+    font-size: 15px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arte[data-encender] > .arte-lienzo[data-listo] {
+    animation: none;
+  }
+  .arte-lienzo,
+  .arte-tira {
+    transition: none;
+  }
+}

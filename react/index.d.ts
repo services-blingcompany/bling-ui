@@ -260,3 +260,28 @@ export interface IdentidadProps {
   className?: string;
 }
 export declare function Identidad(props: IdentidadProps): JSX.Element;
+
+/* ── Arte (0.15) ── */
+import type { AppConArte, OpcionesArte } from '../arte/arte';
+export { ARTE_POR_APP, ROTULOS_ARTE, TIPOS_ARTE } from '../arte/arte';
+export type { AppConArte, OpcionesArte, TipoArte } from '../arte/arte';
+
+export interface ArteProps extends OpcionesArte, Omit<import('react').HTMLAttributes<HTMLElement>, 'color'> {
+  /** Una onda descubre el dibujo una vez, al aparecer. */
+  encender?: boolean;
+  /** Etiqueta o componente a usar ('div' por defecto). */
+  como?: import('react').ElementType;
+  href?: string;
+}
+export declare function Arte(props: ArteProps): JSX.Element;
+
+export interface TirasAppsProps {
+  apps: readonly AppConIcono[];
+  /** La app abierta: su tira queda más ancha. */
+  actual?: AppConArte;
+  href?: (app: AppConIcono) => string;
+  onElegir?: (app: AppConIcono) => void;
+  modo?: 'oscuro' | 'claro';
+  className?: string;
+}
+export declare function TirasApps(props: TirasAppsProps): JSX.Element;
