@@ -62,5 +62,8 @@ const tiras = renderToStaticMarkup(h(r.TirasApps, { apps: ['jobs', 'nada', 'chat
 ok((tiras.match(/<a /g) || []).length === 2 && tiras.includes('href="/jobs"'), '<TirasApps>: un enlace por app conocida');
 ok((tiras.match(/aria-current="true"/g) || []).length === 1, '<TirasApps>: una sola actual');
 
+const det = renderToStaticMarkup(h(r.ArteDetalle, { app: 'chat', lado: 'abajo' }));
+ok(det.startsWith('<span aria-hidden="true" class="arte arte-detalle" data-lado="abajo"'), `<ArteDetalle> en el servidor (${det})`);
+
 if (mal) { console.log(`arte: ${mal} fallas`); process.exit(1); }
 console.log(`arte: ok (${m.TIPOS_ARTE.length} dibujos)`);

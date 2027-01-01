@@ -361,6 +361,18 @@ import { Arte, TirasApps } from '@blingcompany/bling-ui/react';
 
 Sin React: `montarArte(elemento, { app: 'jobs', calma: 'texto' })` de `@blingcompany/bling-ui/arte`.
 
+**En lo que se ve siempre** (menú, riel, barra de arriba) va `<ArteDetalle>` (0.16): el
+dibujo asoma por un lado, se funde con el fondo y sigue el tema solo. Va detrás del contenido: el
+contenedor lleva `position: relative` y su propio plano (`isolate` o un `z-index`). No recibe clics ni lo leen los lectores de pantalla.
+
+```tsx
+<aside className="barra-lateral relative isolate"><ArteDetalle app="chat" lado="arriba" />…</aside>
+```
+
+`lado`: `arriba` (esquina de un menú), `abajo` (pie de un riel angosto) o `derecha` (barra
+horizontal). Sin React: `montarDetalle(span, { app, lado })`. Es lo único que convive con
+datos en pantalla, porque no queda detrás de ellos.
+
 - `calma` apaga el dibujo donde va el contenido: `texto` (izquierda; abajo si es
   vertical), `centro` o `ninguna`. Si hay texto encima, siempre poner una.
 - `modo="claro"` para fondos claros; `tipo`, `desde` y `hasta` cambian el dibujo o los colores.
