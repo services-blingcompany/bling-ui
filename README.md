@@ -18,6 +18,7 @@ CSS que nacieron en Bling Contable.
 | `tema/` | Los temas en JS: `TEMAS`, `aplicarTema`, `temaGuardado`/`guardarTema` (cookie `bling-theme` de `.bling.uy`), `escucharTema`/`enviarTema` y `scriptTemaInicial` para el `<head>` sin destello |
 | `react/` | Componentes React comunes: `<Logo>`, `<IconoApp>`, `<Cargador>`, `<PantallaDeCarga>`, `<ReportarProblema>` + `crearClienteReportes`, `<Identidad>` |
 | `identidad/` | Tipos de verificado, insignias (SVG) y afiliación a empresa, sin React (para HTML a mano y React Native) |
+| `arte/` | Diez fondos dibujados por código, sin imágenes ni dependencias; en React, `<Arte>` y `<TirasApps>`. Estilos en `css/arte.css` |
 | `assets/logos/` | `BlingBellNoBg.png` y los logos `BlingLogoBlack/White.svg` |
 
 ## Instalación
@@ -334,6 +335,48 @@ Deja `icon.png` y los tres de Android (`android-icon-foreground`, `-background` 
 `-monochrome`), para `icon` y `android.adaptiveIcon` en `app.json`. Para una app
 que no va en este repo, se le pasa su SVG y los dos colores.
 
+## Arte y detalles (0.15)
+
+Diez dibujos hechos por código en un `<canvas>`: se pintan una vez, al estar por
+verse, con el tamaño y los colores justos. La misma `semilla` da siempre el mismo.
+
+| App | Dibujo | App | Dibujo |
+|---|---|---|---|
+| Bling (por defecto) | `ondas` | Cloud | `corriente` |
+| Suite | `haz` | Alias | `trama` |
+| Contable | `mosaico` | Social | `agua` |
+| Jobs | `deriva` | Pay | `puntos` |
+| Chat | `cinta` | Shop | `horizonte` |
+
+```tsx
+import { Arte, TirasApps } from '@blingcompany/bling-ui/react';
+
+<Arte app="contable" calma="texto" encender className="arte-portada">
+  <h2 className="arte-titulo">Título</h2>
+  <p className="arte-texto">Una línea de apoyo.</p>
+  <div className="arte-acciones"><button className="boton boton-primario">Empezar</button></div>
+</Arte>
+<TirasApps apps={['contable', 'jobs', 'chat']} actual="jobs" href={(app) => `/suite/${app}`} />
+```
+
+Sin React: `montarArte(elemento, { app: 'jobs', calma: 'texto' })` de `@blingcompany/bling-ui/arte`.
+
+- `calma` apaga el dibujo donde va el contenido: `texto` (izquierda; abajo si es
+  vertical), `centro` o `ninguna`. Si hay texto encima, siempre poner una.
+- `modo="claro"` para fondos claros; `tipo`, `desde` y `hasta` cambian el dibujo o los colores.
+- `encender`: una onda lo descubre una sola vez (se omite con «reducir movimiento»).
+- Uno por pantalla como mucho, y nunca detrás de tablas ni formularios.
+
+| Clase | Para qué |
+|---|---|
+| `.arte-portada` (+ `-compacta`) | Encabezado de sección; compacta, para avisos |
+| `.arte.vacio` | Estado vacío con dibujo |
+| `.arte-acceso`, `.arte-acceso-formulario` | Inicio de sesión: dibujo y formulario |
+| `.arte-tiras`, `.arte-tira` | Una tira por app; en el celular, filas |
+| `.detalle-luz`, `.detalle-cruces`, `.detalle-puntos`, `.detalle-cuadricula` | Detalles finos para tarjetas, sólo CSS; color en `--detalle-color` |
+
+La muestra está en `demo/arte.html` (`npm run demo`).
+
 ## Cómo hacer un rebrand
 
 1. Cambiar lo que corresponda en `marca/`: `marca.json` (nombre, colores),
@@ -356,7 +399,8 @@ que no va en este repo, se le pasa su SVG y los dos colores.
 
 - Bordes de un píxel en vez de sombras; las sombras, sólo en lo que flota
   (menús, modales).
-- Sin vidrio esmerilado ni degradés decorativos.
+- Sin vidrio esmerilado ni degradés decorativos. La excepción es el arte (0.15),
+  y sólo en portadas, accesos, avisos y vacíos.
 - Las paletas institucionales no se tocan; los colores se piden por rol
   (`text-ink`, `bg-surface`, `text-success-soft`), nunca con hex sueltos.
 - Títulos en tipo oración; textos en castellano rioplatense.

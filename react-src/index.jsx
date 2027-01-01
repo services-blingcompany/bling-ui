@@ -418,3 +418,6 @@ export * from './datos.jsx';
 
 /* ── Identidad (0.10): foto, nombre, verificado y afiliación ───────── */
 export * from './identidad.jsx';
+
+/* ── Arte (0.15): fondos dibujados por código ──────────────────────── */
+export * from './arte.jsx';
