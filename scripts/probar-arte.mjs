@@ -40,6 +40,22 @@ for (const app of Object.keys(m.ARTE_POR_APP)) {
   ok((luz(m.baseArte({ app, modo: 'claro' })) + 0.05) / 0.056 > 12, `${app}: negro sobre la base clara`);
 }
 
+// Es un adorno: sin ResizeObserver ni canvas no rompe la página.
+{
+  const nodo = () => ({ dataset: {}, style: { setProperty() {} }, classList: { add() {} }, setAttribute() {}, prepend() {}, remove() {}, clientWidth: 300, clientHeight: 200, getContext: () => null });
+  globalThis.document = { createElement: nodo };
+  globalThis.window = {};
+  try {
+    const arte = m.montarArte(nodo(), { app: 'jobs' });
+    arte.actualizar({ modo: 'claro' });
+    arte.destruir();
+  } catch (e) {
+    ok(false, `montarArte sin soporte del navegador: ${e.message}`);
+  }
+  delete globalThis.document;
+  delete globalThis.window;
+}
+
 const html = renderToStaticMarkup(h(r.Arte, { app: 'pay', como: 'section', className: 'arte-portada', encender: true, id: 'x' }, 'Hola'));
 ok(html.startsWith('<section id="x" class="arte arte-portada"') && html.includes('data-modo="oscuro"') && html.includes('data-encender') && html.includes('--arte-base:rgb('), `<Arte> en el servidor (${html})`);
 const tiras = renderToStaticMarkup(h(r.TirasApps, { apps: ['jobs', 'nada', 'chat'], actual: 'chat', href: (a) => `/${a}` }));

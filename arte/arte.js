@@ -159,7 +159,8 @@ const DIBUJOS = {
         c.rotate((rnd() - 0.5) * suelto * 1.5);
         if (llena && v > 0.5 && !p.claro) resplandor(c, p, 0, 0, lado * 1.5, 0.5, 0.3 * a);
         c.beginPath();
-        c.roundRect(-lado / 2, -lado / 2, lado, lado, lado * 0.28);
+        if (c.roundRect) c.roundRect(-lado / 2, -lado / 2, lado, lado, lado * 0.28);
+        else c.rect(-lado / 2, -lado / 2, lado, lado);
         if (llena) {
           c.fillStyle = p.tono(v + 0.2, a);
           c.fill();
@@ -520,18 +521,27 @@ export function montarArte(elemento, opciones = {}) {
     const clave = JSON.stringify([ancho, alto, densidad, resolverArte(o)]);
     if (clave === pintado || ancho < 2 || alto < 2) return;
     pintado = clave;
-    pintarArte(canvas, { ...o, ancho, alto, densidad });
-    canvas.dataset.listo = '';
+    try {
+      pintarArte(canvas, { ...o, ancho, alto, densidad });
+      canvas.dataset.listo = '';
+    } catch {
+      /* sin dibujo queda el color de base */
+    }
   };
   const vestir = () => {
     elemento.classList.add('arte');
     elemento.dataset.modo = resolverArte(o).modo;
     elemento.style.setProperty('--arte-base', baseArte(o));
   };
-  const medidas = new ResizeObserver(() => {
-    clearTimeout(espera);
-    espera = setTimeout(pintar, pintado ? 140 : 0);
-  });
+  // El arte es un adorno: donde falta ResizeObserver o canvas (navegadores viejos,
+  // pruebas con jsdom) queda el color de base y la página sigue.
+  const medidas =
+    typeof ResizeObserver === 'undefined'
+      ? null
+      : new ResizeObserver(() => {
+          clearTimeout(espera);
+          espera = setTimeout(pintar, pintado ? 140 : 0);
+        });
   const vista = visible
     ? null
     : new IntersectionObserver(
@@ -544,7 +554,8 @@ export function montarArte(elemento, opciones = {}) {
         { rootMargin: '200px' },
       );
   vestir();
-  medidas.observe(canvas);
+  medidas?.observe(canvas);
+  if (!medidas) pintar();
   vista?.observe(elemento);
 
   return {
@@ -555,7 +566,7 @@ export function montarArte(elemento, opciones = {}) {
     },
     destruir() {
       clearTimeout(espera);
-      medidas.disconnect();
+      medidas?.disconnect();
       vista?.disconnect();
       canvas.remove();
     },
